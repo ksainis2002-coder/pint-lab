@@ -421,6 +421,8 @@ const I = {
   coconut:['toasted coconut flakes','g',1,660,6.9,65,24,'#F1E6CF'],
   blondie:['blondie','g',1,430,5,20,58,'#D9A85E'],
   peanut:['roasted peanuts','g',1,567,26,49,16,'#C99A5E'],
+  ruby:['ruby chocolate, chopped','g',1,565,6.4,35,55,'#E79AAE'],
+  pistcream:['pistachio cream (spread)','tbsp',15,570,10,40,45,'#9FB25A'],
   pomj:['pomegranate juice (100%)','ml',1.04,54,0.2,0.3,13],
   macadamia:['macadamia nuts, chopped','g',1,718,8,76,14,'#E9D9B5'],
   cashew:['roasted cashews, chopped','g',1,553,18,44,30,'#DDBE8A'],
@@ -708,17 +710,19 @@ const R = [
 
  /* Nirvana (Greece) */
  {id:'double-choc-chip',name:'Double Choc Chip',brand:'Nirvana',flavor:'Chocolate & Choco Chips',style:'full',program:'Ice Cream',color:'#5A3527',
-  base:CHOC(3),mix:[['chips',40]],prep:[BLOOM]},
+  base:CHOC(3),mix:[['chips',30],['nutella',1,'spooned in small blobs, like the cocoa-filled pieces'],['fudge',1.5,'swirl']],swirl:true,prep:[BLOOM]},
  {id:'cookies-cream-loaded',name:'Cookies & Cream Loaded',brand:'Nirvana',flavor:'Cookies & Cream',style:'full',program:'Ice Cream',color:'#E8E4DE',
   base:[['milk',220],['cream',170],['sugar',65],['oreo',1,'blended in'],['vanilla',1],['salt',1]],mix:[['oreo',5,'half crumbs, half quarters']],
   tip:'One cookie blended into the base gives the speckled grey colour of the store tub.'},
- {id:'hazelnut-praline-cream',name:'Hazelnut Praline Cream',brand:'Nirvana',flavor:'Pralines & Cream',style:'full',program:'Ice Cream',color:'#EBD8B5',
-  base:[['milk',220],['cream',170],['sugar',45],['brown',25],['vanilla',1],['salt',1]],mix:[['hazelnut',35,'caramelised'],['sugar',25,'for caramelising'],['caramel',2,'swirl']],swirl:true,
-  prep:['Caramelise the hazelnuts: melt the 25 g sugar in a pan until amber, stir in the toasted hazelnuts, tip onto baking paper, cool and chop.']},
+ {id:'hazelnut-praline-cream',name:'Pecan Praline Caramel',brand:'Nirvana',flavor:'Pralines & Cream',style:'full',program:'Ice Cream',color:'#E8C895',
+  base:[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',1]],mix:[['pecan',35,'caramelised'],['sugar',20,'for caramelising'],['caramel',2,'swirl']],swirl:true,
+  prep:['Caramelise the pecans: melt the 20 g sugar in a pan until amber, stir in the toasted pecans, tip onto baking paper, cool and chop.']},
  {id:'brownie-salted-caramel',name:'Brownie Salted Caramel',brand:'Nirvana',flavor:'Brownies & Salt Caramel',style:'full',program:'Ice Cream',color:'#D9B585',
-  base:[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',2]],mix:[['brownie',50,'frozen 20 min first'],['caramel',2,'swirl'],['salt',1,'flaky, over the caramel']],swirl:true},
+  base:[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',2]],mix:[['brownie',45,'frozen 20 min first'],['milkchoc',20,'chopped'],['caramel',1.5,'salted, swirl']],swirl:true},
  {id:'raspberry-truffle',name:'Raspberry Truffle',brand:'Nirvana',flavor:'Raspberry Truffle',style:'full',program:'Ice Cream',color:'#EFC4CF',
-  base:[['milk',200],['cream',160],['rasp',80,'blended and strained'],['sugar',75],['lemon',0.5],['salt',1]],mix:[['dark',35,'in truffle-size chunks'],['jam',2,'raspberry jam, swirl']],swirl:true},
+  base:[['milk',260],['cream',120],['white',50,'melted into the warm milk'],['sugar',40],['salt',1]],mix:[['jam',2.5,'raspberry, swirl'],['dark',30,'in truffle-size chunks']],swirl:true,
+  prep:['Warm half the milk until steaming and stir in the white chocolate until melted, then blend with the rest of the base and cool.'],
+  tip:'Nirvana\'s version is a white chocolate ice cream with raspberry and chocolate truffle pieces.'},
  {id:'choco-fudge-caramel-wafer',name:'Choco Fudge Caramel Wafer',brand:'Nirvana',flavor:'Choco Fudge Caramel & Choco Wafers',style:'full',program:'Ice Cream',color:'#5E3A2A',
   base:CHOC(2.5),mix:[['wafer',30,'broken'],['fudge',1.5,'swirl'],['caramel',1.5,'swirl']],swirl:true,prep:[BLOOM],
   tip:'Add the wafers last and run MIX-IN only once so they stay crisp.'},
@@ -737,7 +741,7 @@ const R = [
   tip:'Greek βύσσινο spoon sweet or amarena cherries in syrup both work.'},
  {id:'yogurt-salted-caramel',name:'Yogurt Salted Caramel',brand:'Kri Kri',flavor:'Greek Yogurt Salted Caramel',style:'full',program:'Frozen Yogurt',kind:'froyo',color:'#E9D7B8',
   base:[['greek5',280],['milk',120],['dulce',3],['sugar',25],['salt',2]],mix:[['caramel',1.5,'swirl']],swirl:true},
- {id:'peach-frozen-yogurt',name:'Peach Frozen Yogurt',brand:'Kri Kri',flavor:'Peach Frozen Yogurt',style:'full',program:'Frozen Yogurt',kind:'froyo',color:'#F8CFA6',
+ {id:'peach-frozen-yogurt',name:'Peach Frozen Yogurt',brand:'Kri Kri',flavor:'Greek Frozen Yogurt Ροδάκινο (cup & stick)',style:'full',program:'Frozen Yogurt',kind:'froyo',color:'#F8CFA6',
   base:[['peach',220,'ripe, or canned and drained'],['greek5',180],['honey',3],['sugar',20],['lemon',0.5]],mix:[]},
 
  /* Delta (Greece) — built on Delta dairy */
@@ -1244,8 +1248,8 @@ const MS=(id,name,brand,flavor,color,base,mix,o={})=>({id,name,brand,flavor,styl
 R.push(
  NV('choco-almonds','Choco Almonds','Choco Almonds n Liqueur (alcohol-free)','#5E3A2A',CHOC(3),[['almond',30,'toasted, coated in the melted chocolate'],['dark',20,'melted']],{tip:'A few drops of almond extract stand in for the liqueur.'}),
  NV('chocolate-nocciola','Chocolate Nocciola','Chocolate Nocciola','#6B4431',[['milk',260],['cream',110],['hazelnut',35,'toasted, blended very fine'],['cocoa',2],['dark',20,'melted into the warm milk'],['sugar',70],['salt',1]],[['hazelnut',15,'chopped']]),
- NV('pistachio-almonds','Pistachio & Almonds','Pistachio & Almonds','#D3D9A6',[['milk',250],['cream',130],['pistachio',50,'blended very fine'],['sugar',70],['salt',1]],[['almond',25,'caramelised'],['sugar',15,'for caramelising'],['pistachio',10,'chopped']],{prep:['Caramelise the almonds: melt the 15 g sugar in a pan until amber, stir in the almonds, tip onto baking paper, cool and chop.']}),
- NV('nirvana-cookie-dough','Cookie Dough Vanilla','Cookie Dough','#F2E4C6',[['milk',220],['cream',170],['sugar',45],['brown',25],['vanilla',1.5],['salt',1]],[['dough',60,'in small pieces'],['chips',20]]),
+ NV('pistachio-almonds','Pistachio & Almonds','Pistachio & Almonds','#D3D9A6',[['milk',250],['cream',130],['pistachio',50,'blended very fine'],['sugar',70],['salt',1]],[['almond',25,'caramelised'],['sugar',15,'for caramelising'],['caramel',1.5,'salted, swirl']],{prep:['Caramelise the almonds: melt the 15 g sugar in a pan until amber, stir in the almonds, tip onto baking paper, cool and chop.']}),
+ NV('nirvana-cookie-dough','Cookie Dough Vanilla','Cookie Dough','#F2E4C6',[['milk',220],['cream',170],['sugar',45],['brown',25],['vanilla',1.5],['salt',1]],[['dough',70,'in small pieces']],{tip:'Brown sugar in the base gives the cookie-dough-flavoured ice cream the Nirvana tub has around the dough pieces.'}),
  NV('waves-of-pleasure','Waves of Pleasure','Waves of Pleasure','#EEDDB8',SW(60),[['caramel',2,'swirl'],['fudge',2,'swirl']],{tip:'For the three-colour waves: spin this tub and a Double Choc Chip tub, then layer spoonfuls of both into one tub and run MIX-IN once with the sauces.'}),
 
  FY('greek-froyo-original','Greek FroYo Original','Kri Kri','Plain Frozen Greek Yogurt','#FBFAF4',[['greek2',320],['milk',80],['sugar',55],['lemon',0.5]],[],{tip:'Strained 2% yogurt gives the classic tangy Greek froyo. Top with honey and walnuts after spinning.'}),
@@ -1273,8 +1277,56 @@ R.push(
 );
 { const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
 
+/* ---------- Sticks and cones turned into tubs: Nuii and Kri Kri ---------- */
+const SHELL=(c='dark',g=35)=>[[c,g,'melted with the coconut oil, drizzled into the well'],['cocooil',1.5,'melted with the chocolate']];
+const CONE=(c='dark')=>[['cone',30,'broken, tossed with the melted chocolate'],[c,15,'melted']];
+const SHELLTIP='Stick coating as a tub: let the melted chocolate cool until just warm, drizzle it into the well and run MIX-IN once. It sets into crackly shards like the bar\'s coating.';
+const CONETIP='Cone as a tub: coating the broken cone in chocolate keeps it crisp in the freezer. Add it last and run MIX-IN once.';
+const T=(id,name,brand,flavor,color,base,mix,o={})=>({id,name,brand,flavor,style:'full',program:'Ice Cream',color,base,mix,swirl:mix.some(x=>/swirl/.test(x[2]||'')),prep:(base.some(x=>x[0]==='cocoa'&&x[1]>=2)?[BLOOM]:undefined),...o});
+const VB=(sg=65)=>[['milk',210],['cream',180],['sugar',sg],['vanilla',2,'or seeds of 1 vanilla bean'],['salt',1]];
+R.push(
+ /* Nuii */
+ T('nuii-caramel-pecan','Caramel White Choc Pecan','Nuii','Caramel White Chocolate & Texan Pecan','#E2BE8C',[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',1]],[['caramel',1.5,'swirl'],['pecan',25,'chopped'],...SHELL('white',30)],{tip:SHELLTIP}),
+ T('nuii-salted-caramel-macadamia','Salted Caramel Macadamia','Nuii','Salted Caramel & Australian Macadamia','#D9B585',[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',2]],[['caramel',1.5,'salted, swirl'],['macadamia',25],...SHELL('milkchoc',35)],{tip:SHELLTIP}),
+ T('nuii-almond-java-vanilla','Almond Vanilla Bean','Nuii','Almond & Java Vanilla','#F4E8CC',VB(),[['almond',30,'toasted, chopped'],...SHELL('milkchoc',35)],{tip:SHELLTIP}),
+ T('nuii-dark-nordic-berry','Dark Chocolate Berry','Nuii','Dark Chocolate & Nordic Berry','#5A3527',CHOC(3),[['jam',2.5,'mixed berry or lingonberry, swirl'],['almond',15,'chopped'],...SHELL('dark',30)],{tip:SHELLTIP}),
+ T('nuii-anatolian-pistachio','Cream & Pistachio','Nuii','Cream & Anatolian Pistachio','#E7E8C8',[['milk',220],['cream',170],['sugar',60],['pistcream',1.5],['salt',1]],[['pistcream',1,'swirl'],['pistachio',20,'chopped'],...SHELL('white',30)],{tip:SHELLTIP}),
+ T('nuii-white-java-vanilla','White Choc Vanilla Bean','Nuii','White Chocolate & Java Vanilla','#F7EEDC',VB(55),[['almond',20,'toasted, chopped'],...SHELL('white',35)],{tip:SHELLTIP}),
+ T('nuii-coconut-mango','Coconut & Mango','Nuii','Coconut & Indian Mango','#F6E6B8',[['milk',180],['cocomilk',130],['cream',70],['sugar',65],['salt',1]],[['mango',60,'diced, or 2 tbsp mango purée as a swirl'],['coconut',10,'toasted'],...SHELL('white',30)],{tip:SHELLTIP}),
+ /* Kri Kri Master sticks */
+ T('kk-master-milk','Master Milk Chocolate Stick','Kri Kri','Master ION Γάλακτος','#F4E9CF',VB(),SHELL('milkchoc',45),{tip:SHELLTIP+' ION milk chocolate gives the authentic taste.'}),
+ T('kk-master-almond','Master Almond Stick','Kri Kri','Master ION Αμυγδάλου','#F2E5C6',VB(),[['almond',30,'toasted, chopped'],...SHELL('milkchoc',40)],{tip:SHELLTIP}),
+ T('kk-master-zero','Master No Added Sugar','Kri Kri','Master 0% Sugar','#F4EEDD',[['ufmilk',280],['skyr',100],['lcc',1],['allulose',4],['vanilla',2]],[['dark',20,'85% or sugar-free, melted with the coconut oil, drizzled in'],['cocooil',1]],{style:'protein',program:'Light Ice Cream',tip:'Use 85% or sugar-free chocolate for the coating to keep it no-added-sugar. '+SHELLTIP}),
+ T('kk-rich-red-velvet','Red Velvet & Blueberry','Kri Kri','Master Rich Red Velvet & Blueberries','#E9D2D2',[['ccg',60],['milk',250],['cream',90],['sugar',65],['cocoa',1],['salt',1]],[['cake',30,'red velvet cake, crumbled'],['jam',2,'blueberry, swirl'],...SHELL('white',25)],{tip:SHELLTIP}),
+ T('kk-rich-ruby-strawberry','Ruby Choc Strawberry','Kri Kri','Master Rich Ruby Choco & Strawberries','#F2C3CE',[['straw',160,'blended'],['milk',130],['cream',140],['sugar',65],['salt',1]],[['straw',40,'diced'],...SHELL('ruby',35)],{tip:'No ruby chocolate? Use white chocolate with 1 tsp freeze-dried raspberry powder. '+SHELLTIP}),
+ T('kk-rich-cookies-brownies','Cookies & Brownies','Kri Kri','Master Rich Cookies & Brownies (stick & cup)','#ECE6DC',SW(60),[['oreo',3,'crushed'],['brownie',35],...SHELL('white',25)],{tip:SHELLTIP}),
+ T('kk-rich-speculoos','Speculoos Stick','Kri Kri','Master Rich Speculoos','#D7A776',[['milk',240],['cream',130],['biscoff',2],['brown',35],['salt',1]],[['biscoff',1.5,'swirl'],['lotus',3,'broken'],...SHELL('milkchoc',35)],{tip:SHELLTIP}),
+ T('kk-rich-salted-caramel','Rich Salted Caramel','Kri Kri','Master Rich Salted Caramel (stick & cup)','#E2C08E',[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',2]],[['caramel',2,'salted, swirl'],...SHELL('milkchoc',30)],{tip:SHELLTIP}),
+ T('kk-rich-dubai','Dubai Style Pistachio','Kri Kri','Master Rich Dubai Style','#BFD08C',[['milk',230],['cream',150],['sugar',55],['pistcream',2],['salt',1]],[['kataifi',25,'toasted in 10 g butter until golden, mixed with 1 tbsp pistachio cream'],['butter',10],['pistcream',1],...SHELL('milkchoc',35)],{tip:'This is the "Dubai chocolate" combo: pistachio cream with toasted kataifi. '+SHELLTIP}),
+ T('kk-rich-choco-caramel-macadamia','Choco Caramel Macadamia','Kri Kri','Master Rich Choco, Caramel & Macadamia','#6A4331',CHOC(2.5),[['caramel',2,'swirl'],['macadamia',25],...SHELL('milkchoc',30)],{tip:SHELLTIP}),
+ /* Kri Kri cups */
+ T('kk-rich-cookies-cream-cup','Rich Cookies & Cream','Kri Kri','Master Rich Cookies & Cream','#ECE7DF',SW(60),[['oreo',5,'half crumbs, half quarters'],['fudge',1,'swirl']]),
+ T('kk-rich-chocolate-brownies','Rich Chocolate & Brownies','Kri Kri','Master Rich Chocolate & Brownies','#5A3527',CHOC(3),[['brownie',50],['fudge',1.5,'swirl']]),
+ T('kk-super-spoon','Chocolate Hype Protein','Kri Kri','Super Spoon Chocolate Hype (high protein)','#6E4A36',[['ufmilk',300],['skyr',100],['wheyC',1],['cocoa',2],['allulose',3],['salt',1]],[['dark',15,'chunks']],{style:'protein',program:'Light Ice Cream'}),
+ T('kk-royal-vanilla','Royal Vanilla','Kri Kri','Royal Βανίλια','#F5EDDC',VB(),[['fudge',1.5,'swirl'],['jam',1.5,'strawberry, swirl']]),
+ /* Kri Kri Greek frozen yogurt */
+ T('kk-froyo-lemon','Greek FroYo Lemon','Kri Kri','Greek Frozen Yogurt Λεμόνι','#F7F1B8',[['greek2',260],['milk',60],['lemonml',40],['sugar',70],['zest',1]],[],{program:'Frozen Yogurt',kind:'froyo',style:'protein'}),
+ T('kk-froyo-strawberry','Greek FroYo Strawberry','Kri Kri','Greek Frozen Yogurt Φράουλα (cup & stick)','#F2B3BF',[['greek2',230],['straw',150,'blended'],['sugar',55]],[['jam',1.5,'strawberry, swirl']],{program:'Frozen Yogurt',kind:'froyo',style:'protein'}),
+ /* Kri Kri Rodeo and Master cones */
+ T('kk-rodeo-vanilla','Rodeo Vanilla Cone','Kri Kri','Rodeo Grand Βανίλια','#F5ECD8',VB(),[['fudge',1.5,'swirl'],...CONE()],{tip:CONETIP}),
+ T('kk-rodeo-chocolate','Rodeo Chocolate Cone','Kri Kri','Rodeo Grand Σοκολάτα','#5E3A2A',CHOC(3),[['fudge',1.5,'swirl'],...CONE()],{tip:CONETIP}),
+ T('kk-rodeo-toffee-banana','Rodeo Toffee Banana','Kri Kri','Rodeo Grand Toffee Banana','#EED9A0',BAN(),[['caramel',2,'toffee sauce, swirl'],...CONE()],{tip:CONETIP}),
+ T('kk-rodeo-cookies','Rodeo Cookies Cone','Kri Kri','Rodeo Grand Cookies','#ECE7DF',SW(60),[['oreo',3,'crushed'],['fudge',1,'swirl'],...CONE()],{tip:CONETIP}),
+ T('kk-rodeo-vanilla-strawberry','Rodeo Vanilla Strawberry','Kri Kri','Rodeo Grand Βανίλια & Φράουλα','#F3D3D8',VB(),[['jam',2,'strawberry, swirl'],['fudge',1,'swirl'],...CONE()],{tip:CONETIP}),
+ T('kk-rodeo-nucrema','Rodeo Nucrema','Kri Kri','Rodeo Nucrema ION','#C9A47C',[['milk',240],['cream',130],['nutella',2],['sugar',40],['salt',1]],[['nutella',1.5,'swirl'],['hazelnut',15,'chopped'],...CONE('milkchoc')],{tip:CONETIP}),
+ T('kk-master-cone-stracciatella','Stracciatella Cone','Kri Kri','Master Cone ION Stracciatella','#F7F1E4',VB(),[['milkchoc',30,'melted with the coconut oil, drizzled in'],['cocooil',1],...CONE('milkchoc')],{tip:'The melted chocolate shatters into stracciatella flecks during MIX-IN. '+CONETIP}),
+ T('kk-bubble-cone','Bubble Cone','Kri Kri','Bubble Cone (kids)','#F6D6E2',VB(60),[['jam',2,'strawberry, swirl'],['sprinkles',1.5],['cone',25,'broken']],{tip:'A kid-friendly vanilla and strawberry tub with sprinkles and crunchy cone.'}),
+ T('kk-super-cone','Protein Cone','Kri Kri','Super Cone Protein & 0%','#F3EBDB',[['ufmilk',280],['skyr',120],['wheyV',1],['allulose',3],['vanilla',1.5]],[['cone',20,'broken, tossed with the melted chocolate'],['dark',15,'85% or sugar-free, melted']],{style:'protein',program:'Light Ice Cream',tip:CONETIP}),
+);
+{ const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
+
 /* sugar per 100 g (includes natural milk and fruit sugars; allulose and stevia count as 0) */
-const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,pomj:12.5,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
+const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,ruby:52,pistcream:40,pomj:12.5,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
 /* ---------- Helpers ---------- */
 const STYLE = {full:'Full cream',protein:'Protein',dairyfree:'Dairy-free',sorbet:'Sorbet'};
 const KIND = {icecream:'Ice cream & sorbet',gelato:'Gelato',froyo:'Frozen yogurt',milkshake:'Milkshakes',slushie:'Slushies',italian:'Italian ice',drink:'Frozen drinks'};
@@ -1308,7 +1360,7 @@ R.forEach(r=>{ r.kind=r.kind||(r.program==='Gelato'?'gelato':r.program==='Milk S
 
 /* ---------- Lean (cutting) version of every recipe ---------- */
 const BASE_ML=473;
-const HALVE=new Set(['peanut','macadamia','cashew','popcorn','gingersnap','marzipan','shortbread','blondie','crisps','oatcookie','cookie','coconut','milkchoc','caprice','diples','sokolatopita','pasteli','karidopita','revani','sponge','choux','petitbeurre','loukoumas','halva','kataifi','tsoureki','melomakarono','kourabies','white','hazelnut','wafer','dark','chips','minichips','dough','brownie','pbcup','candy','toffee','cake','lotus','crunchbar','beans','walnut','pecan','almond','pistachio']);
+const HALVE=new Set(['ruby','peanut','macadamia','cashew','popcorn','gingersnap','marzipan','shortbread','blondie','crisps','oatcookie','cookie','coconut','milkchoc','caprice','diples','sokolatopita','pasteli','karidopita','revani','sponge','choux','petitbeurre','loukoumas','halva','kataifi','tsoureki','melomakarono','kourabies','white','hazelnut','wafer','dark','chips','minichips','dough','brownie','pbcup','candy','toffee','cake','lotus','crunchbar','beans','walnut','pecan','almond','pistachio']);
 const r2=x=>Math.round(x*2)/2;
 function leanOf(r){
   if(r.style==='protein'||r.style==='sorbet') return {...r,lean:true,leanSame:true};
@@ -1325,9 +1377,9 @@ function leanOf(r){
     if(k==='malt'){ rest.push(['malt',Math.min(q,1.5)]); continue; }
     if(k==='dulce'||k==='caramel'){ rest.push(['sfcaramel',q]); continue; }
     if(k==='pb'){ rest.push(['pb2',Math.min(4,r2(q*1.5)),'instead of peanut butter']); continue; }
-    if(k==='nutella'||k==='biscoff'){ rest.push([k,1]); continue; }
+    if(k==='nutella'||k==='biscoff'||k==='pistcream'){ rest.push([k,1]); continue; }
     if(k==='vanilia'){ rest.push([k,1,'for the flavour']); allu+=Math.max(0,q-1)*20; continue; }
-    if(k==='milkchoc'){ rest.push([k,Math.round(q/2),n]); continue; }
+    if(k==='milkchoc'||k==='white'||k==='ruby'){ rest.push([k,Math.round(q/2),n]); continue; }
     if(k==='petimezi'){ rest.push([k,r2(q/2)]); allu+=r2(q/2)*20; continue; }
     if(k==='sesame'){ rest.push([k,Math.round(q/2),n]); continue; }
     if(k==='tahini'){ rest.push([k,Math.max(1,r2(q/2))]); continue; }
@@ -1354,8 +1406,9 @@ function leanOf(r){
     if(k==='dulce'||k==='caramel') mix.push(['sfcaramel',q,n]);
     else if(k==='fudge') mix.push(['sfchoc',q,n]);
     else if(k==='ccg') mix.push(['lccg',q,n]);
-    else if(k==='nutella'||k==='biscoff') mix.push([k,1,n]);
+    else if(k==='nutella'||k==='biscoff'||k==='pistcream') mix.push([k,1,n]);
     else if(k==='honey'||k==='vanilia') mix.push([k,Math.min(q,0.5),n]);
+    else if(k==='jam') mix.push([k,Math.max(1,r2(q/2)),n]);
     else if(k==='pb') mix.push(['pb2',q*2,'mixed with a little water']);
     else if(k==='brown'||k==='sugar') mix.push(['allulose',1]);
     else if(k==='milk'||k==='milk15') mix.push(['ufmilk',q]);
@@ -1459,8 +1512,9 @@ const F = () => state.ml/BASE_ML;
    Only if nothing matches that way do we fall back to "every word appears somewhere". */
 /* normalise: lower case, accents off, "&" -> "and", apostrophes and punctuation dropped */
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/['’‘`]/g,'').replace(/[^a-z0-9Ͱ-Ͽ]+/g,' ').replace(/\s+/g,' ').trim();
+const BRAND_ALIAS={'Kri Kri':'κρι κρι κρικρι','Nirvana':'νιρβανα','Delta':'δελτα','Algida':'αλγκιντα','Lacta':'λακτα','Papadopoulou':'παπαδοπουλου','Greek classics':'ελληνικα greek','Loux':'λουξ','Epsa':'εψα','Nuii':'νουι',"Ben & Jerry's":'ben jerry'};
 function fieldsOf(v){ if(v._f) return v._f; const nm=x=>{const n=I[x[0]][0];return norm(Array.isArray(n)?n.join(' '):n);};
-  return v._f=[v.name,v.brand,v.flavor,STYLE[v.style],KIND[v.kind]||'',v.program].map(norm).concat([...v.base,...v.mix].map(nm)); }
+  return v._f=[v.name,v.brand,BRAND_ALIAS[v.brand]||'',v.flavor,STYLE[v.style],KIND[v.kind]||'',v.program].map(norm).concat([...v.base,...v.mix].map(nm)); }
 /* one typo allowed for words of 5+ letters (chilled ~ chilld) */
 function near(a,b){ if(Math.abs(a.length-b.length)>1) return false; let i=0,j=0,d=0; while(i<a.length&&j<b.length){ if(a[i]===b[j]){i++;j++;continue;} if(++d>1) return false; if(a.length>b.length) i++; else if(b.length>a.length) j++; else {i++;j++;} } return d+(a.length-i)+(b.length-j)<=1; }
 function wordHit(w,tokens,all){ return all.includes(w)||(w.length>=5&&tokens.some(t=>near(w,t))); }
