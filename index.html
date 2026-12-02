@@ -421,6 +421,7 @@ const I = {
   coconut:['toasted coconut flakes','g',1,660,6.9,65,24,'#F1E6CF'],
   blondie:['blondie','g',1,430,5,20,58,'#D9A85E'],
   peanut:['roasted peanuts','g',1,567,26,49,16,'#C99A5E'],
+  pomj:['pomegranate juice (100%)','ml',1.04,54,0.2,0.3,13],
   macadamia:['macadamia nuts, chopped','g',1,718,8,76,14,'#E9D9B5'],
   cashew:['roasted cashews, chopped','g',1,553,18,44,30,'#DDBE8A'],
   raisin:['raisins','g',1,299,3,0.5,79,'#3B2130'],
@@ -1236,8 +1237,42 @@ R.push(
 );
 { const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
 
+/* ---------- More Nirvana, frozen yogurt and milk shakes ---------- */
+const NV=(id,name,flavor,color,base,mix,o={})=>({id,name,brand:'Nirvana',flavor,style:'full',program:'Ice Cream',color,base,mix,swirl:mix.some(x=>/swirl/.test(x[2]||'')),prep:(base.some(x=>x[0]==='cocoa'&&x[1]>=2)?[BLOOM]:undefined),...o});
+const FY=(id,name,brand,flavor,color,base,mix,o={})=>({id,name,brand,flavor,style:'protein',program:'Frozen Yogurt',kind:'froyo',color,base,mix,swirl:mix.some(x=>/swirl/.test(x[2]||'')),...o});
+const MS=(id,name,brand,flavor,color,base,mix,o={})=>({id,name,brand,flavor,style:'full',program:'Milk Shake',color,base,mix:[['milk',120],...mix],...o});
+R.push(
+ NV('choco-almonds','Choco Almonds','Choco Almonds n Liqueur (alcohol-free)','#5E3A2A',CHOC(3),[['almond',30,'toasted, coated in the melted chocolate'],['dark',20,'melted']],{tip:'A few drops of almond extract stand in for the liqueur.'}),
+ NV('chocolate-nocciola','Chocolate Nocciola','Chocolate Nocciola','#6B4431',[['milk',260],['cream',110],['hazelnut',35,'toasted, blended very fine'],['cocoa',2],['dark',20,'melted into the warm milk'],['sugar',70],['salt',1]],[['hazelnut',15,'chopped']]),
+ NV('waves-of-pleasure','Waves of Pleasure','Waves of Pleasure','#EEDDB8',SW(60),[['caramel',2,'swirl'],['fudge',2,'swirl']],{tip:'For the three-colour waves: spin this tub and a Double Choc Chip tub, then layer spoonfuls of both into one tub and run MIX-IN once with the sauces.'}),
+
+ FY('greek-froyo-original','Greek FroYo Original','Kri Kri','Plain Frozen Greek Yogurt','#FBFAF4',[['greek2',320],['milk',80],['sugar',55],['lemon',0.5]],[],{tip:'Strained 2% yogurt gives the classic tangy Greek froyo. Top with honey and walnuts after spinning.'}),
+ FY('chillbox-original','Original Tart & Fruit','Chillbox','Original frozen yogurt','#FAF8F2',[['greek',300],['milk15',100],['sugar',50],['lemon',1]],[['straw',40,'fresh, on top'],['honey',1,'drizzle']]),
+ FY('pomegranate-froyo','Pomegranate','Pinkberry','Pomegranate Frozen Yogurt','#E7A3B3',[['greek',250],['pomj',120],['sugar',50]],[]),
+ FY('chocolate-hazelnut-froyo','Chocolate Hazelnut','Pinkberry','Chocolate Hazelnut Frozen Yogurt','#8A5E43',[['greek',250],['milk15',100],['cocoa',2],['nutella',1],['sugar',50]],[],{prep:[BLOOM.replace('of the milk','of the milk')]}),
+ FY('pistachio-froyo','Pistachio','Yogurtland','Pistachio Frozen Yogurt','#D8DDB2',[['greek',250],['milk15',120],['pistachio',30,'blended very fine'],['sugar',55]],[]),
+ FY('strawberry-froyo','Strawberry','Yogurtland','Strawberry Frozen Yogurt','#F3B9C3',[['greek',250],['straw',150,'blended'],['sugar',50]],[]),
+ FY('blueberry-froyo','Blueberry','Menchie\'s','Blueberry Frozen Yogurt','#B9A3CC',[['greek',250],['blue',130,'blended'],['sugar',50],['lemon',0.5]],[]),
+ FY('cookies-cream-froyo','Cookies & Cream FroYo','Menchie\'s','Cookies \'n Cream Frozen Yogurt','#EEEBE6',[['greek',260],['milk15',120],['sugar',55],['vanilla',1]],[['oreo',3,'crushed']]),
+ FY('coconut-froyo','Coconut','Yogurtland','Coconut Frozen Yogurt','#F6F3EA',[['greek',250],['lcoco',110],['sugar',55]],[['coconut',8,'toasted, on top']]),
+ FY('passion-fruit-froyo','Passion Fruit','Pint Lab originals','Passion fruit frozen yogurt','#F5D36A',[['greek',260],['passion',80],['milk15',60],['sugar',60]],[]),
+ FY('gym-froyo','Gym FroYo','Pint Lab originals','High-protein frozen yogurt','#F6F1E4',[['skyr',300],['ufmilk',100],['wheyV',1],['honey',2]],[],{tip:'Over 60 g protein per tub. Re-spin once with a splash of milk for a soft-serve swirl.'}),
+
+ MS('salted-caramel-shake','Salted Caramel Shake','Five Guys','Salted Caramel Milkshake','#E5C99E',SW(55),[['caramel',2,'salted']]),
+ MS('peanut-butter-shake','Peanut Butter Shake','Five Guys','Peanut Butter Milkshake','#D8AE76',[['milk',240],['cream',120],['pb',2],['sugar',50],['salt',1]],[['pb',1]]),
+ MS('banana-shake','Banana Shake','Five Guys','Banana Milkshake','#F1E2A8',BAN(),[]),
+ MS('coffee-shake','Coffee Shake','Five Guys','Coffee Milkshake','#C29B78',COF(60,2),[]),
+ MS('malted-shake','Malted Vanilla Shake','Five Guys','Malted Milk Milkshake','#EBD9B8',[['milk',220],['cream',170],['sugar',45],['malt',3],['vanilla',1],['salt',1]],[['malt',1]]),
+ MS('black-and-white-shake','Black & White Shake','Shake Shack','Black & White Shake','#E2D6C7',SW(60),[['fudge',2]]),
+ MS('neapolitan-shake','Neapolitan Shake','In-N-Out','Neapolitan Shake','#E8C4C0',[['milk',220],['cream',150],['straw',60,'blended'],['sugar',60],['vanilla',1]],[['fudge',1.5]]),
+ MS('peach-shake','Peach Shake','Chick-fil-A','Peach Milkshake','#F6CFA0',[['peach',150,'blended'],['milk',150],['cream',130],['sugar',60],['vanilla',1]],[['peach',40,'diced']]),
+ MS('frappe-me-pagoto','Frappé με Παγωτό','Greek classics','Frappé with ice cream','#C8A07A',[['milk',220],['cream',170],['sugar',70],['vanilla',1],['salt',1]],[['instcoffee',2,'shaken with 3 tbsp cold water to a foam']],{tip:'Shake the instant coffee to a thick foam first, then pour it into the well with the milk.'}),
+ MS('protein-coffee-shake','Protein Coffee Shake','Pint Lab originals','Coffee protein shake','#B48A68',[['ufmilk',250],['banana',1],['espresso',1.5],['wheyV',1]],[],{style:'protein',mix:[['milk15',100]]}),
+);
+{ const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
+
 /* sugar per 100 g (includes natural milk and fruit sugars; allulose and stevia count as 0) */
-const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
+const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,pomj:12.5,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
 /* ---------- Helpers ---------- */
 const STYLE = {full:'Full cream',protein:'Protein',dairyfree:'Dairy-free',sorbet:'Sorbet'};
 const KIND = {icecream:'Ice cream & sorbet',gelato:'Gelato',froyo:'Frozen yogurt',milkshake:'Milkshakes',slushie:'Slushies',italian:'Italian ice',drink:'Frozen drinks'};
