@@ -1325,6 +1325,38 @@ R.push(
 );
 { const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
 
+/* ---------- More Delta (Milko and the brands Delta distributes through Cold Sin) and Algida ---------- */
+const DL=(id,name,flavor,color,base,mix,o={})=>T(id,name,'Delta',flavor,color,base,mix,o);
+const AL=(id,name,flavor,color,base,mix,o={})=>T(id,name,'Algida',flavor,color,base,mix,o);
+const MILKO=()=>[['chocmilk',320],['cream',90],['sugar',25],['cocoa',1],['salt',1]];
+R.push(
+ DL('milko-stick','Milko Chocolate Stick','Milko ice cream stick','#9C6B4E',MILKO(),SHELL('milkchoc',40),{tip:'Tastes like frozen Milko with a milk chocolate coating. '+SHELLTIP}),
+ DL('milko-rocket','Milko Rocket Cone','Milko ice cream rocket','#9C6B4E',MILKO(),[['fudge',1.5,'swirl'],...CONE('milkchoc')],{tip:CONETIP}),
+ DL('milko-protein','Milko Protein','Milko chocolate milk, high protein','#9A6B50',[['chocmilk',250],['skyr',120],['wheyC',1],['allulose',1]],[],{style:'protein',program:'Light Ice Cream',tip:'Chocolate milk plus skyr and chocolate protein: tastes like Milko, with about 45 g protein per tub.'}),
+ DL('delta-farm-yogurt-honey','Farm Yogurt Honey & Thyme','Μικρές Οικογενειακές Φάρμες strained yogurt','#F6EED8',[['greek5',300],['milk',90],['honey',4,'thyme honey'],['salt',1]],[['honey',1,'drizzle']],{program:'Frozen Yogurt',kind:'froyo'}),
+ DL('delta-snickers','Peanut Caramel Nougat','Snickers ice cream (Cold Sin)','#C9A06E',[['milk',230],['cream',150],['dulce',2],['pb',1],['sugar',40],['salt',1]],[['peanut',30],['caramel',2,'swirl'],['fluff',1.5,'for the nougat, swirl'],...SHELL('milkchoc',30)],{tip:SHELLTIP}),
+ DL('delta-twix','Caramel Cookie Bar','Twix ice cream (Cold Sin)','#D8B07A',[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',1]],[['shortbread',3,'broken'],['caramel',2,'swirl'],...SHELL('milkchoc',30)],{tip:SHELLTIP}),
+ DL('delta-bounty','Coconut Chocolate Bar','Bounty ice cream (Cold Sin)','#F5F0E4',[['milk',180],['cocomilk',140],['cream',60],['sugar',65],['salt',1]],[['coconut',15,'toasted'],...SHELL('milkchoc',40)],{tip:SHELLTIP}),
+ DL('delta-mars','Malt Nougat Caramel','Mars ice cream (Cold Sin)','#8A5A3E',[['milk',230],['cream',150],['malt',3],['sugar',45],['cocoa',1],['salt',1]],[['caramel',2,'swirl'],['fluff',1.5,'for the nougat, swirl'],...SHELL('milkchoc',30)],{tip:SHELLTIP}),
+ DL('delta-mms','Candy Chocolate Crunch','M&M\'s ice cream (Cold Sin)','#F1E7D6',SW(60),[['candy',40,'lightly crushed'],['fudge',1,'swirl']]),
+ DL('sammontana-pistacchio','Barattolino Pistacchio','Sammontana Barattolino Pistacchio (Cold Sin)','#D3D9A6',[['milk',300],['cream',80],['pistachio',55,'blended very fine'],['sugar',75],['salt',1]],[],{program:'Gelato'}),
+ DL('sammontana-nocciola','Barattolino Nocciola','Sammontana Barattolino Nocciola (Cold Sin)','#C9A47C',[['milk',300],['cream',70],['hazelnut',50,'toasted, blended very fine'],['sugar',75],['salt',1]],[],{program:'Gelato'}),
+ DL('sammontana-amarena','Barattolino Amarena','Sammontana Barattolino Amarena (Cold Sin)','#F3E6E6',[['milk',290],['cream',90],['sugar',70],['vanilla',1],['salt',1]],[['vyssino',3,'amarena cherries in syrup, swirl']],{program:'Gelato'}),
+
+ AL('magic-double-gold-caramel','Double Gold Caramel','Magic Double Gold Caramel','#EFD9A8',VB(55),[['caramel',2.5,'swirl'],['dulce',1,'mixed into the melted chocolate'],...SHELL('milkchoc',35)],{tip:'Magic is the Greek name for Magnum. '+SHELLTIP}),
+ AL('magic-pistachio','Pistachio Shell','Magic Pistachio','#D6DDA8',[['milk',240],['cream',140],['pistcream',2],['sugar',55],['salt',1]],[['pistachio',20,'chopped, stirred into the melted chocolate'],...SHELL('white',35)],{tip:SHELLTIP}),
+ AL('magic-white','White Choc Shell Vanilla','Magic White','#F8F1E2',VB(60),SHELL('white',45),{tip:SHELLTIP}),
+ AL('magic-double-chocolate','Double Chocolate Shell','Magic Double Chocolate','#4F2E21',CHOC(3),[['fudge',2,'swirl'],...SHELL('dark',40)],{tip:SHELLTIP}),
+ AL('magic-almond-algida','Magic Almond','Magic Almond','#F2E5C6',VB(),[['almond',30,'toasted, stirred into the melted chocolate'],...SHELL('milkchoc',40)],{tip:SHELLTIP}),
+ AL('cornetto-strawberry','Cone Strawberry','Cornetto Strawberry','#F4D2DA',VB(60),[['jam',2.5,'strawberry, swirl'],...CONE('white')],{tip:CONETIP}),
+ AL('cornetto-vegan','Vegan Hazelnut Cone','Cornetto vegan (soy) hazelnut','#C9A47C',[['oat',280],['cocomilk',120],['hazelnut',30,'blended very fine'],['sugar',65],['salt',1]],[['hazelnut',15,'chopped'],...CONE('dark')],{style:'dairyfree',tip:'Check that the cone and chocolate are dairy-free. '+CONETIP}),
+ AL('carte-dor-vanilla-hazelnut','Vanilla & Hazelnut Duo',"Carte d'Or Vanilla & Hazelnut",'#E8D4B4',VB(60),[['nutella',2,'swirl'],['hazelnut',20,'chopped']],{program:'Gelato'}),
+ AL('calippo-strawberry','Strawberry Ice','Calippo Φράουλα','#E8475E',[['straw',250,'blended and strained'],['water',150],['sugar',75],['lemon',1]],[],{style:'sorbet',program:'Italian Ice',kind:'italian'}),
+ AL('calippo-lime','Lime Ice','Calippo Lime','#CFE68A',[['lime',8],['water',290],['sugar',95],['zest',1,'lime zest']],[],{style:'sorbet',program:'Italian Ice',kind:'italian'}),
+ AL('evga-kaimaki-vyssino','Kaimaki Sour Cherry','ΕΒΓΑ Καϊμάκι-Βύσσινο','#F8F2EA',[['milk',220],['cream',180],['sugar',70],['mastic',0.5,'ground with 1 tsp of the sugar'],['salt',1]],[['vyssino',3,'with its syrup, swirl']],{tip:'Kaimaki with sour cherry is the classic Greek pairing. Traditional kaimaki uses salepi; here the cream gives the body.'}),
+);
+{ const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
+
 /* sugar per 100 g (includes natural milk and fruit sugars; allulose and stevia count as 0) */
 const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,ruby:52,pistcream:40,pomj:12.5,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
 /* ---------- Helpers ---------- */
@@ -1368,6 +1400,7 @@ function leanOf(r){
   let L=0, allu=0, hasYog=false, hasCC=false; const rest=[];
   for(const [k,q,n] of r.base){
     if(k==='milk'||k==='cream'||k==='milk15'){ L+=q; continue; }
+    if(k==='chocmilk'){ L+=q; allu+=q*0.07; if(!has('cocoa')) rest.push(['cocoa',1.5]); continue; }
     if(k==='sugar'||k==='brown'){ allu+=q; continue; }
     if(k==='oat'){ rest.push(['almondm',q,n]); continue; }
     if(k==='cocomilk'||k==='cococream'){ rest.push(['lcoco',k==='cococream'?q*1.5:q,n]); continue; }
@@ -1512,7 +1545,7 @@ const F = () => state.ml/BASE_ML;
    Only if nothing matches that way do we fall back to "every word appears somewhere". */
 /* normalise: lower case, accents off, "&" -> "and", apostrophes and punctuation dropped */
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/['’‘`]/g,'').replace(/[^a-z0-9Ͱ-Ͽ]+/g,' ').replace(/\s+/g,' ').trim();
-const BRAND_ALIAS={'Kri Kri':'κρι κρι κρικρι','Nirvana':'νιρβανα','Delta':'δελτα','Algida':'αλγκιντα','Lacta':'λακτα','Papadopoulou':'παπαδοπουλου','Greek classics':'ελληνικα greek','Loux':'λουξ','Epsa':'εψα','Nuii':'νουι',"Ben & Jerry's":'ben jerry'};
+const BRAND_ALIAS={'Kri Kri':'κρι κρι κρικρι','Nirvana':'νιρβανα','Delta':'δελτα cold sin','Algida':'αλγκιντα magic magnum','Lacta':'λακτα','Papadopoulou':'παπαδοπουλου','Greek classics':'ελληνικα greek','Loux':'λουξ','Epsa':'εψα','Nuii':'νουι',"Ben & Jerry's":'ben jerry'};
 function fieldsOf(v){ if(v._f) return v._f; const nm=x=>{const n=I[x[0]][0];return norm(Array.isArray(n)?n.join(' '):n);};
   return v._f=[v.name,v.brand,BRAND_ALIAS[v.brand]||'',v.flavor,STYLE[v.style],KIND[v.kind]||'',v.program].map(norm).concat([...v.base,...v.mix].map(nm)); }
 /* one typo allowed for words of 5+ letters (chilled ~ chilld) */
