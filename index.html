@@ -421,6 +421,8 @@ const I = {
   coconut:['toasted coconut flakes','g',1,660,6.9,65,24,'#F1E6CF'],
   blondie:['blondie','g',1,430,5,20,58,'#D9A85E'],
   peanut:['roasted peanuts','g',1,567,26,49,16,'#C99A5E'],
+  figjam:['fig jam','tbsp',20,250,0.5,0.2,62,'#6B3A3F'],
+  wildcherry:['wild cherry syrup or spoon sweet','tbsp',20,280,0.3,0,70,'#7A1028'],
   ruby:['ruby chocolate, chopped','g',1,565,6.4,35,55,'#E79AAE'],
   pistcream:['pistachio cream (spread)','tbsp',15,570,10,40,45,'#9FB25A'],
   pomj:['pomegranate juice (100%)','ml',1.04,54,0.2,0.3,13],
@@ -1357,8 +1359,28 @@ R.push(
 );
 { const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
 
+/* ---------- Kri Kri Heartmade family tubs and Greek Frozen Yogurt 450 ml ---------- */
+const KK=(id,name,flavor,color,base,mix,o={})=>T(id,name,'Kri Kri',flavor,color,base,mix,o);
+R.push(
+ KK('kk-heartmade-stracciatella','Heartmade Stracciatella','Heartmade Stracciatella','#F7F1E4',[['milk',240],['cream',150],['sugar',70],['vanilla',1],['salt',1]],[['dark',40,'melted'],['cocooil',1,'melted with the chocolate']],{tip:'Drizzle the warm chocolate into the well and run MIX-IN once: it shatters into stracciatella flecks.'}),
+ KK('kk-heartmade-banoffee','Heartmade Banoffee','Heartmade Banoffee','#EAD3A0',BAN(),[['dulce',2.5,'swirl'],['graham',2,'broken']]),
+ KK('kk-heartmade-speculoos','Heartmade Speculoos','Heartmade Speculoos','#D2A273',[['milk',240],['cream',130],['biscoff',2],['brown',35],['cinnamon',0.25],['salt',1]],[['biscoff',2,'swirl'],['lotus',4,'broken']]),
+ KK('kk-heartmade-parfait','Parfait Vanilla Cocoa','Heartmade Παρφέ Βανίλια Κακάο','#EFE3CF',[['milk',200],['cream',190],['sugar',70],['vanilla',2],['salt',1]],[['fudge',2.5,'cocoa ripple, swirl']],{tip:'Parfait is the extra-creamy style, so this base uses more cream than milk. Run MIX-IN once to keep a clear cocoa ripple.'}),
+ KK('kk-heartmade-fig','Heartmade Fig','Heartmade Σύκο','#E9D6D2',[['milk',230],['cream',160],['sugar',45],['honey',1],['salt',1]],[['figjam',2.5,'swirl'],['figs',30,'dried, chopped']]),
+ KK('kk-heartmade-vanilla-cocoa','Heartmade Vanilla & Cocoa','Heartmade Βανίλια & Κακάο','#D9C2A6',VB(),[['fudge',2,'swirl']],{tip:'For the two-flavour tub: spin this vanilla tub and a Classic Chocolate tub, then pack half of each side by side.'}),
+ KK('kk-heartmade-wild-cherry','Heartmade Wild Cherry','Heartmade Αγριοκέρασο','#F2DCE0',VB(60),[['wildcherry',3,'swirl'],['cherry',40,'halved, patted dry']]),
+ KK('kk-heartmade-cookies-cream','Heartmade Cookies & Cream','Heartmade Cookies & Cream','#ECE7DF',SW(60),[['oreo',6,'half crumbs, half quarters']]),
+ KK('kk-heartmade-zero-strawberry','Heartmade 0% Sugar Vanilla Strawberry','Heartmade 0% Ζάχαρη (vanilla with strawberry syrup)','#F6E8E6',[['ufmilk',280],['skyr',100],['lcc',1],['allulose',4],['vanilla',2]],[['straw',60,'cooked down with 1 tbsp allulose into a syrup, cooled, swirl']],{style:'protein',program:'Light Ice Cream'}),
+ KK('kk-heartmade-kaimaki','Heartmade Kaimaki','Heartmade Καϊμάκι','#FBF7EE',[['milk',220],['cream',180],['sugar',72],['mastic',0.5,'ground with 1 tsp of the sugar'],['salt',1]],[]),
+ KK('kk-heartmade-praline-biscuit','Heartmade Praline & Biscuit','Heartmade Πραλίνα & Μπισκότο','#C9A47C',[['milk',240],['cream',130],['nutella',2],['sugar',40],['salt',1]],[['petitbeurre',4,'broken'],['hazelnut',15,'chopped']]),
+ KK('kk-heartmade-pistachio','Heartmade Pistachio','Heartmade Φυστίκι','#D5DBA8',[['milk',250],['cream',130],['pistachio',50,'blended very fine'],['sugar',70],['salt',1]],[]),
+ KK('kk-froyo-hazelnut','Greek FroYo Hazelnut','Greek Frozen Yogurt Hazelnut 450ml','#E6D3B8',[['greek2',280],['milk',80],['hazelnut',30,'toasted, blended very fine'],['sugar',60]],[['hazelnut',10,'chopped']],{program:'Frozen Yogurt',kind:'froyo'}),
+ KK('kk-froyo-sorbet-peach','FroYo & Peach Sorbet','Greek Frozen Yogurt & Ροδάκινο sorbet','#F7C99A',[['greek2',200],['peach',180,'blended'],['sugar',50],['lemon',0.5]],[['peach',40,'diced']],{program:'Frozen Yogurt',kind:'froyo',tip:'The stick pairs frozen yogurt with a peach sorbet layer; blending peach into the base gives both in one tub.'}),
+);
+{ const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
+
 /* sugar per 100 g (includes natural milk and fruit sugars; allulose and stevia count as 0) */
-const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,ruby:52,pistcream:40,pomj:12.5,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
+const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,figjam:55,wildcherry:65,ruby:52,pistcream:40,pomj:12.5,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
 /* ---------- Helpers ---------- */
 const STYLE = {full:'Full cream',protein:'Protein',dairyfree:'Dairy-free',sorbet:'Sorbet'};
 const KIND = {icecream:'Ice cream & sorbet',gelato:'Gelato',froyo:'Frozen yogurt',milkshake:'Milkshakes',slushie:'Slushies',italian:'Italian ice',drink:'Frozen drinks'};
@@ -1410,11 +1432,11 @@ function leanFroyo(r){
     if(k==='dulce'||k==='caramel'){ rest.push(['sfcaramel',q]); continue; }
     rest.push([k,q,n]);
   }
-  const keep=Math.round(Math.min(liq,50));
-  const base=[['greek',Math.round((yog+liq-keep)/10)*10],...(keep?[['milk15',keep,'just enough to blend']]:[]),...(allu?[['allulose',Math.min(5,Math.max(1,r2(allu/14)))]]:[]),...rest];
-  const mix=r.mix.map(([k,q,n])=>k==='caramel'||k==='dulce'?['sfcaramel',q,n]:k==='fudge'?['sfchoc',q,n]:k==='honey'?[k,Math.min(q,0.5),n]:k==='jam'?[k,Math.max(1,r2(q/2)),n]:HALVE.has(k)?[k,I[k][1]==='g'?Math.max(8,Math.round(q/2)):Math.max(1,Math.ceil(q/2)),n]:[k,q,n]);
+  const keep=Math.round(Math.min(Math.max(liq,30),60));
+  const base=[['greek',Math.round((yog+Math.max(0,liq-keep)-15)/10)*10],['lcc',1,'for a smoother spin'],['milk15',keep,'just enough to blend'],...(allu?[['allulose',Math.min(5,Math.max(1,r2(allu/14)))]]:[]),...rest];
+  const mix=r.mix.map(([k,q,n])=>k==='caramel'||k==='dulce'?['sfcaramel',q,n]:k==='fudge'?['sfchoc',q,n]:k==='honey'?[k,Math.min(q,0.5),n]:(k==='jam'||k==='figjam'||k==='wildcherry')?[k,Math.max(1,r2(q/2)),n]:HALVE.has(k)?[k,I[k][1]==='g'?Math.max(8,Math.round(q/2)):Math.max(1,Math.ceil(q/2)),n]:[k,q,n]);
   const out={...r,base,mix,lean:true,program:'Frozen Yogurt'};
-  out.cc=false; out.nut=nutrition(out); out.n=ingCount(out);
+  out.cc=true; out.nut=nutrition(out); out.n=ingCount(out);
   return out;
 }
 function leanOf(r){
@@ -1465,7 +1487,7 @@ function leanOf(r){
     else if(k==='ccg') mix.push(['lccg',q,n]);
     else if(k==='nutella'||k==='biscoff'||k==='pistcream') mix.push([k,1,n]);
     else if(k==='honey'||k==='vanilia') mix.push([k,Math.min(q,0.5),n]);
-    else if(k==='jam') mix.push([k,Math.max(1,r2(q/2)),n]);
+    else if(k==='jam'||k==='figjam'||k==='wildcherry') mix.push([k,Math.max(1,r2(q/2)),n]);
     else if(k==='pb') mix.push(['pb2',q*2,'mixed with a little water']);
     else if(k==='brown'||k==='sugar') mix.push(['allulose',1]);
     else if(k==='milk'||k==='milk15') mix.push(['ufmilk',q]);
@@ -1702,7 +1724,7 @@ function openRecipe(r0){
        <div class="dtools"><button class="btn primary" type="button" id="cookBtn">${lastCook&&lastCook.key===cookKey(r0)&&lastCook.i>0?`▶ Resume cooking · step ${lastCook.i}`:'▶ Cooking mode'}</button>${freezeChip(r.id,true)}</div>
        <h3>Method</h3>
        <ol class="steps">${steps(r).map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>
-       ${state.lean&&!r.leanSame&&r.kind==='froyo'?`<div class="tip"><b>Lean swaps.</b> All the milk and yogurt becomes 0% strained Greek yogurt, with just 50 ml milk left so it blends. Sugar becomes allulose, sauces go sugar-free. It spins up firmer and tangier: let it sit 10 minutes and expect one or two re-spins.</div>`:''}${state.lean&&!r.leanSame&&r.kind!=='froyo'?`<div class="tip"><b>Lean swaps.</b> Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.</div>`:''}
+       ${state.lean&&!r.leanSame&&r.kind==='froyo'?`<div class="tip"><b>Lean swaps.</b> All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes allulose, sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.</div>`:''}${state.lean&&!r.leanSame&&r.kind!=='froyo'?`<div class="tip"><b>Lean swaps.</b> Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.</div>`:''}
        ${r.tip?`<div class="tip"><b>Tip.</b> ${esc(r.tip)}</div>`:''}
        <div class="dactions"><button class="btn" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}">${favs.has(r.id)?'Saved':'Save recipe'}</button>
        <button class="btn" type="button" id="copyBtn">Copy recipe</button></div>
