@@ -998,7 +998,7 @@ const R = [
  {id:'cookie-butter',name:'Cookie Butter',brand:'Pint Lab originals',flavor:'Lotus Biscoff',style:'full',program:'Ice Cream',color:'#C79262',
   base:[['milk',240],['cream',120],['biscoff',3],['sugar',30],['salt',1]],mix:[['lotus',4,'broken']]},
  {id:'strawberry-honey-yogurt',name:'Strawberry Honey Yogurt',brand:'Pint Lab originals',flavor:'3-ingredient strawberry',style:'protein',program:'Frozen Yogurt',kind:'froyo',color:'#EFA2B1',
-  base:[['straw',230,'blended'],['milk15',80],['skyr',140],['lcc',1],['wheyV',1],['honey',3]],mix:[],
+  base:[['straw',200,'blended'],['milk15',70],['skyr',130],['lcc',1],['wheyV',1],['honey',3]],mix:[],
   tip:'The viral version is strawberries, milk and honey. Skyr and a scoop of protein turn it into a 40 g protein pint. Honey keeps the fruit from going rock-hard.'},
  {id:'banana-pb-nice-cream',name:'Banana PB Nice Cream',brand:'Pint Lab originals',flavor:'Banana nice cream',style:'dairyfree',program:'Light Ice Cream',color:'#F0DF9E',
   base:[['banana',3,'very ripe'],['almondm',90],['pb',2]],mix:[],
@@ -1394,7 +1394,31 @@ R.forEach(r=>{ r.kind=r.kind||(r.program==='Gelato'?'gelato':r.program==='Milk S
 const BASE_ML=473;
 const HALVE=new Set(['ruby','peanut','macadamia','cashew','popcorn','gingersnap','marzipan','shortbread','blondie','crisps','oatcookie','cookie','coconut','milkchoc','caprice','diples','sokolatopita','pasteli','karidopita','revani','sponge','choux','petitbeurre','loukoumas','halva','kataifi','tsoureki','melomakarono','kourabies','white','hazelnut','wafer','dark','chips','minichips','dough','brownie','pbcup','candy','toffee','cake','lotus','crunchbar','beans','walnut','pecan','almond','pistachio']);
 const r2=x=>Math.round(x*2)/2;
+/* Lean frozen yogurt: everything dairy becomes 0% strained yogurt, keeping only 50 ml liquid so it blends */
+function leanFroyo(r){
+  const YOG=new Set(['greek','greek2','greek5','skyr']), LIQ=new Set(['milk','milk15','ufmilk','cream','chocmilk']);
+  let yog=0, liq=0, allu=0; const rest=[];
+  for(const [k,q,n] of r.base){
+    if(YOG.has(k)){ yog+=q; continue; }
+    if(LIQ.has(k)){ liq+=q; continue; }
+    if(k==='sugar'||k==='brown'){ allu+=q; continue; }
+    if(k==='honey'){ rest.push(['honey',Math.min(q,1)]); if(q>1) allu+=(q-1)*21; continue; }
+    if(k==='condensed'){ allu+=q*0.55; liq+=q*0.45; continue; }
+    if(k==='cocomilk'){ rest.push(['lcoco',q,n]); continue; }
+    if(k==='nutella'||k==='biscoff'||k==='pistcream'){ rest.push([k,1]); continue; }
+    if(k==='pistachio'||k==='hazelnut'){ rest.push([k,Math.round(q*0.5),n]); continue; }
+    if(k==='dulce'||k==='caramel'){ rest.push(['sfcaramel',q]); continue; }
+    rest.push([k,q,n]);
+  }
+  const keep=Math.round(Math.min(liq,50));
+  const base=[['greek',Math.round((yog+liq-keep)/10)*10],...(keep?[['milk15',keep,'just enough to blend']]:[]),...(allu?[['allulose',Math.min(5,Math.max(1,r2(allu/14)))]]:[]),...rest];
+  const mix=r.mix.map(([k,q,n])=>k==='caramel'||k==='dulce'?['sfcaramel',q,n]:k==='fudge'?['sfchoc',q,n]:k==='honey'?[k,Math.min(q,0.5),n]:k==='jam'?[k,Math.max(1,r2(q/2)),n]:HALVE.has(k)?[k,I[k][1]==='g'?Math.max(8,Math.round(q/2)):Math.max(1,Math.ceil(q/2)),n]:[k,q,n]);
+  const out={...r,base,mix,lean:true,program:'Frozen Yogurt'};
+  out.cc=false; out.nut=nutrition(out); out.n=ingCount(out);
+  return out;
+}
 function leanOf(r){
+  if(r.kind==='froyo') return leanFroyo(r);
   if(r.style==='protein'||r.style==='sorbet') return {...r,lean:true,leanSame:true};
   const has=k=>r.base.some(x=>x[0]===k), choc=has('cocoa');
   let L=0, allu=0, hasYog=false, hasCC=false; const rest=[];
@@ -1678,7 +1702,7 @@ function openRecipe(r0){
        <div class="dtools"><button class="btn primary" type="button" id="cookBtn">${lastCook&&lastCook.key===cookKey(r0)&&lastCook.i>0?`▶ Resume cooking · step ${lastCook.i}`:'▶ Cooking mode'}</button>${freezeChip(r.id,true)}</div>
        <h3>Method</h3>
        <ol class="steps">${steps(r).map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>
-       ${state.lean&&!r.leanSame?`<div class="tip"><b>Lean swaps.</b> Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.</div>`:''}
+       ${state.lean&&!r.leanSame&&r.kind==='froyo'?`<div class="tip"><b>Lean swaps.</b> All the milk and yogurt becomes 0% strained Greek yogurt, with just 50 ml milk left so it blends. Sugar becomes allulose, sauces go sugar-free. It spins up firmer and tangier: let it sit 10 minutes and expect one or two re-spins.</div>`:''}${state.lean&&!r.leanSame&&r.kind!=='froyo'?`<div class="tip"><b>Lean swaps.</b> Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.</div>`:''}
        ${r.tip?`<div class="tip"><b>Tip.</b> ${esc(r.tip)}</div>`:''}
        <div class="dactions"><button class="btn" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}">${favs.has(r.id)?'Saved':'Save recipe'}</button>
        <button class="btn" type="button" id="copyBtn">Copy recipe</button></div>
