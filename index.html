@@ -1826,7 +1826,7 @@ const F = () => state.ml/BASE_ML;
    Only if nothing matches that way do we fall back to "every word appears somewhere". */
 /* normalise: lower case, accents off, "&" -> "and", apostrophes and punctuation dropped */
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/['’‘`]/g,'').replace(/[^a-z0-9Ͱ-Ͽ]+/g,' ').replace(/\s+/g,' ').trim();
-const BRAND_ALIAS={'Kri Kri':'κρι κρι κρικρι','Nirvana':'νιρβανα','Delta':'δελτα cold sin','Algida':'αλγκιντα magic magnum εβγα evga scandal','Lacta':'λακτα','Papadopoulou':'παπαδοπουλου','Greek classics':'ελληνικα greek','Loux':'λουξ','Epsa':'εψα','Nuii':'νουι',"Ben & Jerry's":'ben jerry'};
+const BRAND_ALIAS={'Kri Kri':'κρι κρι κρικρι','Nirvana':'νιρβανα','Delta':'δελτα cold sin','Algida':'αλγκιντα magic magnum','Lacta':'λακτα','Papadopoulou':'παπαδοπουλου','Greek classics':'ελληνικα greek','Loux':'λουξ','Epsa':'εψα','Nuii':'νουι',"Ben & Jerry's":'ben jerry'};
 function fieldsOf(v){ if(v._f) return v._f; const nm=x=>{const n=I[x[0]][0];return norm(Array.isArray(n)?n.join(' '):n);};
   return v._f=[v.name,v.brand,BRAND_ALIAS[v.brand]||'',v.flavor,STYLE[v.style],KIND[v.kind]||'',v.program].map(norm).concat([...v.base,...v.mix].map(nm)).concat([...v.base,...v.mix].map(x=>{const n=ING_EL[x[0]];return n?norm(Array.isArray(n)?n.join(' '):n):'';})); }
 /* one typo allowed for words of 5+ letters (chilled ~ chilld) */
