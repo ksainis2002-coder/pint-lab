@@ -265,6 +265,31 @@ dialog.cook[open]{display:flex;flex-direction:column}
 .card .fav{z-index:1}
 .dbody h3,.sheet-body h3{font-family:var(--f-body)}
 table.nut td:first-child{border-bottom:1px solid var(--line)}
+
+/* ---- shopping list ---- */
+.sh-recipes{display:flex;flex-direction:column;gap:8px}
+.sh-rec{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sh-rec svg.pint{width:36px;height:36px;flex:none}
+.sh-rec .t{flex:1;min-width:0}
+.sh-rec b{display:block;font:600 14px/1.25 var(--f-display)}
+.sh-rec small{font-size:12px;color:var(--muted)}
+.sh-rec small.ok{color:var(--protein);font-weight:600}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+.stepper button{width:34px;height:34px;border:0;background:transparent;cursor:pointer;font-size:16px;color:var(--ink)}
+.stepper span{min-width:44px;text-align:center;font:500 12.5px var(--f-mono)}
+.sh-x{width:34px;height:34px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;border-radius:8px;flex:none}
+.sh-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sh-list button{width:100%;display:grid;grid-template-columns:26px 92px 1fr;gap:8px;align-items:center;text-align:left;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);cursor:pointer;font-size:14.5px;min-height:46px;color:var(--ink)}
+.sh-list .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:var(--accent-ink);font-size:13px}
+.sh-list button[aria-checked="true"] .box{background:var(--protein);border-color:var(--protein)}
+.sh-list button[aria-checked="true"] .nm{color:var(--muted)}
+.sh-list .q{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.sh-list small{color:var(--muted)}
+.sh-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:14px}
+.sh-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sh-head .linkbtn{padding:0}
+.have-line{font-size:13.5px;margin:0 0 10px;color:var(--muted)}
+.have-line b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -286,6 +311,7 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
     </label>
     <button class="btn" id="leanBtn" type="button" aria-pressed="false" title="Show the low-fat version of every recipe">Lean</button>
     <button class="btn iconbtn" id="setupBtn" type="button" aria-haspopup="dialog" aria-label="Setup and filters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="lbl">Setup</span><span class="badge" id="setupBadge" hidden></span></button>
+    <button class="btn iconbtn" id="shopBtn" type="button" aria-haspopup="dialog" aria-label="Shopping list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="lbl">List</span><span class="badge" id="shopBadge" hidden></span></button>
     <button class="btn iconbtn" id="favBtn" type="button" aria-pressed="false" aria-label="Saved recipes"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span id="favCount" class="mono">0</span></button>
   </div>
   <div class="kinds" id="kinds" role="group" aria-label="Section"></div>
@@ -320,6 +346,7 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
 </dialog>
 
 <dialog id="cook" class="cook" aria-label="Cooking mode"></dialog>
+<dialog id="shop" class="sheet" aria-labelledby="shopTitle"></dialog>
 
 <main class="wrap">
   <div class="countrow"><p class="count" id="count" aria-live="polite"></p><button class="linkbtn" type="button" id="setupSummary"></button></div>
@@ -1379,6 +1406,21 @@ R.push(
 );
 { const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
 
+/* ---------- More Algida ---------- */
+R.push(
+ AL('magic-mint','Mint Shell','Magic Mint','#DDEEDF',MNT(),SHELL('dark',40),{tip:SHELLTIP}),
+ AL('magic-double-raspberry','Double Raspberry Shell','Magic Double Raspberry','#F2C8D2',[['milk',200],['cream',160],['rasp',80,'blended and strained'],['sugar',70],['salt',1]],[['jam',2,'raspberry, swirl'],...SHELL('dark',35)],{tip:SHELLTIP}),
+ AL('magic-double-cherry','Double Cherry Shell','Magic Double Cherry','#F1D3DA',VB(60),[['cherry',50,'halved, patted dry'],['wildcherry',1.5,'swirl'],...SHELL('dark',35)],{tip:SHELLTIP}),
+ AL('magic-cookie-crumble','Cookie Crumble Shell','Magic Cookie Crumble','#EFE6D6',VB(60),[['cookie',2,'crumbled into the melted chocolate'],...SHELL('milkchoc',35)],{tip:SHELLTIP}),
+ AL('carte-dor-tiramisu','Tiramisù',"Carte d'Or Tiramisù",'#E6D5BB',[['milk',240],['mascarpone',90],['cream',40],['sugar',65],['espresso',1.5],['salt',1]],[['savoiardi',3,'broken'],['cocoa',1,'dusted on top']],{program:'Gelato'}),
+ AL('carte-dor-strawberry','Strawberry',"Carte d'Or Strawberry",'#F2B9C3',[['straw',180,'blended'],['milk',130],['cream',130],['sugar',70],['lemon',0.5],['salt',1]],[],{program:'Gelato'}),
+ AL('carte-dor-lemon-sorbet','Lemon Sorbet',"Carte d'Or Lemon Sorbet",'#F6F1B6',[['lemonml',120],['water',270],['sugar',95],['zest',1.5]],[],{style:'sorbet',program:'Sorbet'}),
+ AL('solero-red-fruits','Red Fruits & Vanilla','Solero Red Fruits','#E46A84',[['straw',120],['rasp',80],['greek2',100],['milk',60],['sugar',70],['lemon',1]],[['jam',1.5,'red berry, swirl']],{tip:'Solero is a fruit sorbet around a creamy core; yogurt in the base gives you both in one tub.'}),
+ AL('viennetta-mint','Layered Mint Crisp','Viennetta Mint','#DDEEDF',MNT(),[['dark',45,'melted'],['cocooil',2,'melted with the chocolate']],{tip:'For the Viennetta layers: after spinning, spoon a third into a bowl, drizzle a thin chocolate layer, let it set, repeat twice. Freeze 15 minutes.'}),
+ AL('viennetta-chocolate','Layered Chocolate Crisp','Viennetta Chocolate','#6A4331',CHOC(2.5),[['dark',45,'melted'],['cocooil',2,'melted with the chocolate']],{tip:'For the Viennetta layers: after spinning, spoon a third into a bowl, drizzle a thin chocolate layer, let it set, repeat twice. Freeze 15 minutes.'}),
+);
+{ const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
+
 /* sugar per 100 g (includes natural milk and fruit sugars; allulose and stevia count as 0) */
 const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,figjam:55,wildcherry:65,ruby:52,pistcream:40,pomj:12.5,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
 /* ---------- Helpers ---------- */
@@ -1638,6 +1680,7 @@ function render(){
   const list=filtered();
   $('#favCount').textContent=favs.size;
   if(typeof setupSummary==='function') setupSummary();
+  if(typeof shopBadge==='function') shopBadge();
   const sn=document.getElementById('showN'); if(sn) sn.textContent=list.length?`Show ${list.length} recipes`:'No matches';
   $('#count').textContent=`${state.kind==='all'?'':KIND[state.kind]+' · '}${list.length} of ${R.length} recipes${state.lean?' · lean':''}`;
   renderShelf(); renderActive();
@@ -1726,7 +1769,7 @@ function openRecipe(r0){
        <ol class="steps">${steps(r).map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>
        ${state.lean&&!r.leanSame&&r.kind==='froyo'?`<div class="tip"><b>Lean swaps.</b> All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes allulose, sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.</div>`:''}${state.lean&&!r.leanSame&&r.kind!=='froyo'?`<div class="tip"><b>Lean swaps.</b> Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.</div>`:''}
        ${r.tip?`<div class="tip"><b>Tip.</b> ${esc(r.tip)}</div>`:''}
-       <div class="dactions"><button class="btn" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}">${favs.has(r.id)?'Saved':'Save recipe'}</button>
+       ${haveLine(r)}<div class="dactions"><button class="btn${shop[r.id]?' primary':''}" type="button" data-shopadd="${r.id}" aria-pressed="${!!shop[r.id]}">${shop[r.id]?'✓ In shopping list':'+ Shopping list'}</button><button class="btn" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}">${favs.has(r.id)?'Saved':'Save recipe'}</button>
        <button class="btn" type="button" id="copyBtn">Copy recipe</button></div>
        <div class="log"><button class="btn" type="button" id="madeBtn">${(log[r.id]&&log[r.id].n)?`Made it ×${log[r.id].n} · add one`:'I made this'}</button>
        <label for="note-${r.id}" hidden>My notes</label><textarea id="note-${r.id}" data-note="${r.id}" placeholder="My notes: re-spins needed, sweetness, what to change next time">${esc((log[r.id]&&log[r.id].note)||'')}</textarea></div>
@@ -1743,6 +1786,7 @@ function setLean(v){ state.lean=v; $('#leanBtn').setAttribute('aria-pressed',v);
 dlg.addEventListener('click',e=>{
   if(e.target===dlg||e.target.closest('[data-close]')){ closeDlg(); return; }
   if(e.target.closest('#cookBtn')){ openCook(cur); return; }
+  const sa=e.target.closest('[data-shopadd]'); if(sa){ toggleShop(sa.dataset.shopadd); openRecipe(cur); return; }
   if(e.target.closest('#madeBtn')){ const L=log[cur.id]=log[cur.id]||{n:0,note:''}; L.n++; saveLog(); render(); openRecipe(cur); return; }
   const ln=e.target.closest('[data-lean]'); if(ln){ setLean(ln.dataset.lean==='1'); return; }
   const f=e.target.closest('[data-fav]'); if(f){ toggleFav(f.dataset.fav); return; }
@@ -1752,7 +1796,7 @@ dlg.addEventListener('click',e=>{
     try{ navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,b)); }catch(err){ fallbackCopy(txt,b); }
   }
 });
-function fallbackCopy(txt,b){ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; dlg.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); b.textContent=ok?'Copied':'Copy not allowed here'; setTimeout(()=>b.textContent='Copy recipe',1800); }
+function fallbackCopy(txt,b){ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; (b.closest('dialog')||document.body).appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); b.textContent=ok?'Copied':'Copy not allowed here'; setTimeout(()=>b.textContent='Copy recipe',1800); }
 function closeDlg(){ if(dlg.open) dlg.close(); }
 dlg.addEventListener('input',e=>{ const t=e.target.closest('[data-note]'); if(!t) return; const L=log[t.dataset.note]=log[t.dataset.note]||{n:0,note:''}; L.note=t.value; saveLog(); });
 dlg.addEventListener('close',()=>{ if(location.hash.startsWith('#r-')) history.replaceState(null,'',location.pathname+location.search); cur=null; });
@@ -1917,9 +1961,68 @@ window.addEventListener('scroll',()=>{ totop.hidden=window.scrollY<900; },{passi
 document.addEventListener('keydown',e=>{ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){ e.preventDefault(); $('#q').focus(); } });
 renderQuick();
 
+
+/* ---------- Shopping list & pantry ---------- */
+let shop={}; try{ shop=JSON.parse(localStorage.getItem('pintlab-shop')||'{}'); }catch(e){}
+let have=new Set(); try{ have=new Set(JSON.parse(localStorage.getItem('pintlab-have')||'[]')); }catch(e){}
+const saveShop=()=>store('pintlab-shop',JSON.stringify(shop)), saveHave=()=>store('pintlab-have',JSON.stringify([...have]));
+const shopDlg=$('#shop');
+function toggleShop(id){ if(shop[id]) delete shop[id]; else shop[id]=1; saveShop(); shopBadge(); }
+function shopBadge(){ const n=Object.keys(shop).filter(id=>R.some(r=>r.id===id)).length, b=$('#shopBadge'); if(!b) return; b.hidden=!n; b.textContent=n; }
+const SKIPKEYS=new Set(['water']);
+function recipeKeys(v){ return [...new Set([...v.base,...v.mix].map(x=>x[0]).filter(k=>!SKIPKEYS.has(k)))]; }
+function haveLine(r){ if(!have.size) return ''; const ks=recipeKeys(r), got=ks.filter(k=>have.has(k)).length;
+  return `<p class="have-line">${got===ks.length?'<b>You have everything for this one.</b>':`You have <b>${got} of ${ks.length}</b> ingredients. Missing: ${esc(ks.filter(k=>!have.has(k)).map(k=>{const n=I[k][0];return (Array.isArray(n)?n[1]:n).split(/[,(]/)[0].trim();}).join(', '))}.`}</p>`; }
+function shopItems(){
+  const tot=new Map(), m=F();
+  for(const [id,t] of Object.entries(shop)){ const r0=R.find(x=>x.id===id); if(!r0) continue; const v=view(r0);
+    for(const [k,q] of [...v.base,...v.mix]){ if(SKIPKEYS.has(k)) continue; tot.set(k,(tot.get(k)||0)+q*t); } }
+  return [...tot.entries()].map(([k,q])=>({k,q,l:line([k,q],m)}));
+}
+function renderShop(){
+  const ids=Object.keys(shop).filter(id=>R.some(r=>r.id===id));
+  if(!ids.length){
+    shopDlg.innerHTML=`<div class="sheet-head"><h2 id="shopTitle">Shopping list</h2><button class="close" type="button" data-shopclose aria-label="Close">×</button></div>
+     <div class="sheet-body"><div class="sh-empty">Your list is empty. Open any recipe and tap <b>+ Shopping list</b>. Ingredients from every recipe you add are combined here, scaled to your ${state.ml} ml tub.</div></div>`;
+    return;
+  }
+  const items=shopItems(), need=items.filter(x=>!have.has(x.k)), got=items.filter(x=>have.has(x.k));
+  const li=x=>`<li><button type="button" role="checkbox" aria-checked="${have.has(x.k)}" data-have="${x.k}"><span class="box">${have.has(x.k)?'✓':''}</span><span class="q">${esc(x.l.q)}</span><span class="nm">${esc(x.l.name)}</span></button></li>`;
+  const recs=ids.map(id=>{ const r0=R.find(x=>x.id===id), v=view(r0), ks=recipeKeys(v), miss=ks.filter(k=>!have.has(k)).length;
+    return `<div class="sh-rec">${pintSVG(r0,36)}<div class="t"><b>${esc(r0.name)}</b><small class="${miss?'':'ok'}">${miss?`${miss} of ${ks.length} ingredients missing`:'Ready to make'}${state.lean&&!v.leanSame?' · lean':''}</small></div>
+      <div class="stepper" role="group" aria-label="Tubs of ${esc(r0.name)}"><button type="button" data-tubs="${id}" data-d="-1" aria-label="One tub fewer">−</button><span>${shop[id]} tub${shop[id]>1?'s':''}</span><button type="button" data-tubs="${id}" data-d="1" aria-label="One tub more">+</button></div>
+      <button class="sh-x" type="button" data-shoprm="${id}" aria-label="Remove ${esc(r0.name)} from list">×</button></div>`; }).join('');
+  shopDlg.innerHTML=`<div class="sheet-head"><h2 id="shopTitle">Shopping list</h2><button class="close" type="button" data-shopclose aria-label="Close">×</button></div>
+   <div class="sheet-body">
+    <section><div class="sh-head"><h3>Recipes</h3><button class="linkbtn" type="button" data-shopclear>Clear list</button></div><div class="sh-recipes">${recs}</div></section>
+    <section><div class="sh-head"><h3>To buy · ${need.length}</h3></div>${need.length?`<ul class="sh-list">${need.map(li).join('')}</ul>`:'<div class="sh-empty">You have everything. Time to freeze some tubs.</div>'}</section>
+    ${got.length?`<section><div class="sh-head"><h3>Already have · ${got.length}</h3><button class="linkbtn" type="button" data-haveclear>Untick all</button></div><ul class="sh-list">${got.map(li).join('')}</ul></section>`:''}
+    <p class="note">Tap an ingredient when you have it; it moves to “Already have” and stays ticked for future lists. Amounts are for your ${state.ml} ml tub${state.lean?', lean versions':''}.</p>
+   </div>
+   <div class="sheet-foot"><button class="btn" type="button" id="shopCopy">Copy list</button><button class="btn primary" type="button" data-shopclose>Done</button></div>`;
+}
+function openShop(){ renderShop(); if(!shopDlg.open) shopDlg.showModal(); }
+$('#shopBtn').addEventListener('click',openShop);
+shopDlg.addEventListener('click',e=>{
+  const t=e.target;
+  if(t===shopDlg||t.closest('[data-shopclose]')){ shopDlg.close(); return; }
+  const body=shopDlg.querySelector('.sheet-body'), st=body?body.scrollTop:0;
+  const keep=()=>{ const b=shopDlg.querySelector('.sheet-body'); if(b) b.scrollTop=st; };
+  const h=t.closest('[data-have]'); if(h){ const k=h.dataset.have; have.has(k)?have.delete(k):have.add(k); saveHave(); renderShop(); keep(); const f=shopDlg.querySelector(`[data-have="${k}"]`); if(f) f.focus({preventScroll:true}); return; }
+  const tb=t.closest('[data-tubs]'); if(tb){ const id=tb.dataset.tubs; shop[id]=Math.max(1,Math.min(9,(shop[id]||1)+(+tb.dataset.d))); saveShop(); renderShop(); keep(); const f=shopDlg.querySelector(`[data-tubs="${id}"][data-d="${tb.dataset.d}"]`); if(f) f.focus({preventScroll:true}); return; }
+  const rm=t.closest('[data-shoprm]'); if(rm){ delete shop[rm.dataset.shoprm]; saveShop(); shopBadge(); renderShop(); keep(); return; }
+  if(t.closest('[data-shopclear]')){ shop={}; saveShop(); shopBadge(); renderShop(); return; }
+  if(t.closest('[data-haveclear]')){ have.clear(); saveHave(); renderShop(); keep(); return; }
+  if(t.closest('#shopCopy')){ const b=t.closest('#shopCopy'); const items=shopItems().filter(x=>!have.has(x.k));
+    const txt='Pint Lab shopping list\n'+items.map(x=>`☐ ${x.l.q} ${x.l.name}`).join('\n');
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy list',1600);};
+    try{ navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,b)); }catch(err){ fallbackCopy(txt,b); } }
+});
+shopDlg.addEventListener('close',()=>{ if(dlg.open&&cur) openRecipe(cur); });
+
 document.documentElement.lang='en';
 $('#total').textContent=R.length;
-renderKinds(); renderStyles(); renderBrands(); render(); setupSummary(); route();
+renderKinds(); renderStyles(); renderBrands(); render(); setupSummary(); shopBadge(); route();
 </script>
 
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
