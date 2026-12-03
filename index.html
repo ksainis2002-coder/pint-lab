@@ -294,6 +294,12 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
 .shelf.ready{background:color-mix(in srgb,var(--protein) 10%,var(--surface-2))}
 .tubcard .go{height:36px;padding:0 12px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
 .tubcard small.cnt{color:var(--muted)}
+
+.hdr-actions{display:flex;gap:8px;align-items:center}
+@media (max-width:640px){.brandrow{flex-wrap:nowrap}#surprise span{display:none}#surprise{padding:0 11px}}
+.set-seg{display:flex;gap:4px;padding:3px;background:var(--surface-2);border-radius:11px}
+.set-seg button{flex:1;border:0;background:transparent;height:40px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--muted)}
+.set-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -302,55 +308,56 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
 <header class="top"><div class="wrap">
   <div class="brandrow">
     <h1>Pint<span>Lab</span></h1>
-    <button class="btn ghost" id="surprise" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg> Surprise me</button>
+    <div class="hdr-actions"><button class="btn ghost" id="surprise" type="button" data-i18n-aria aria-label="Surprise me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg> <span data-i18n>Surprise me</span></button><button class="btn iconbtn" id="settingsBtn" type="button" aria-haspopup="dialog" data-i18n-aria aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   </div>
-  <p class="lede"><b id="total">160</b> gum-free recipes for your Johnson Velvet Creme, copied from the brands you buy. Every one has a lean version and full macros.</p>
+  <p class="lede" id="lede"><b id="total">160</b> gum-free recipes for your Johnson Velvet Creme, copied from the brands you buy. Every one has a lean version and full macros.</p>
 </div></header>
 
 <nav class="bar" aria-label="Find recipes"><div class="wrap">
   <div class="row toprow">
     <label class="search" for="q"><span hidden>Search</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search flavors, brands, ingredients" autocomplete="off">
+      <input id="q" type="search" data-i18n-ph placeholder="Search flavors, brands, ingredients" autocomplete="off">
     </label>
-    <button class="btn" id="leanBtn" type="button" aria-pressed="false" title="Show the low-fat version of every recipe">Lean</button>
-    <button class="btn iconbtn" id="setupBtn" type="button" aria-haspopup="dialog" aria-label="Setup and filters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="lbl">Setup</span><span class="badge" id="setupBadge" hidden></span></button>
-    <button class="btn iconbtn" id="shopBtn" type="button" aria-haspopup="dialog" aria-label="Shopping list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="lbl">List</span><span class="badge" id="shopBadge" hidden></span></button>
-    <button class="btn iconbtn" id="favBtn" type="button" aria-pressed="false" aria-label="Saved recipes"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span id="favCount" class="mono">0</span></button>
+    <button class="btn" id="leanBtn" type="button" aria-pressed="false" title="Show the low-fat version of every recipe" data-i18n>Lean</button>
+    <button class="btn iconbtn" id="setupBtn" type="button" aria-haspopup="dialog" data-i18n-aria aria-label="Setup and filters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="lbl" data-i18n>Setup</span><span class="badge" id="setupBadge" hidden></span></button>
+    <button class="btn iconbtn" id="shopBtn" type="button" aria-haspopup="dialog" aria-label="Shopping list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="lbl" data-i18n>List</span><span class="badge" id="shopBadge" hidden></span></button>
+    <button class="btn iconbtn" id="favBtn" type="button" aria-pressed="false" data-i18n-aria aria-label="Saved recipes"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span id="favCount" class="mono">0</span></button>
   </div>
   <div class="kinds" id="kinds" role="group" aria-label="Section"></div>
   <div class="brands" id="brands" role="group" aria-label="Brand"></div>
 </div></nav>
 
 <dialog id="setup" class="sheet" aria-labelledby="setupTitle">
-  <div class="sheet-head"><h2 id="setupTitle">Setup &amp; filters</h2><button class="close" type="button" data-closesheet aria-label="Close">×</button></div>
+  <div class="sheet-head"><h2 id="setupTitle" data-i18n>Setup &amp; filters</h2><button class="close" type="button" data-closesheet aria-label="Close">×</button></div>
   <div class="sheet-body">
-    <section><h3>Style</h3><div class="seg" id="styles" role="group" aria-label="Style"></div></section>
-    <section><h3><label for="sort">Sort by</label></h3>
+    <section><h3 data-i18n>Style</h3><div class="seg" id="styles" role="group" aria-label="Style"></div></section>
+    <section><h3><label for="sort" data-i18n>Sort by</label></h3>
       <select id="sort">
-        <option value="brand">Brand</option>
-        <option value="az">A to Z</option>
-        <option value="protein">Most protein</option>
-        <option value="kcal">Fewest calories</option>
-        <option value="sugar">Least sugar</option>
-        <option value="fat">Least fat</option>
-        <option value="few">Fewest ingredients</option>
+        <option value="brand" data-i18n>Brand</option>
+        <option value="az" data-i18n>A to Z</option>
+        <option value="protein" data-i18n>Most protein</option>
+        <option value="kcal" data-i18n>Fewest calories</option>
+        <option value="sugar" data-i18n>Least sugar</option>
+        <option value="fat" data-i18n>Least fat</option>
+        <option value="few" data-i18n>Fewest ingredients</option>
       </select></section>
-    <section><h3><label for="ml">My tub</label></h3>
+    <section><h3><label for="ml" data-i18n>My tub</label></h3>
       <div class="tub"><input id="ml" type="number" inputmode="numeric" min="150" max="2000" step="10" value="450"><span>ml</span>
         <button type="button" data-ml="450">450 Johnson</button><button type="button" data-ml="473">473 Creami</button><button type="button" data-ml="709">709 Deluxe</button></div></section>
-    <section><h3>Macros per tub</h3><div class="qchips" id="quick" role="group" aria-label="Macro filters"></div></section>
-    <section><h3>Pantry</h3>
-      <div class="field"><label for="sweet">Sweetener</label><select id="sweet"><option value="allulose">Allulose</option><option value="stevia">Stevia drops</option></select></div>
-      <div class="field"><label for="yog">Thick yogurt</label><select id="yog"><option value="skyr">Skyr / quark</option><option value="greek">Strained Greek yogurt</option></select></div>
-      <div class="field"><span>Hide recipes with cream cheese</span><button class="switch" id="ccBtn" type="button" role="switch" aria-checked="false" aria-label="Hide recipes with cream cheese"><i></i></button></div>
+    <section><h3 data-i18n>Macros per tub</h3><div class="qchips" id="quick" role="group" aria-label="Macro filters"></div></section>
+    <section><h3 data-i18n>Pantry</h3>
+      <div class="field"><label for="sweet" data-i18n>Sweetener</label><select id="sweet"><option value="allulose" data-i18n>Allulose</option><option value="stevia" data-i18n>Stevia drops</option></select></div>
+      <div class="field"><label for="yog" data-i18n>Thick yogurt</label><select id="yog"><option value="skyr" data-i18n>Skyr / quark</option><option value="greek" data-i18n>Strained Greek yogurt</option></select></div>
+      <div class="field"><span data-i18n>Hide recipes with cream cheese</span><button class="switch" id="ccBtn" type="button" role="switch" aria-checked="false" aria-label="Hide recipes with cream cheese"><i></i></button></div>
     </section>
   </div>
-  <div class="sheet-foot"><button class="btn" type="button" id="resetSetup">Reset filters</button><button class="btn primary" type="button" data-closesheet id="showN">Show recipes</button></div>
+  <div class="sheet-foot"><button class="btn" type="button" id="resetSetup" data-i18n>Reset filters</button><button class="btn primary" type="button" data-closesheet id="showN">Show recipes</button></div>
 </dialog>
 
 <dialog id="cook" class="cook" aria-label="Cooking mode"></dialog>
 <dialog id="shop" class="sheet" aria-labelledby="shopTitle"></dialog>
+<dialog id="settings" class="sheet" aria-labelledby="settingsTitle"></dialog>
 
 <main class="wrap">
   <div class="countrow"><p class="count" id="count" aria-live="polite"></p><button class="linkbtn" type="button" id="setupSummary"></button></div>
@@ -358,9 +365,9 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
   <section class="shelf ready" id="ready" hidden aria-label="Ready to make"></section>
   <section class="shelf" id="shelf" hidden aria-label="In your freezer"></section>
   <div class="grid" id="grid"></div>
-  <button class="totop" id="totop" type="button" aria-label="Back to top" hidden>↑</button>
+  <button class="totop" id="totop" type="button" data-i18n-aria aria-label="Back to top" hidden>↑</button>
 
-  <section class="science" aria-labelledby="sci">
+  <section class="science" id="science" aria-labelledby="sci">
     <h2 id="sci">How it stays creamy without binders</h2>
     <div class="nobind" aria-label="Left out of every base" style="grid-column:1/-1;margin-top:-4px"><span>Xanthan gum</span><span>Guar gum</span><span>Pudding mix</span><span>Gelatin</span><span>Cornstarch</span></div>
     <div class="lever"><h3>Sugar</h3><p>Dissolved sugar lowers the freezing point, so part of the pint stays soft. Full-cream bases here keep 60 to 80 g. Cut it and the pint spins up crumbly. In protein pints, allulose softens much like sugar; erythritol freezes harder and can turn gritty.</p></div>
@@ -376,7 +383,7 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
     <div class="lever"><h3>Read one label</h3><p>Many protein powders contain gums. For a fully binder-free protein pint, pick one whose label lists only protein, flavoring and sweetener. Store-bought mix-ins like cookies and candy are fine; it's the base that matters.</p></div>
   </section>
 
-  <p class="foot">Home recipes inspired by store-bought flavors. Pint Lab isn't affiliated with or endorsed by any brand named here; brand and flavor names belong to their owners. Nutrition is estimated from typical ingredient values and will vary with the products you use.</p>
+  <p class="foot" id="foot">Home recipes inspired by store-bought flavors. Pint Lab isn't affiliated with or endorsed by any brand named here; brand and flavor names belong to their owners. Nutrition is estimated from typical ingredient values and will vary with the products you use.</p>
 </main>
 
 <dialog id="dlg" aria-labelledby="dTitle"></dialog>
@@ -1432,6 +1439,122 @@ const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:
 /* ---------- Helpers ---------- */
 const STYLE = {full:'Full cream',protein:'Protein',dairyfree:'Dairy-free',sorbet:'Sorbet'};
 const KIND = {icecream:'Ice cream & sorbet',gelato:'Gelato',froyo:'Frozen yogurt',milkshake:'Milkshakes',slushie:'Slushies',italian:'Italian ice',drink:'Frozen drinks'};
+/* ---------- Languages & measurements ---------- */
+const ING_EL={milk:'γάλα πλήρες',milk15:'γάλα ημιαποβουτυρωμένο (1,5%)',ufmilk:'γάλα υπερφιλτραρισμένο (τύπου Fairlife 2%)',cream:'κρέμα γάλακτος 35%',greek:'στραγγιστό γιαούρτι 0%',greek5:'στραγγιστό γιαούρτι πλήρες',greek2:'στραγγιστό γιαούρτι 2%',skyr:'skyr ή quark, σκέτο',cc:'τυρί κρέμα πλήρες, μαλακωμένο',ccg:'τυρί κρέμα πλήρες, μαλακωμένο',lcc:'τυρί κρέμα light, μαλακωμένο',lccg:'τυρί κρέμα light, μαλακωμένο',lcoco:'γάλα καρύδας light (κονσέρβα)',cocomilk:'γάλα καρύδας πλήρες (κονσέρβα)',cococream:'κρέμα καρύδας',sfchoc:'σιρόπι σοκολάτας χωρίς ζάχαρη',wheyV:'πρωτεΐνη σε σκόνη βανίλια',wheyC:'πρωτεΐνη σε σκόνη σοκολάτα',sugar:'λευκή ζάχαρη',brown:'καστανή ζάχαρη',honey:'μέλι',allulose:'αλλουλόζη',stevia:'υγρή στέβια',cocoa:'άγλυκο κακάο',vanilla:'εκχύλισμα βανίλιας',salt:'αλάτι',espresso:'στιγμιαίος espresso σε σκόνη',mint:'εκχύλισμα μέντας',malt:'σκόνη βύνης (malted milk)',pb:'φυστικοβούτυρο, κρεμώδες',pb2:'φυστικοβούτυρο σε σκόνη',biscoff:'άλειμμα Biscoff',nutella:'πραλίνα φουντουκιού',dulce:'dulce de leche',caramel:'σάλτσα καραμέλας',sfcaramel:'σιρόπι καραμέλας χωρίς ζάχαρη',fudge:'σάλτσα σοκολάτας (fudge)',fluff:'κρέμα marshmallow',jam:'μαρμελάδα',banana:['ώριμη μπανάνα','ώριμες μπανάνες'],straw:'φράουλες',rasp:'σμέουρα',blue:'μύρτιλα',cherry:'κεράσια χωρίς κουκούτσι',mango:'ώριμο μάνγκο',pine:'ανανάς σε κομμάτια, με λίγο χυμό',lemon:'χυμός λεμονιού',lime:'χυμός lime',water:'κρύο νερό',loukoumas:['λουκουμάς','λουκουμάδες'],tahini:'ταχίνι',halva:'χαλβάς ταχινιού',kataifi:'φύλλο κανταΐφι',tsoureki:'τσουρέκι',melomakarono:['μελομακάρονο','μελομακάρονα'],kourabies:['κουραμπιές','κουραμπιέδες'],mahlab:'μαχλέπι τριμμένο',rosewater:'ροδόνερο',clove:'γαρίφαλο τριμμένο',orangezest:'ξύσμα πορτοκαλιού',vanilia:'γλυκό κουταλιού βανίλια (υποβρύχιο)',rice:'ρύζι από ρυζόγαλο',sesame:'καβουρδισμένο σουσάμι',pasteli:'παστέλι',figs:'αποξηραμένα σύκα',petitbeurre:['μπισκότο πτι-μπερ','μπισκότα πτι-μπερ'],revani:'ρεβανί',karidopita:'καρυδόπιτα',sponge:'παντεσπάνι κακάο',choux:'σου για προφιτερόλ',coconut:'καβουρδισμένη καρύδα σε φλοίδες',blondie:'blondie',peanut:'καβουρδισμένα αράπικα φιστίκια',figjam:'μαρμελάδα σύκο',wildcherry:'σιρόπι ή γλυκό αγριοκέρασο',ruby:'σοκολάτα ruby, ψιλοκομμένη',pistcream:'κρέμα φιστικιού (άλειμμα)',pomj:'χυμός ροδιού (100%)',macadamia:'macadamia, ψιλοκομμένα',cashew:'κάσιους καβουρδισμένα, ψιλοκομμένα',raisin:'σταφίδες',popcorn:'ποπ κορν καραμέλα',maple:'σιρόπι σφενδάμου',apple:'μήλο σε κύβους, σοταρισμένο',plum:'ώριμα δαμάσκηνα χωρίς κουκούτσι',ginger:'τζίντζερ τριμμένο',ricotta:'ρικότα',sweetpotato:'πουρές γλυκοπατάτας',gingersnap:['μπισκότο τζίντζερ','μπισκότα τζίντζερ'],marzipan:'αμυγδαλόπαστα (marzipan) σε κύβους',kiwi:'ακτινίδιο καθαρισμένο',blackb:'βατόμουρα',shortbread:['μπισκότο βουτύρου','μπισκότα βουτύρου'],crisps:'αλατισμένα πατατάκια',pumpkin:'πουρές κολοκύθας',oatcookie:['μπισκότο βρώμης','μπισκότα βρώμης'],cookie:['μπισκότο με κομματάκια σοκολάτας','μπισκότα με κομματάκια σοκολάτας'],milkchoc:'σοκολάτα γάλακτος, ψιλοκομμένη',caprice:'πουράκια γκοφρέτας τύπου Caprice',diples:'δίπλες, σπασμένες',sokolatopita:'σοκολατόπιτα',petimezi:'πετιμέζι',loukoumi:'λουκούμι Σύρου σε κύβους',lemonade:'λεμονάδα αναψυκτικό (κανονική)',kumquat:'κουμκουάτ Κέρκυρας σε φέτες, χωρίς κουκούτσια',mountaintea:'τσάι του βουνού, βρασμένο και κρύο',mascarpone:'μασκαρπόνε',savoiardi:['σαβαγιάρ','σαβαγιάρ'],espressoml:'espresso ή δυνατός καφές',cola:'cola',orangesoda:'πορτοκαλάδα αναψυκτικό (κανονική)',lemonlime:'αναψυκτικό λεμόνι-lime (κανονικό)',icetea:'ice tea ροδάκινο (κανονικό)',watermelon:'καρπούζι',pinej:'χυμός ανανά',condensed:'ζαχαρούχο γάλα',chocmilk:'γάλα σοκολατούχο (τύπου Milko)',oj:'χυμός πορτοκαλιού',lemonml:'φρέσκος χυμός λεμονιού',zest:'ξύσμα λεμονιού',passion:'πουλπ φρούτου του πάθους',hazelnut:'καβουρδισμένα φουντούκια',white:'λευκή σοκολάτα',wafer:'γκοφρέτες σοκολάτας',vyssino:'γλυκό κουταλιού βύσσινο',peach:'ροδάκινα',mastic:'μαστίχα (δάκρυα)',cinnamon:'κανέλα τριμμένη',instcoffee:'στιγμιαίος καφές (τύπου Nescafé)',cocooil:'λάδι καρύδας',phyllo:['φύλλο κρούστας','φύλλα κρούστας'],oat:'ρόφημα βρώμης (barista)',almondm:'ρόφημα αμυγδάλου χωρίς ζάχαρη',lavender:'αποξηραμένη λεβάντα μαγειρικής',spinach:'baby σπανάκι (για χρώμα, χωρίς γεύση)',cereal:'κορν φλέικς',butter:'ανάλατο βούτυρο',oats:'νιφάδες βρώμης',oreo:['μπισκότο σοκολάτας με κρέμα','μπισκότα σοκολάτας με κρέμα'],chips:'κομματάκια σοκολάτας (chips)',minichips:'mini κομματάκια σοκολάτας',dark:'μαύρη σοκολάτα 70%, ψιλοκομμένη',dough:'κομματάκια cookie dough (για ωμή κατανάλωση)',brownie:'brownie σε κύβους 1 εκ.',graham:['μπισκότο graham','μπισκότα graham'],pretzel:'mini pretzels',toffee:'κομματάκια καραμέλας toffee',almond:'καβουρδισμένα αμύγδαλα, ψιλοκομμένα',pecan:'καβουρδισμένα πεκάν, ψιλοκομμένα',walnut:'καρύδια, ψιλοκομμένα',pistachio:'φιστίκια Αιγίνης, καθαρισμένα',lotus:['μπισκότο Biscoff','μπισκότα Biscoff'],pbcup:['mini peanut butter cup','mini peanut butter cups'],bueno:['μπάρα Kinder Bueno (2 κομμάτια)','μπάρες Kinder Bueno (2 κομμάτια η καθεμία)'],candy:'κουφετάκια σοκολάτας (M&M ή Smarties)',sprinkles:'πολύχρωμη τρούφα (sprinkles)',cake:'κέικ βανίλια, θρυμματισμένο',cone:'χωνάκι γκοφρέτας, σπασμένο',beans:'κόκκοι καφέ με σοκολάτα',crunchbar:'μπάρα φιστικοβούτυρου crunch, ψιλοκομμένη'};
+const NOTE_EL={'swirl':'για τις ραβδώσεις','broken':'σπασμένα','chunks':'σε κομμάτια','chopped':'ψιλοκομμένα','melted with the coconut oil, drizzled into the well':'λιωμένη με το λάδι καρύδας, περιχυμένη στη γούβα','crushed':'θρυμματισμένα','melted':'λιωμένη','blended':'πολτοποιημένα','melted with the chocolate':'λιωμένο μαζί με τη σοκολάτα','for a smoother spin':'για πιο λείο αποτέλεσμα','just enough to blend':'όσο χρειάζεται για να χτυπηθεί','or seeds of 1 vanilla bean':'ή οι σπόροι από 1 λοβό βανίλιας','salted, swirl':'αλατισμένη, για τις ραβδώσεις','broken, tossed with the melted chocolate':'σπασμένο, ανακατεμένο με τη λιωμένη σοκολάτα','melted into the warm milk':'λιωμένη στο ζεστό γάλα','toasted':'καβουρδισμένα','toasted, blended very fine':'καβουρδισμένα, αλεσμένα πολύ λεπτά','quartered':'κομμένα στα τέσσερα','strawberry, swirl':'φράουλα, για τις ραβδώσεις','diced':'σε κυβάκια','melted with the coconut oil, poured on top':'λιωμένη με το λάδι καρύδας, χυμένη από πάνω','drizzle':'περιχυμένο από πάνω','very ripe':'πολύ ώριμη','blended and strained':'πολτοποιημένα και σουρωμένα','instead of peanut butter':'αντί για φιστικοβούτυρο','caramelised':'καραμελωμένα','halved, patted dry':'κομμένα στη μέση, στεγνωμένα','blended in':'χτυπημένο μέσα στη βάση','blended very fine':'αλεσμένα πολύ λεπτά','mixed with a little water':'ανακατεμένο με λίγο νερό','cubed':'σε κύβους','ground with 1 tsp of the sugar':'τριμμένη με 1 κ.γ. από τη ζάχαρη','frozen 20 min first':'παγωμένο πρώτα για 20 λεπτά','melted over the almonds':'λιωμένη πάνω στα αμύγδαλα','crushed to crumbs':'θρυμματισμένα σε ψίχουλα','raspberry, swirl':'σμέουρο, για τις ραβδώσεις','shaved':'ξυσμένη σε φλοίδες','half crumbs, half quarters':'μισά θρυμματισμένα, μισά σε τέταρτα','dusted on top':'πασπαλισμένο από πάνω','cooled':'κρυωμένο','red velvet cake, crumbled':'κέικ red velvet, θρυμματισμένο','cold brew concentrate':'συμπυκνωμένος cold brew','roasted':'καβουρδισμένα','spooned in as a core':'με το κουτάλι στο κέντρο (core)','blueberry, swirl':'μύρτιλο, για τις ραβδώσεις','toasted, chopped':'καβουρδισμένα, ψιλοκομμένα','melted, tossed with the cone':'λιωμένη, ανακατεμένη με το χωνάκι','crumbled':'θρυμματισμένο','broken up':'σπασμένο','poured into the well as a core':'χυμένο στη γούβα για κέντρο (core)','lemon':'λεμονιού','in small chunks':'σε μικρά κομμάτια','in truffle-size chunks':'σε κομμάτια σαν τρούφες','in small pieces':'σε μικρά κομμάτια','for caramelising':'για το καραμέλωμα','fresh, on top':'φρέσκα, από πάνω','with its syrup':'με το σιρόπι του','steeped, then strained':'σε αφέψημα, σουρωμένο','lightly crushed':'ελαφρά θρυμματισμένα','halved, thawed and patted dry':'κομμένα στη μέση, ξεπαγωμένα και στεγνωμένα','shaved thin':'ξυσμένη σε λεπτές φλοίδες','in 1 cm pieces':'σε κομμάτια 1 εκ.','fudgy, frozen 20 min first':'υγρό brownie, παγωμένο πρώτα για 20 λεπτά','cocoa ripple, swirl':'ραβδώσεις κακάο','for the nougat, swirl':'για το νουγκά, σε ραβδώσεις','taste and adjust; brands vary':'δοκιμάστε και προσαρμόστε, διαφέρει ανά μάρκα','for the flavour':'για τη γεύση','brushed with the butter, baked crisp, crumbled':'αλειμμένα με το βούτυρο, ψημένα τραγανά, θρυμματισμένα','spooned in small blobs, like the cocoa-filled pieces':'σε μικρές κουταλιές, σαν τα γεμιστά κομματάκια','toasted, coated in the melted chocolate':'καβουρδισμένα, επικαλυμμένα με τη λιωμένη σοκολάτα','caramel clusters':'κομμάτια καραμέλας','melted over the macadamias':'λιωμένη πάνω στα macadamia','stirred into the fudge':'ανακατεμένο στο fudge','crumbled into the fudge':'θρυμματισμένο μέσα στο fudge','tossed in cinnamon sugar':'ανακατεμένα σε ζάχαρη-κανέλα','cooked dark, swirl':'σκούρα καραμέλα, για τις ραβδώσεις','peanut butter cookie dough if you can find it':'cookie dough φιστικοβούτυρου αν βρείτε','melted, tossed with the cone':'λιωμένη, ανακατεμένη με το χωνάκι','for dipping':'για βούτηγμα','cooled, for dipping':'κρυωμένος, για βούτηγμα','dipped in espresso, broken':'βουτηγμένα σε espresso, σπασμένα','dipped in the espresso, broken':'βουτηγμένα στον espresso, σπασμένα','buttery, broken':'βουτύρου, σπασμένα','blueberry':'μύρτιλο','with some syrup':'με λίγο σιρόπι','thyme honey':'θυμαρίσιο μέλι','optional, for colour':'προαιρετικά, για χρώμα','for colour':'για χρώμα','fresh':'φρέσκος','fresh, with pulp':'φρέσκος, με πουλπ','very ripe, spotty':'πολύ ώριμη, με βούλες','swirl ':'για τις ραβδώσεις'};
+const EL={
+'Everything':'Όλα','All':'Όλα','All brands':'Όλες οι μάρκες',
+'Full cream':'Πλήρη','Protein':'Πρωτεΐνη','Dairy-free':'Χωρίς γαλακτοκομικά','Sorbet':'Σορμπέ',
+'Ice cream & sorbet':'Παγωτό & σορμπέ','Gelato':'Gelato','Frozen yogurt':'Frozen yogurt','Milkshakes':'Milkshakes','Slushies':'Γρανίτες slush','Italian ice':'Italian ice','Frozen drinks':'Παγωμένα ροφήματα',
+'Inspired by {b} {f}':'Εμπνευσμένο από {b} {f}','Already lean':'Ήδη lean','Lean version':'Lean εκδοχή','Made ×{n}':'Το έφτιαξα ×{n}','Cream cheese':'Τυρί κρέμα',
+'kcal':'kcal','protein':'πρωτεΐνη','fat':'λιπαρά','sugar':'ζάχαρη',
+'Save {n}':'Αποθήκευση {n}',
+'Show {n} recipes':'Δείξε {n} συνταγές','No matches':'Κανένα αποτέλεσμα',
+'{n} of {t} recipes':'{n} από {t} συνταγές',' · lean':' · lean',
+'No saved recipes yet. Tap the heart on any pint to keep it here.':'Δεν έχετε αποθηκεύσει συνταγές. Πατήστε την καρδιά σε μια συνταγή για να την κρατήσετε εδώ.',
+'No recipes match these filters.':'Καμία συνταγή δεν ταιριάζει σε αυτά τα φίλτρα.','Clear filters':'Καθαρισμός φίλτρων',
+'{ml} tub · {sw} · {yg}{cc} · change':'δοχείο {ml} · {sw} · {yg}{cc} · αλλαγή','stevia':'στέβια','allulose':'αλλουλόζη','Greek yogurt':'ελληνικό γιαούρτι','skyr':'skyr',' · no cream cheese':' · χωρίς τυρί κρέμα',
+'Under 400 kcal':'Κάτω από 400 kcal','40 g+ protein':'40 γρ.+ πρωτεΐνη','Under 10 g fat':'Κάτω από 10 γρ. λιπαρά','Under 25 g sugar':'Κάτω από 25 γρ. ζάχαρη',
+'No cream cheese':'Χωρίς τυρί κρέμα','Saved only':'Μόνο αποθηκευμένα','Remove filter {l}':'Αφαίρεση φίλτρου {l}',
+'In your freezer':'Στην κατάψυξη','Ready to make':'Έτοιμα για φτιάξιμο','Ready to spin':'Έτοιμο για spin','{t} left':'απομένουν {t}','In freezer · {t} left':'Στην κατάψυξη · απομένουν {t}',
+'1 tub':'1 δοχείο','{n} tubs':'{n} δοχεία','▶ Start':'▶ Έναρξη','Remove {n} from freezer':'Αφαίρεση {n} από την κατάψυξη','Remove {n} from Ready to make':'Αφαίρεση {n} από τα Έτοιμα',
+'Original':'Αρχική','Lean (low fat)':'Lean (λίγα λιπαρά)','Scaled to a {ml} tub':'Για δοχείο {ml}','This one is already a lean recipe, so both versions are the same.':'Αυτή είναι ήδη lean συνταγή, οπότε οι δύο εκδοχές είναι ίδιες.',
+'Base':'Βάση','Mix-ins':'Mix-ins','Add when spinning':'Προσθέστε στο spin','Toppings':'Γαρνιτούρα','Nutrition, estimated':'Διατροφική αξία (εκτίμηση)',
+'protein g':'πρωτεΐνη γρ.','fat g':'λιπαρά γρ.','carbs g':'υδατάνθρ. γρ.','sugar g':'ζάχαρη γρ.','Whole tub':'Όλο το δοχείο','Per serving (⅓)':'Ανά μερίδα (⅓)','Original, whole tub':'Αρχική, όλο το δοχείο','Lean, whole tub':'Lean, όλο το δοχείο',
+'Sugar includes natural milk and fruit sugars; allulose and stevia count as 0. ':'Η ζάχαρη περιλαμβάνει τα φυσικά σάκχαρα γάλακτος και φρούτων· αλλουλόζη και στέβια μετρούν 0. ','Allulose counted as 0.2 kcal/g. ':'Η αλλουλόζη μετρά 0,2 kcal/γρ. ','Greek yogurt counted as 0% fat; 2% adds about 3 g fat per 150 g. ':'Το γιαούρτι μετρά ως 0%· το 2% προσθέτει περίπου 3 γρ. λιπαρά ανά 150 γρ. ','Calculated from typical values for each ingredient.':'Υπολογισμένο από τυπικές τιμές κάθε υλικού.',
+'Protein {n}%':'Πρωτεΐνη {n}%','Fat {n}%':'Λιπαρά {n}%','Carbs {n}%':'Υδατάνθρακες {n}%',
+'This lean version saves':'Αυτή η lean εκδοχή γλιτώνει','The lean version would save':'Η lean εκδοχή θα γλίτωνε','{k} kcal':'{k} kcal','{f} g fat':'{f} γρ. λιπαρά','{s} g sugar':'{s} γρ. ζάχαρη','and':'και','per tub.':'ανά δοχείο.',
+'▶ Cooking mode':'▶ Λειτουργία μαγειρέματος','▶ Resume cooking · step {n}':'▶ Συνέχεια · βήμα {n}','Method':'Εκτέλεση','Tip.':'Συμβουλή.','Lean swaps.':'Αλλαγές lean.',
+'All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes allulose, sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.':'Όλο το γάλα και το γιαούρτι γίνονται στραγγιστό γιαούρτι 0%, με 60 ml γάλα για να χτυπηθεί και 1 κ.σ. τυρί κρέμα light για να βγει λείο αντί για παγωμένο. Η ζάχαρη γίνεται αλλουλόζη, οι σάλτσες χωρίς ζάχαρη. Αφήστε το 10 λεπτά πριν το spin· υπολογίστε ένα re-spin.',
+'Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.':'Η κρέμα γίνεται υπερφιλτραρισμένο γάλα και skyr, η ζάχαρη αλλουλόζη (ή στέβια), οι σάλτσες χωρίς ζάχαρη και τα πιο πλούσια mix-ins μειώνονται στο μισό. Περιμένετε πιο ελαφριά, μαλακότερη υφή από την αρχική.',
+'✓ In shopping list':'✓ Στη λίστα αγορών','+ Shopping list':'+ Λίστα αγορών','Saved':'Αποθηκευμένο','Save recipe':'Αποθήκευση','Copy recipe':'Αντιγραφή','Copied':'Αντιγράφηκε','Copy not allowed here':'Η αντιγραφή δεν επιτρέπεται εδώ','Copy list':'Αντιγραφή λίστας',
+'I made this':'Το έφτιαξα','Made it ×{n} · add one':'Το έφτιαξα ×{n} · άλλη μία','My notes: re-spins needed, sweetness, what to change next time':'Οι σημειώσεις μου: πόσα re-spin, γλύκα, τι να αλλάξω την επόμενη φορά','{n} ingredients':'{n} υλικά',
+'<b>You have everything for this one.</b>':'<b>Έχετε όλα τα υλικά γι\' αυτήν.</b>','You have <b>{g} of {t}</b> ingredients. Missing: {m}.':'Έχετε <b>{g} από {t}</b> υλικά. Λείπουν: {m}.',
+'Shopping list':'Λίστα αγορών','Recipes':'Συνταγές','Clear list':'Άδειασμα λίστας','To buy · {n}':'Για αγορά · {n}','Already have · {n}':'Τα έχω ήδη · {n}','Untick all':'Ξετσεκάρισμα όλων','Done shopping':'Τελείωσα τα ψώνια',
+'Your list is empty. Open any recipe and tap <b>+ Shopping list</b>. Ingredients from every recipe you add are combined here, scaled to your {ml} tub. When you\'ve shopped, tap <b>Done shopping</b> and the recipes move to <b>Ready to make</b> on the home screen.':'Η λίστα είναι άδεια. Ανοίξτε μια συνταγή και πατήστε <b>+ Λίστα αγορών</b>. Τα υλικά όλων των συνταγών ενώνονται εδώ, για το δοχείο σας των {ml}. Όταν ψωνίσετε, πατήστε <b>Τελείωσα τα ψώνια</b> και οι συνταγές πάνε στα <b>Έτοιμα για φτιάξιμο</b>.',
+'You have everything. Time to freeze some tubs.':'Τα έχετε όλα. Ώρα για κατάψυξη!',
+'Tap an ingredient when you have it; it moves to “Already have” and stays ticked for future lists. <b>Done shopping</b> empties the list and moves these recipes to <b>Ready to make</b>.':'Πατήστε ένα υλικό όταν το έχετε· πάει στα «Τα έχω ήδη» και μένει τσεκαρισμένο για επόμενες λίστες. Το <b>Τελείωσα τα ψώνια</b> αδειάζει τη λίστα και πάει τις συνταγές στα <b>Έτοιμα για φτιάξιμο</b>.',
+' Amounts are for your {ml} tub{l}.':' Οι ποσότητες είναι για δοχείο {ml}{l}.',', lean versions':', lean εκδοχές',
+'{m} of {t} ingredients missing':'λείπουν {m} από {t} υλικά','Ready to make':'Έτοιμα για φτιάξιμο','Ready to make ':'Έτοιμο για φτιάξιμο','Tubs of {n}':'Δοχεία {n}','One tub fewer':'Ένα δοχείο λιγότερο','One tub more':'Ένα δοχείο περισσότερο','Remove {n} from list':'Αφαίρεση {n} από τη λίστα',
+'Get everything ready':'Ετοιμάστε τα υλικά','Tick off each ingredient as you measure it.':'Τσεκάρετε κάθε υλικό καθώς το μετράτε.','Step {i} of {t}':'Βήμα {i} από {t}','← Back':'← Πίσω','Next →':'Επόμενο →','Start →':'Έναρξη →','Finish':'Τέλος',
+'Start {n}-min timer':'Χρονόμετρο {n} λεπτών','Stop':'Διακοπή','Done':'Έτοιμο','It\'s in the freezer':'Μπήκε στην κατάψυξη','Restart the 24 h count':'Ξεκίνα πάλι τις 24 ώρες','Clear':'Καθαρισμός',
+'Ready to spin from {d}. The card shows a countdown.':'Έτοιμο για spin από {d}. Η κάρτα δείχνει αντίστροφη μέτρηση.','Tap it when the tub goes in. The recipe card will count down the 24 hours.':'Πατήστε το όταν μπει το δοχείο. Η κάρτα θα μετρά αντίστροφα τις 24 ώρες.',
+'{ml} tub · {p}':'δοχείο {ml} · {p}','Lean · ':'Lean · ','Close cooking mode':'Κλείσιμο',
+'Settings':'Ρυθμίσεις','Language':'Γλώσσα','Measurements':'Μονάδες μέτρησης','Metric (g, ml, °C)':'Μετρικό (γρ., ml, °C)','US (cups, oz, °F)':'ΗΠΑ (φλιτζάνια, oz, °F)',
+'Recipe names and brand names stay as they are. Some recipe-specific tips are only in English.':'Τα ονόματα συνταγών και μαρκών μένουν ως έχουν. Κάποιες ειδικές συμβουλές συνταγών είναι μόνο στα αγγλικά.',
+'Nutrition is always shown in grams.':'Τα διατροφικά στοιχεία φαίνονται πάντα σε γραμμάρια.',
+/* steps */
+'Soften the cream cheese (10 seconds in the microwave) and blend it with the sugar or sweetener first, then add the liquids. This stops white flecks in the tub.':'Μαλακώστε το τυρί κρέμα (10 δευτερόλεπτα στο φούρνο μικροκυμάτων) και χτυπήστε το πρώτα με τη ζάχαρη ή το γλυκαντικό, μετά προσθέστε τα υγρά. Έτσι δεν μένουν άσπρα κομματάκια.',
+'Blend the protein powder in last, on low, so the base doesn\'t foam up past the max fill line.':'Προσθέστε την πρωτεΐνη τελευταία, σε χαμηλή ταχύτητα, για να μην αφρίσει η βάση πάνω από τη γραμμή MAX.',
+'Pour the drink slowly and let the bubbles settle for 10 minutes. Stir the other ingredients in gently; don\'t blend a fizzy drink or it will foam over.':'Ρίξτε το ρόφημα αργά και αφήστε τις φυσαλίδες να κατακάτσουν 10 λεπτά. Ανακατέψτε απαλά τα υπόλοιπα υλικά· μη χτυπάτε ανθρακούχο ρόφημα γιατί θα ξεχειλίσει.',
+'Blend the base until completely smooth, 30 to 60 seconds. It should taste a little too sweet at room temperature; cold dulls sweetness.':'Χτυπήστε τη βάση μέχρι να γίνει εντελώς λεία, 30 με 60 δευτερόλεπτα. Σε θερμοκρασία δωματίου πρέπει να είναι λίγο πιο γλυκιά απ\' ό,τι θέλετε· το κρύο μειώνει τη γλύκα.',
+'Blend the base until completely smooth and the sweetener has dissolved, 30 to 60 seconds. An immersion blender in a jug works well.':'Χτυπήστε τη βάση μέχρι να γίνει εντελώς λεία και να λιώσει το γλυκαντικό, 30 με 60 δευτερόλεπτα. Ένα ραβδομπλέντερ σε κανάτα κάνει τέλεια δουλειά.',
+'Pour into your tub up to the MAX FILL line. Lid on, and freeze on a level shelf for a full 24 hours.':'Αδειάστε στο δοχείο μέχρι τη γραμμή MAX FILL. Κλείστε με το καπάκι και καταψύξτε σε ίσιο ράφι για 24 ολόκληρες ώρες.',
+'15 minutes':'15 λεπτά','10 minutes':'10 λεπτά','5 minutes':'5 λεπτά',
+'Stevia sweetens but, unlike sugar or allulose, it doesn\'t keep the tub soft, so it will freeze firmer. Plan on two re-spins. Optional: blend in 1 tbsp honey, which softens it noticeably for about 60 kcal and no fat.':'Η στέβια γλυκαίνει αλλά, σε αντίθεση με τη ζάχαρη ή την αλλουλόζη, δεν κρατά το παγωτό μαλακό, οπότε θα παγώσει πιο σκληρό. Υπολογίστε δύο re-spin. Προαιρετικά: προσθέστε 1 κ.σ. μέλι, που το μαλακώνει αισθητά για περίπου 60 kcal και καθόλου λιπαρά.',
+'1 tbsp water or juice':'1 κ.σ. νερό ή χυμό','1 tbsp plant milk':'1 κ.σ. φυτικό ρόφημα','1 tbsp milk':'1 κ.σ. γάλα',
+'Let the tub sit for {r}. Make a 4 cm well down the centre to the bottom, pour in the milk{m}, and run MILK SHAKE.':'Αφήστε το δοχείο {r}. Ανοίξτε μια γούβα 4 εκ. στο κέντρο μέχρι κάτω, ρίξτε το γάλα{m} και πατήστε MILK SHAKE.',' and the mix-ins':' και τα mix-ins',
+'Let the tub sit for 5 minutes, then run SLUSHIE.':'Αφήστε το δοχείο 5 λεπτά και πατήστε SLUSHIE.',
+'If it is too thick to sip, add 2 to 3 tbsp of the cold drink and press RE-SPIN. Serve straight away with a straw; slush melts fast.':'Αν είναι πολύ πηχτό, προσθέστε 2 με 3 κ.σ. από το κρύο ρόφημα και πατήστε RE-SPIN. Σερβίρετε αμέσως με καλαμάκι· λιώνει γρήγορα.',
+'Let the tub sit for 5 minutes, then run ITALIAN ICE.':'Αφήστε το δοχείο 5 λεπτά και πατήστε ITALIAN ICE.',
+'If it looks crumbly, add 1 tbsp water or juice and press RE-SPIN. It should be fine-grained and spoonable, a little firmer than sorbet.':'Αν φαίνεται θρυμματισμένο, προσθέστε 1 κ.σ. νερό ή χυμό και πατήστε RE-SPIN. Πρέπει να είναι λεπτόκοκκο και να τρώγεται με κουτάλι, λίγο πιο σφιχτό από σορμπέ.',
+'Let the tub sit for {r}, then run FROZEN DRINK.':'Αφήστε το δοχείο {r} και πατήστε FROZEN DRINK.',
+'Pour into a glass. If it is too thick to sip, stir in a splash of milk or juice.':'Αδειάστε σε ποτήρι. Αν είναι πολύ πηχτό, ανακατέψτε λίγο γάλα ή χυμό.',' Add the toppings last.':' Βάλτε τη γαρνιτούρα στο τέλος.',
+'Let the tub sit on the counter for {r}, then run {p}.':'Αφήστε το δοχείο στον πάγκο {r} και πατήστε {p}.',
+'If it looks powdery or crumbly, add {s} and press RE-SPIN. {x}This step does the job gums and pudding mix usually do.':'Αν φαίνεται σαν σκόνη ή θρυμματισμένο, προσθέστε {s} και πατήστε RE-SPIN. {x}Αυτό το βήμα κάνει τη δουλειά που συνήθως κάνουν τα κόμμεα και η πουτίγκα.',
+'Lean tubs often need two re-spins. ':'Τα lean συχνά θέλουν δύο re-spin. ','Repeat once if needed. ':'Επαναλάβετε μία φορά αν χρειαστεί. ',
+'Make a 4 cm well down the centre to the bottom, add the mix-ins{s}, and run MIX-IN.':'Ανοίξτε μια γούβα 4 εκ. στο κέντρο μέχρι κάτω, βάλτε τα mix-ins{s} και πατήστε MIX-IN.',' (sauces last, drizzled in a spiral)':' (τις σάλτσες τελευταίες, σε σπιράλ)',
+'Warm 60 ml of the milk until steaming and whisk the cocoa into it to a smooth paste, so it dissolves without lumps. Then add the rest of the base.':'Ζεστάνετε 60 ml από το γάλα μέχρι να αχνίζει και ανακατέψτε μέσα το κακάο σε λεία πάστα, για να διαλυθεί χωρίς σβόλους. Μετά προσθέστε την υπόλοιπη βάση.',
+'Stick coating as a tub: let the melted chocolate cool until just warm, drizzle it into the well and run MIX-IN once. It sets into crackly shards like the bar\'s coating.':'Η επικάλυψη του ξυλακιού σε δοχείο: αφήστε τη λιωμένη σοκολάτα να γίνει χλιαρή, περιχύστε τη στη γούβα και πατήστε MIX-IN μία φορά. Πήζει σε τραγανά κομμάτια σαν την επικάλυψη.',
+'Cone as a tub: coating the broken cone in chocolate keeps it crisp in the freezer. Add it last and run MIX-IN once.':'Το χωνάκι σε δοχείο: η σοκολάτα κρατά το σπασμένο χωνάκι τραγανό στην κατάψυξη. Βάλτε το τελευταίο και πατήστε MIX-IN μία φορά.',
+'Protein twin: skyr, ultra-filtered milk and whey instead of cream and sugar, with the same mix-ins in smaller amounts. Let it sit 10 minutes and expect one or two re-spins.':'Εκδοχή πρωτεΐνης: skyr, υπερφιλτραρισμένο γάλα και πρωτεΐνη αντί για κρέμα και ζάχαρη, με τα ίδια mix-ins σε μικρότερη ποσότητα. Αφήστε το 10 λεπτά και υπολογίστε ένα-δύο re-spin.',
+'Surprise me':'Τυχαία συνταγή','Search flavors, brands, ingredients':'Αναζήτηση γεύσεων, μαρκών, υλικών','Lean':'Lean','Setup':'Φίλτρα','List':'Λίστα','Setup & filters':'Φίλτρα & επιλογές','Style':'Στυλ','Sort by':'Ταξινόμηση','Brand':'Μάρκα','A to Z':'Α έως Ω','Most protein':'Περισσότερη πρωτεΐνη','Fewest calories':'Λιγότερες θερμίδες','Least sugar':'Λιγότερη ζάχαρη','Least fat':'Λιγότερα λιπαρά','Fewest ingredients':'Λιγότερα υλικά','My tub':'Το δοχείο μου','Macros per tub':'Μακροθρεπτικά ανά δοχείο','Pantry':'Ντουλάπι','Sweetener':'Γλυκαντικό','Allulose':'Αλλουλόζη','Stevia drops':'Σταγόνες στέβιας','Thick yogurt':'Πηχτό γιαούρτι','Skyr / quark':'Skyr / quark','Strained Greek yogurt':'Στραγγιστό ελληνικό γιαούρτι','Hide recipes with cream cheese':'Απόκρυψη συνταγών με τυρί κρέμα','Reset filters':'Επαναφορά φίλτρων',
+'Shopping list (aria)':'Λίστα αγορών','Saved recipes':'Αποθηκευμένες συνταγές','Setup and filters':'Φίλτρα και επιλογές','Back to top':'Πάνω'
+};
+const LEVERS_EL=`<h2 id="sci">Πώς μένει κρεμώδες χωρίς σταθεροποιητές</h2>
+    <div class="nobind" aria-label="Δεν μπαίνουν σε καμία βάση" style="grid-column:1/-1;margin-top:-4px"><span>Ξανθάνη</span><span>Κόμμι γκουάρ</span><span>Σκόνη πουτίγκας</span><span>Ζελατίνη</span><span>Άμυλο αραβοσίτου</span></div>
+    <div class="lever"><h3>Ζάχαρη</h3><p>Η διαλυμένη ζάχαρη κατεβάζει το σημείο πήξης, έτσι μέρος του παγωτού μένει μαλακό. Οι πλήρεις βάσεις εδώ έχουν 60 με 80 γρ. Αν τη μειώσετε, βγαίνει θρυμματισμένο. Στα παγωτά πρωτεΐνης η αλλουλόζη μαλακώνει σχεδόν όσο η ζάχαρη· η ερυθριτόλη παγώνει πιο σκληρά και μπορεί να γίνει κοκκώδης.</p></div>
+    <div class="lever"><h3>Λιπαρά</h3><p>Η κρέμα τυλίγει τους κρυστάλλους πάγου και τους κρατά μικρούς. Οι πιο πλούσιες συνταγές έχουν σχεδόν 1:1 γάλα και κρέμα, αυτό που πετυχαίνουν τα έτοιμα με αυγά και κόμμεα.</p></div>
+    <div class="lever"><h3>Πρωτεΐνη</h3><p>Το skyr, το ελληνικό γιαούρτι, το υπερφιλτραρισμένο γάλα και η πρωτεΐνη δίνουν σώμα στα πιο ελαφριά. Την πρώτη φορά βγαίνουν σαν σκόνη, αυτό είναι φυσιολογικό: λίγο γάλα και ένα re-spin το διορθώνουν.</p></div>
+    <div class="lever"><h3>Τεχνική</h3><p>Καταψύξτε 24 ολόκληρες ώρες σε ίσιο ράφι. Αφήστε το δοχείο 5 λεπτά (10 για πρωτεΐνη), κάντε spin και re-spin με 1 κ.σ. υγρό αν φαίνεται στεγνό. Περισσεύματα: ισιώστε την επιφάνεια, ξαναβάλτε στην κατάψυξη και κάντε re-spin πριν το φάτε.</p></div>
+    <div class="lever"><h3>Κουτάλια και μεζούρες</h3><p><b>κ.σ.</b> σημαίνει κουταλιά της σούπας, 15 ml. <b>κ.γ.</b> σημαίνει κουταλάκι του γλυκού, 5 ml. Χρησιμοποιήστε δοσομετρικά κουτάλια, γεμάτα ίσια, όχι τα κουτάλια φαγητού. Κάθε ποσότητα σε κουτάλι δείχνει και το βάρος σε γραμμάρια, για να ζυγίζετε αν θέλετε. Μια <b>μεζούρα</b> πρωτεΐνης είναι αυτή της συσκευασίας, περίπου 30 γρ.</p></div>
+    <div class="lever"><h3>Το μέγεθος του δοχείου</h3><p>Η εφαρμογή ξεκινά με 450 ml, το δοχείο του Johnson Velvet Creme. Το 473 είναι το Ninja Creami και το 709 το Creami Deluxe. Κάθε συνταγή προσαρμόζεται στον αριθμό που βάζετε. Δεν ξέρετε το δικό σας; Γεμίστε το με νερό ως τη γραμμή MAX και αδειάστε το σε δοσομετρική κανάτα.</p></div>
+    <div class="lever"><h3>Lean εκδοχές</h3><p>Για γράμμωση, κάθε πλήρης συνταγή έχει lean δίδυμο: η κρέμα γίνεται υπερφιλτραρισμένο γάλα και skyr, η ζάχαρη αλλουλόζη, οι σάλτσες χωρίς ζάχαρη, το φιστικοβούτυρο σε σκόνη και τα πιο πλούσια mix-ins στο μισό. Οι περισσότερες βγαίνουν 350 με 600 kcal και κάτω από 20 γρ. λιπαρά ανά δοχείο, με 40+ γρ. πρωτεΐνη.</p></div>
+    <div class="lever"><h3>Slush και Italian ice</h3><p>Δεν έχουν λιπαρά, οπότε η lean εκδοχή τους είναι ίδια. Χρειάζονται ζάχαρη για να πετύχουν: τουλάχιστον 20 γρ. ανά δοχείο. Ροφήματα zero και η στέβια παγώνουν σε συμπαγή πάγο. Στα ανθρακούχα, αφήστε τις φυσαλίδες να φύγουν πριν την κατάψυξη.</p></div>
+    <div class="lever"><h3>Αντικαταστάσεις που πετυχαίνουν</h3><p>Οι σταγόνες στέβιας αντικαθιστούν την αλλουλόζη: περίπου 5 σταγόνες ανά κ.σ., αλλά δεν βοηθούν την υφή, οπότε θα θέλει ένα re-spin παραπάνω. Το στραγγιστό ελληνικό γιαούρτι αντικαθιστά το skyr γραμμάριο προς γραμμάριο· όχι το απλό, γιατί έχει περισσότερο νερό και βγαίνει παγωμένο.</p></div>
+    <div class="lever"><h3>Τυρί κρέμα, ο μόνος σταθεροποιητής</h3><p>Μία κ.σ. τυρί κρέμα light σε παγωτό πρωτεΐνης το κάνει πιο λείο από το πρώτο spin. Τα cheesecake έχουν 60 με 100 γρ. ως κύρια βάση. Μαλακώστε το και χτυπήστε το πρώτα με τη ζάχαρη για να μη μείνουν άσπρα κομματάκια.</p></div>
+    <div class="lever"><h3>Διαβάστε την ετικέτα</h3><p>Πολλές πρωτεΐνες σε σκόνη έχουν κόμμεα. Για εντελώς καθαρή βάση, διαλέξτε μία που γράφει μόνο πρωτεΐνη, άρωμα και γλυκαντικό. Τα έτοιμα mix-ins όπως μπισκότα και σοκολατάκια είναι εντάξει· σημασία έχει η βάση.</p></div>`;
+const FOOT_EL='Σπιτικές συνταγές εμπνευσμένες από γεύσεις του εμπορίου. Το Pint Lab δεν συνδέεται ούτε υποστηρίζεται από καμία μάρκα που αναφέρεται· τα ονόματα μαρκών και γεύσεων ανήκουν στους κατόχους τους. Τα διατροφικά στοιχεία είναι εκτίμηση από τυπικές τιμές υλικών και διαφέρουν ανάλογα με τα προϊόντα.';
+const LEDE={en:'<b id="total">{n}</b> gum-free recipes for your Johnson Velvet Creme, copied from the brands you buy. Every one has a lean version and full macros.',el:'<b id="total">{n}</b> συνταγές χωρίς σταθεροποιητές για το Johnson Velvet Creme σας, εμπνευσμένες από τις μάρκες που αγοράζετε. Όλες έχουν lean εκδοχή και πλήρη μακροθρεπτικά.'};
+function tr(en,v){ let s=(state.lang==='el'&&EL[en]!==undefined)?EL[en]:en; if(v) for(const k in v) s=s.split('{'+k+'}').join(v[k]); return s; }
+function ingName(k,plural){ const n=(state.lang==='el'&&ING_EL[k])||I[k][0]; return Array.isArray(n)?(plural?n[1]:n[0]):n; }
+function noteTr(n){ if(!n||state.lang!=='el') return n; return NOTE_EL[n]||n; }
+/* text in steps/tips: spoon labels, Greek tips, US conversions */
+const TIPS_EL_PARTS=[[()=>BLOOM],[()=>SHELLTIP],[()=>CONETIP]];
+function txt(s){
+  s=String(s);
+  if(state.lang==='el'){ for(const [f] of TIPS_EL_PARTS){ const en=f(); if(EL[en]&&s.includes(en)) s=s.split(en).join(EL[en]); } if(EL[s]) s=EL[s]; }
+  if(state.units==='us'){
+    s=s.replace(/(\d+(?:[.,]\d+)?)\s?°C/g,(m,c)=>Math.round(parseFloat(c)*9/5+32)+' °F')
+       .replace(/(\d+)\s?cm\b/g,(m,c)=>fracIn(+c/2.54)+' in').replace(/(\d+)\s?εκ\./g,(m,c)=>fracIn(+c/2.54)+' in')
+       .replace(/(\d+)\s?ml\b/g,(m,v)=>usVol(+v))
+       .replace(/(\d+)\s?(?:g|γρ\.)(?![a-zα-ω])/g,(m,v)=>usWt(+v));
+  }
+  s=s.replace(/\btbsp\b/g,'Tbsp');
+  if(state.lang==='el') s=s.replace(/\bTbsp\b/g,'κ.σ.').replace(/\btsp\b/g,'κ.γ.');
+  return s;
+}
+const FR8={0.125:'⅛',0.25:'¼',0.375:'⅜',0.5:'½',0.625:'⅝',0.75:'¾',0.875:'⅞'};
+function frac8(x){ const r=Math.round(x*8)/8, w=Math.floor(r), f=+(r-w).toFixed(3); return (w?String(w):'')+(FR8[f]||'')||'0'; }
+function fracIn(x){ const r=Math.round(x*4)/4, w=Math.floor(r), f=r-w; return (w?String(w):'')+({0.25:'¼',0.5:'½',0.75:'¾'}[f]||'')||'¼'; }
+function usVol(ml){ if(ml>=60){ const c=frac8(ml/240); return c+' '+(ml/240>1.06?ul('cups'):ul('cup')); } const t=ml/15; return (t<1?frac8(ml/5)+' '+ul('tsp'):frac8(t)+' '+ul('Tbsp')); }
+function usWt(g){ const oz=g/28.35; return (oz<10?(Math.round(oz*10)/10):Math.round(oz))+' oz'; }
+/* unit labels per language */
+const UL={en:{g:'g',ml:'ml',Tbsp:'Tbsp',tsp:'tsp',pinch:'pinch',pinches:'pinches',drop:'drop',drops:'drops',scoop:'scoop',scoops:'scoops',cup:'cup',cups:'cups',oz:'oz'},
+          el:{g:'γρ.',ml:'ml',Tbsp:'κ.σ.',tsp:'κ.γ.',pinch:'πρέζα',pinches:'πρέζες',drop:'σταγόνα',drops:'σταγόνες',scoop:'μεζούρα',scoops:'μεζούρες',cup:'φλιτζάνι',cups:'φλιτζάνια',oz:'oz'}};
+function ul(k){ return (UL[state.lang]||UL.en)[k]||k; }
+function tubLabel(){ return state.units==='us'?`${Math.round(state.ml/29.57*10)/10} fl oz`:`${state.ml} ml`; }
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FR = {0.25:'¼',0.5:'½',0.75:'¾'};
@@ -1442,17 +1565,22 @@ function fmtQty(q,unit){
   return (w||!f?String(w||''):'')+(FR[f]||'') || '0';
 }
 /* spoons: Tbsp = tablespoon (15 ml, capital T), tsp = teaspoon (5 ml) */
-function spoon(t){ return String(t).replace(/\btbsp\b/g,'Tbsp'); }
+function spoon(t){ return txt(t); }
 function line(item,mult){
-  let [key,q0,note]=item; const ing=I[key], q=q0*mult;
-  const [n,u]=ing, unit=u;
-  const qs=fmtQty(q,unit);
-  const plural = (unit==='pinch'||unit==='drop')?Math.round(q)>1:q>1.01;
-  let name = Array.isArray(n)?(plural?n[1]:n[0]):n;
-  const spoonU=unit==='tbsp'||unit==='tsp', pl=spoonU&&!/^(1|½|¼|¾)$/.test(qs);
-  let uLabel = unit==='tbsp'?'Tbsp':unit==='tsp'?'tsp':unit==='drop'?(plural?'drops':'drop'):unit==='pinch'?(plural?'pinches':'pinch'):unit==='scoop'?(plural?'scoops':'scoop'):unit;
-  const gr=q*ing[2], hint=spoonU&&gr>=3?`≈ ${gr>=20?Math.round(gr/5)*5:Math.round(gr)} g`:unit==='scoop'?`${Math.round(gr)} g`:'';
-  note=note?spoon(note):note;
+  let [key,q0,note]=item; const ing=I[key], q=q0*mult, unit=ing[1];
+  const plural=(unit==='pinch'||unit==='drop')?Math.round(q)>1:q>1.01;
+  const name=ingName(key,plural);
+  const gr=q*ing[2], r5=v=>v>=20?Math.round(v/5)*5:Math.round(v);
+  let qs, uLabel='', hint='';
+  if(state.units==='us'&&unit==='ml'){ qs=usVol(q); hint=`${r5(q)} ml`; }
+  else if(state.units==='us'&&unit==='g'&&q>=15){ qs=usWt(q); hint=`${r5(q)} ${ul('g')}`; }
+  else {
+    qs=fmtQty(q,unit);
+    uLabel=unit==='tbsp'?ul('Tbsp'):unit==='tsp'?ul('tsp'):unit==='drop'?ul(plural?'drops':'drop'):unit==='pinch'?ul(plural?'pinches':'pinch'):unit==='scoop'?ul(plural?'scoops':'scoop'):unit==='g'?ul('g'):unit;
+    if((unit==='tbsp'||unit==='tsp')&&gr>=3&&state.units!=='us') hint=`≈ ${r5(gr)} ${ul('g')}`;
+    if(unit==='scoop') hint=state.units==='us'?usWt(gr):`${Math.round(gr)} ${ul('g')}`;
+  }
+  note=note?txt(noteTr(note)):note;
   if(hint) note=note?`${hint} · ${note}`:hint;
   return {q: uLabel?`${qs} ${uLabel}`:qs, name, note};
 }
@@ -1633,21 +1761,21 @@ try{ favs=new Set(JSON.parse(localStorage.getItem('pintlab-favs')||'[]')); }catc
 const saveFavs=()=>{ try{ localStorage.setItem('pintlab-favs',JSON.stringify([...favs])); }catch(e){} };
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}};
 const store=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
-const state={quick:new Set(),kind:'all',sweet:load('pintlab-sweet','allulose'),yog:load('pintlab-yog','skyr'),q:'',style:'all',brand:'all',sort:'brand',favOnly:false,noCC:false,lean:load('pintlab-lean','0')==='1',ml:+load('pintlab-ml2','450')||450};
+const state={lang:load('pintlab-lang','en')==='el'?'el':'en',units:load('pintlab-units','metric')==='us'?'us':'metric',quick:new Set(),kind:'all',sweet:load('pintlab-sweet','allulose'),yog:load('pintlab-yog','skyr'),q:'',style:'all',brand:'all',sort:'brand',favOnly:false,noCC:false,lean:load('pintlab-lean','0')==='1',ml:+load('pintlab-ml2','450')||450};
 const BRANDS=[...new Set(R.map(r=>r.brand))];
 
 /* ---------- Filters UI ---------- */
 function renderKinds(){
   const opts=[['all','Everything',R.length],...Object.entries(KIND).map(([k,l])=>[k,l,R.filter(r=>r.kind===k).length])];
-  $('#kinds').innerHTML=opts.map(([k,l,n])=>`<button type="button" data-kind="${k}" aria-pressed="${state.kind===k}">${l}<small>${n}</small></button>`).join('');
+  $('#kinds').innerHTML=opts.map(([k,l,n])=>`<button type="button" data-kind="${k}" aria-pressed="${state.kind===k}">${tr(l)}<small>${n}</small></button>`).join('');
 }
 $('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.kind=b.dataset.kind;renderKinds();render();});
 function renderStyles(){
   const opts=[['all','All'],...Object.entries(STYLE)];
-  $('#styles').innerHTML=opts.map(([k,l])=>`<button type="button" data-style="${k}" aria-pressed="${state.style===k}">${l}</button>`).join('');
+  $('#styles').innerHTML=opts.map(([k,l])=>`<button type="button" data-style="${k}" aria-pressed="${state.style===k}">${tr(l)}</button>`).join('');
 }
 function renderBrands(){
-  const opts=[['all','All brands',R.length],...BRANDS.map(b=>[b,b,R.filter(r=>r.brand===b).length])];
+  const opts=[['all',tr('All brands'),R.length],...BRANDS.map(b=>[b,b,R.filter(r=>r.brand===b).length])];
   $('#brands').innerHTML=opts.map(([k,l,n])=>`<button type="button" data-brand="${esc(k)}" aria-pressed="${state.brand===k}">${esc(l)}<small>${n}</small></button>`).join('');
 }
 $('#styles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.style=b.dataset.style;renderStyles();render();});
@@ -1677,7 +1805,7 @@ const F = () => state.ml/BASE_ML;
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/['’‘`]/g,'').replace(/[^a-z0-9Ͱ-Ͽ]+/g,' ').replace(/\s+/g,' ').trim();
 const BRAND_ALIAS={'Kri Kri':'κρι κρι κρικρι','Nirvana':'νιρβανα','Delta':'δελτα cold sin','Algida':'αλγκιντα magic magnum','Lacta':'λακτα','Papadopoulou':'παπαδοπουλου','Greek classics':'ελληνικα greek','Loux':'λουξ','Epsa':'εψα','Nuii':'νουι',"Ben & Jerry's":'ben jerry'};
 function fieldsOf(v){ if(v._f) return v._f; const nm=x=>{const n=I[x[0]][0];return norm(Array.isArray(n)?n.join(' '):n);};
-  return v._f=[v.name,v.brand,BRAND_ALIAS[v.brand]||'',v.flavor,STYLE[v.style],KIND[v.kind]||'',v.program].map(norm).concat([...v.base,...v.mix].map(nm)); }
+  return v._f=[v.name,v.brand,BRAND_ALIAS[v.brand]||'',v.flavor,STYLE[v.style],KIND[v.kind]||'',v.program].map(norm).concat([...v.base,...v.mix].map(nm)).concat([...v.base,...v.mix].map(x=>{const n=ING_EL[x[0]];return n?norm(Array.isArray(n)?n.join(' '):n):'';})); }
 /* one typo allowed for words of 5+ letters (chilled ~ chilld) */
 function near(a,b){ if(Math.abs(a.length-b.length)>1) return false; let i=0,j=0,d=0; while(i<a.length&&j<b.length){ if(a[i]===b[j]){i++;j++;continue;} if(++d>1) return false; if(a.length>b.length) i++; else if(b.length>a.length) j++; else {i++;j++;} } return d+(a.length-i)+(b.length-j)<=1; }
 function wordHit(w,tokens,all){ return all.includes(w)||(w.length>=5&&tokens.some(t=>near(w,t))); }
@@ -1707,15 +1835,15 @@ const heartO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 function card(r0){
   const r=view(r0), f=F();
-  const items=[...r.base.filter(x=>!COUNTLESS.has(x[0])&&x[0]!=='vanilla'),...r.mix].map(x=>{const n=I[x[0]][0];return Array.isArray(n)?n[1]:n.split(/[,(]/)[0].trim();});
+  const items=[...r.base.filter(x=>!COUNTLESS.has(x[0])&&x[0]!=='vanilla'),...r.mix].map(x=>ingName(x[0],true).split(/[,(]/)[0].trim());
   const uniq=[...new Set(items)];
-  const leanChip = state.lean ? (r.leanSame?'<span class="chip prog">Already lean</span>':'<span class="chip lean">Lean version</span>') : '';
+  const leanChip = state.lean ? (r.leanSame?`<span class="chip prog">${tr('Already lean')}</span>`:`<span class="chip lean">${tr('Lean version')}</span>`) : '';
   return `<article class="card" data-id="${r.id}">
-    <button class="fav" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="Save ${esc(r.name)}">${favs.has(r.id)?heart:heartO}</button>
-    <div class="lid">${pintSVG(r,78)}<div class="ttl"><h3><button class="open" type="button">${esc(r.name)}</button></h3><div class="insp">Inspired by ${esc(r.brand)} ${esc(r.flavor)}</div></div></div>
-    <div class="chips">${freezeChip(r.id)}${(log[r.id]&&log[r.id].n)?`<span class="chip made">Made ×${log[r.id].n}</span>`:''}${leanChip}${state.lean&&!r.leanSame?'':`<span class="chip ${r.style}">${STYLE[r.style]}</span>`}<span class="chip prog">${r.program}</span>${r.cc?'<span class="chip prog">Cream cheese</span>':''}</div>
+    <button class="fav" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="${esc(tr('Save {n}',{n:r.name}))}">${favs.has(r.id)?heart:heartO}</button>
+    <div class="lid">${pintSVG(r,78)}<div class="ttl"><h3><button class="open" type="button">${esc(r.name)}</button></h3><div class="insp">${esc(tr('Inspired by {b} {f}',{b:r.brand,f:r.flavor}))}</div></div></div>
+    <div class="chips">${freezeChip(r.id)}${(log[r.id]&&log[r.id].n)?`<span class="chip made">${tr('Made ×{n}',{n:log[r.id].n})}</span>`:''}${leanChip}${state.lean&&!r.leanSame?'':`<span class="chip ${r.style}">${tr(STYLE[r.style])}</span>`}<span class="chip prog">${r.program}</span>${r.cc?`<span class="chip prog">${tr('Cream cheese')}</span>`:''}</div>
     <p class="ings">${esc(uniq.join(' · '))}</p>
-    <div class="macros"><span><b>${Math.round(r.nut.k*f)}</b>kcal</span><span><b>${Math.round(r.nut.p*f)} g</b>protein</span><span><b>${Math.round(r.nut.f*f)} g</b>fat</span><span><b>${Math.round(r.nut.s*f)} g</b>sugar</span></div>
+    <div class="macros"><span><b>${Math.round(r.nut.k*f)}</b>kcal</span><span><b>${Math.round(r.nut.p*f)} ${ul('g')}</b>${tr('protein')}</span><span><b>${Math.round(r.nut.f*f)} ${ul('g')}</b>${tr('fat')}</span><span><b>${Math.round(r.nut.s*f)} ${ul('g')}</b>${tr('sugar')}</span></div>
   </article>`;
 }
 function render(){
@@ -1723,13 +1851,13 @@ function render(){
   $('#favCount').textContent=favs.size;
   if(typeof setupSummary==='function') setupSummary();
   if(typeof shopBadge==='function') shopBadge();
-  const sn=document.getElementById('showN'); if(sn) sn.textContent=list.length?`Show ${list.length} recipes`:'No matches';
-  $('#count').textContent=`${state.kind==='all'?'':KIND[state.kind]+' · '}${list.length} of ${R.length} recipes${state.lean?' · lean':''}`;
+  const sn=document.getElementById('showN'); if(sn) sn.textContent=list.length?tr('Show {n} recipes',{n:list.length}):tr('No matches');
+  $('#count').textContent=`${state.kind==='all'?'':tr(KIND[state.kind])+' · '}${tr('{n} of {t} recipes',{n:list.length,t:R.length})}${state.lean?tr(' · lean'):''}`;
   renderReady(); renderShelf(); renderActive();
   const grouped=state.sort==='brand'&&state.brand==='all'&&!state.q&&list.length>8;
   let html='',last=null; if(grouped){ for(const r of list){ if(r.brand!==last){ last=r.brand; html+=`<div class="ghead"><h2>${esc(r.brand)}</h2><span>${list.filter(x=>x.brand===r.brand).length}</span></div>`; } html+=card(r); } }
   $('#grid').innerHTML=list.length?(grouped?html:list.map(card).join('')):
-    `<div class="empty" style="grid-column:1/-1">${state.favOnly&&!favs.size?'No saved recipes yet. Tap the heart on any pint to keep it here.':'No recipes match these filters.'}<br><button class="btn" type="button" id="reset">Clear filters</button></div>`;
+    `<div class="empty" style="grid-column:1/-1">${tr(state.favOnly&&!favs.size?'No saved recipes yet. Tap the heart on any pint to keep it here.':'No recipes match these filters.')}<br><button class="btn" type="button" id="reset">${tr('Clear filters')}</button></div>`;
 }
 $('#grid').addEventListener('click',e=>{
   if(e.target.closest('#reset')){Object.assign(state,{q:'',style:'all',brand:'all',kind:'all',favOnly:false,noCC:false});state.quick.clear();renderQuick();renderKinds();$('#ccBtn').setAttribute('aria-checked','false');$('#q').value='';$('#favBtn').setAttribute('aria-pressed','false');renderStyles();renderBrands();render();return;}
@@ -1742,44 +1870,43 @@ function toggleFav(id){ favs.has(id)?favs.delete(id):favs.add(id); saveFavs(); r
 /* ---------- Detail ---------- */
 const dlg=$('#dlg'); let cur=null;
 function steps(r){
-  const s=[...(r.prep||[])];
-  if(r.cc) s.unshift('Soften the cream cheese (10 seconds in the microwave) and blend it with the sugar or sweetener first, then add the liquids. This stops white flecks in the tub.');
-  if(r.lean&&!r.leanSame&&r.base.some(x=>x[0]==='wheyV'||x[0]==='wheyC')) s.push('Blend the protein powder in last, on low, so the base doesn\'t foam up past the max fill line.');
-  if(r.fizzy) s.push('Pour the drink slowly and let the bubbles settle for 10 minutes. Stir the other ingredients in gently; don\'t blend a fizzy drink or it will foam over.');
-  else s.push(r.style==='sorbet'?'Blend the base until completely smooth, 30 to 60 seconds. It should taste a little too sweet at room temperature; cold dulls sweetness.'
-    :'Blend the base until completely smooth and the sweetener has dissolved, 30 to 60 seconds. An immersion blender in a jug works well.');
-  s.push('Pour into your tub up to the MAX FILL line. Lid on, and freeze on a level shelf for a full 24 hours.');
+  const s=(r.prep||[]).map(x=>txt(x));
+  if(r.cc) s.unshift(tr('Soften the cream cheese (10 seconds in the microwave) and blend it with the sugar or sweetener first, then add the liquids. This stops white flecks in the tub.'));
+  if(r.lean&&!r.leanSame&&r.base.some(x=>x[0]==='wheyV'||x[0]==='wheyC')) s.push(tr('Blend the protein powder in last, on low, so the base doesn\'t foam up past the max fill line.'));
+  if(r.fizzy) s.push(tr('Pour the drink slowly and let the bubbles settle for 10 minutes. Stir the other ingredients in gently; don\'t blend a fizzy drink or it will foam over.'));
+  else s.push(r.style==='sorbet'?tr('Blend the base until completely smooth, 30 to 60 seconds. It should taste a little too sweet at room temperature; cold dulls sweetness.')
+    :tr('Blend the base until completely smooth and the sweetener has dissolved, 30 to 60 seconds. An immersion blender in a jug works well.'));
+  s.push(tr('Pour into your tub up to the MAX FILL line. Lid on, and freeze on a level shelf for a full 24 hours.'));
   const lean = r.style==='protein'||(r.lean&&!r.leanSame);
-  const rest=r.stevia?'15 minutes':lean?'10 minutes':'5 minutes';
-  if(r.stevia) s.push('Stevia sweetens but, unlike sugar or allulose, it doesn\'t keep the tub soft, so it will freeze firmer. Plan on two re-spins. Optional: blend in 1 tbsp honey, which softens it noticeably for about 60 kcal and no fat.');
-  const splash=r.style==='sorbet'?'1 tbsp water or juice':r.style==='dairyfree'?'1 tbsp plant milk':'1 tbsp milk';
-  const MIXIN='MIX-IN';
+  const rest=tr(r.stevia?'15 minutes':lean?'10 minutes':'5 minutes');
+  if(r.stevia) s.push(tr('Stevia sweetens but, unlike sugar or allulose, it doesn\'t keep the tub soft, so it will freeze firmer. Plan on two re-spins. Optional: blend in 1 tbsp honey, which softens it noticeably for about 60 kcal and no fat.'));
+  const splash=tr(r.style==='sorbet'?'1 tbsp water or juice':r.style==='dairyfree'?'1 tbsp plant milk':'1 tbsp milk');
   if(r.program==='Milk Shake'){
-    s.push(`Let the tub sit for ${rest}. Make a 4 cm well down the centre to the bottom, pour in the milk${r.mix.length>1?' and the mix-ins':''}, and run MILK SHAKE.`);
+    s.push(tr('Let the tub sit for {r}. Make a 4 cm well down the centre to the bottom, pour in the milk{m}, and run MILK SHAKE.',{r:rest,m:r.mix.length>1?tr(' and the mix-ins'):''}));
   } else if(r.program==='Slushie'){
-    s.push('Let the tub sit for 5 minutes, then run SLUSHIE.');
-    s.push('If it is too thick to sip, add 2 to 3 tbsp of the cold drink and press RE-SPIN. Serve straight away with a straw; slush melts fast.');
+    s.push(tr('Let the tub sit for 5 minutes, then run SLUSHIE.'));
+    s.push(tr('If it is too thick to sip, add 2 to 3 tbsp of the cold drink and press RE-SPIN. Serve straight away with a straw; slush melts fast.'));
   } else if(r.program==='Italian Ice'){
-    s.push('Let the tub sit for 5 minutes, then run ITALIAN ICE.');
-    s.push('If it looks crumbly, add 1 tbsp water or juice and press RE-SPIN. It should be fine-grained and spoonable, a little firmer than sorbet.');
+    s.push(tr('Let the tub sit for 5 minutes, then run ITALIAN ICE.'));
+    s.push(tr('If it looks crumbly, add 1 tbsp water or juice and press RE-SPIN. It should be fine-grained and spoonable, a little firmer than sorbet.'));
   } else if(r.program==='Frozen Drink'){
-    s.push(`Let the tub sit for ${rest}, then run FROZEN DRINK.`);
-    s.push('Pour into a glass. If it is too thick to sip, stir in a splash of milk or juice.' + (r.mix.length?' Add the toppings last.':''));
+    s.push(tr('Let the tub sit for {r}, then run FROZEN DRINK.',{r:rest}));
+    s.push(tr('Pour into a glass. If it is too thick to sip, stir in a splash of milk or juice.')+(r.mix.length?tr(' Add the toppings last.'):''));
   } else {
-    s.push(`Let the tub sit on the counter for ${rest}, then run ${r.program.toUpperCase()}.`);
-    s.push(`If it looks powdery or crumbly, add ${splash} and press RE-SPIN. ${lean?'Lean tubs often need two re-spins. ':'Repeat once if needed. '}This step does the job gums and pudding mix usually do.`);
-    if(r.mix.length) s.push(`Make a 4 cm well down the centre to the bottom, add the mix-ins${r.swirl?' (sauces last, drizzled in a spiral)':''}, and run ${MIXIN}.`);
+    s.push(tr('Let the tub sit on the counter for {r}, then run {p}.',{r:rest,p:r.program.toUpperCase()}));
+    s.push(tr('If it looks powdery or crumbly, add {s} and press RE-SPIN. {x}This step does the job gums and pudding mix usually do.',{s:splash,x:tr(lean?'Lean tubs often need two re-spins. ':'Repeat once if needed. ')}));
+    if(r.mix.length) s.push(tr('Make a 4 cm well down the centre to the bottom, add the mix-ins{s}, and run MIX-IN.',{s:r.swirl?tr(' (sauces last, drizzled in a spiral)'):''}));
   }
-  return s;
+  return s.map(x=>txt(x));
 }
 function splitBar(n){ const p=n.p*4,f=n.f*9,c=n.c*4,t=p+f+c||1; const pc=x=>Math.round(x/t*100);
-  return `<div class="split" role="img" aria-label="Calories: ${pc(p)}% protein, ${pc(f)}% fat, ${pc(c)}% carbs"><i class="p" style="width:${p/t*100}%"></i><i class="f" style="width:${f/t*100}%"></i><i class="c" style="width:${c/t*100}%"></i></div><div class="legend"><span><i style="background:var(--protein)"></i>Protein ${pc(p)}%</span><span><i style="background:var(--cream)"></i>Fat ${pc(f)}%</span><span><i style="background:var(--dairyfree)"></i>Carbs ${pc(c)}%</span></div>`; }
+  return `<div class="split" role="img" aria-label="Calories: ${pc(p)}% protein, ${pc(f)}% fat, ${pc(c)}% carbs"><i class="p" style="width:${p/t*100}%"></i><i class="f" style="width:${f/t*100}%"></i><i class="c" style="width:${c/t*100}%"></i></div><div class="legend"><span><i style="background:var(--protein)"></i>${tr('Protein {n}%',{n:pc(p)})}</span><span><i style="background:var(--cream)"></i>${tr('Fat {n}%',{n:pc(f)})}</span><span><i style="background:var(--dairyfree)"></i>${tr('Carbs {n}%',{n:pc(c)})}</span></div>`; }
 function savesLine(r0,m){ const o=pantry(r0).nut,l=pantry(r0.L).nut; const d=k=>Math.round((o[k]-l[k])*m);
-  return `<p class="saves">${state.lean?'This lean version saves':'The lean version would save'} <b>${d('k')} kcal</b>, <b>${d('f')} g fat</b> and <b>${d('s')} g sugar</b> per tub.</p>`; }
+  return `<p class="saves">${tr(state.lean?'This lean version saves':'The lean version would save')} <b>${tr('{k} kcal',{k:d('k')})}</b>, <b>${tr('{f} g fat',{f:d('f')})}</b> ${tr('and')} <b>${tr('{s} g sugar',{s:d('s')})}</b> ${tr('per tub.')}</p>`; }
 function openRecipe(r0){
   cur=r0; const r=view(r0), m=F(), nut=r.nut;
   const li=x=>{const l=line(x,m);return `<li><span class="q">${esc(l.q)}</span><span class="n">${esc(l.name)}${l.note?` <small>· ${esc(l.note)}</small>`:''}</span></li>`;};
-  const mixLabel=r.program==='Milk Shake'?'Add when spinning':r.kind==='drink'?'Toppings':'Mix-ins';
+  const mixLabel=tr(r.program==='Milk Shake'?'Add when spinning':r.kind==='drink'?'Toppings':'Mix-ins');
   const nrow=(lab,d,n=nut)=>`<tr><td>${lab}</td><td>${Math.round(n.k*m/d)}</td><td>${Math.round(n.p*m/d)}</td><td>${Math.round(n.f*m/d)}</td><td>${Math.round(n.c*m/d)}</td><td>${Math.round(n.s*m/d)}</td></tr>`;
   const other = state.lean ? r0 : r0.L;
   const ae=dlg.open&&dlg.contains(document.activeElement)?document.activeElement:null;
@@ -1787,34 +1914,34 @@ function openRecipe(r0){
   dlg.innerHTML=`
    <div class="dhead">${pintSVG(r,120)}<div class="ttl">
      <h2 id="dTitle">${esc(r.name)}${state.lean&&!r.leanSame?' <span class="leantag">Lean</span>':''}</h2>
-     <div class="insp" style="font-size:14px;margin-top:6px">Inspired by ${esc(r.brand)} ${esc(r.flavor)}</div>
-     <div class="chips" style="margin-top:10px">${state.lean&&!r.leanSame?'<span class="chip lean">Lean version</span>':`<span class="chip ${r.style}">${STYLE[r.style]}</span>`}<span class="chip prog">${r.program}</span><span class="chip prog">${r.n} ingredients</span></div>
+     <div class="insp" style="font-size:14px;margin-top:6px">${esc(tr('Inspired by {b} {f}',{b:r.brand,f:r.flavor}))}</div>
+     <div class="chips" style="margin-top:10px">${state.lean&&!r.leanSame?`<span class="chip lean">${tr('Lean version')}</span>`:`<span class="chip ${r.style}">${tr(STYLE[r.style])}</span>`}<span class="chip prog">${r.program}</span><span class="chip prog">${tr('{n} ingredients',{n:r.n})}</span></div>
    </div><button class="close" type="button" aria-label="Close" data-close>×</button></div>
    <div class="dbody">
      <div>
        <div class="sizebar">
-         <div class="seg" role="group" aria-label="Version"><button type="button" data-lean="0" aria-pressed="${!state.lean}">Original</button><button type="button" data-lean="1" aria-pressed="${state.lean}">Lean (low fat)</button></div>
-         <span class="note">Scaled to a ${state.ml} ml tub</span></div>
-       ${state.lean&&r.leanSame?`<p class="note" style="margin:-4px 0 12px">This one is already a lean recipe, so both versions are the same.</p>`:''}
-       <h3>Base</h3>
+         <div class="seg" role="group" aria-label="Version"><button type="button" data-lean="0" aria-pressed="${!state.lean}">${tr('Original')}</button><button type="button" data-lean="1" aria-pressed="${state.lean}">${tr('Lean (low fat)')}</button></div>
+         <span class="note">${tr('Scaled to a {ml} tub',{ml:tubLabel()})}</span></div>
+       ${state.lean&&r.leanSame?`<p class="note" style="margin:-4px 0 12px">${tr('This one is already a lean recipe, so both versions are the same.')}</p>`:''}
+       <h3>${tr('Base')}</h3>
        <ul class="ilist">${r.base.map(li).join('')}</ul>
        ${r.mix.length?`<h3>${mixLabel}</h3><ul class="ilist">${r.mix.map(li).join('')}</ul>`:''}
-       <h3>Nutrition, estimated</h3>
+       <h3>${tr('Nutrition, estimated')}</h3>
        ${splitBar(nut)}${r.leanSame?'':savesLine(r0,m)}
-       <table class="nut"><thead><tr><td></td><th>kcal</th><th>protein g</th><th>fat g</th><th>carbs g</th><th>sugar g</th></tr></thead>
-       <tbody>${nrow('Whole tub',1)}${nrow('Per serving (⅓)',3)}${r.leanSame?'':nrow(state.lean?'Original, whole tub':'Lean, whole tub',1,other.nut)}</tbody></table>
-       <p class="note">${'Sugar includes natural milk and fruit sugars; allulose and stevia count as 0. '+(r.base.concat(r.mix).some(x=>x[0]==='allulose')?'Allulose counted as 0.2 kcal/g. ':'')+(r.base.some(x=>x[0]==='greek')&&state.yog==='greek'?'Greek yogurt counted as 0% fat; 2% adds about 3 g fat per 150 g. ':'')}Calculated from typical values for each ingredient.</p>
+       <table class="nut"><thead><tr><td></td><th>kcal</th><th>${tr('protein g')}</th><th>${tr('fat g')}</th><th>${tr('carbs g')}</th><th>${tr('sugar g')}</th></tr></thead>
+       <tbody>${nrow(tr('Whole tub'),1)}${nrow(tr('Per serving (⅓)'),3)}${r.leanSame?'':nrow(tr(state.lean?'Original, whole tub':'Lean, whole tub'),1,other.nut)}</tbody></table>
+       <p class="note">${tr('Sugar includes natural milk and fruit sugars; allulose and stevia count as 0. ')+(r.base.concat(r.mix).some(x=>x[0]==='allulose')?tr('Allulose counted as 0.2 kcal/g. '):'')+(r.base.some(x=>x[0]==='greek')&&state.yog==='greek'?tr('Greek yogurt counted as 0% fat; 2% adds about 3 g fat per 150 g. '):'')}${tr('Calculated from typical values for each ingredient.')}</p>
      </div>
      <div>
-       <div class="dtools"><button class="btn primary" type="button" id="cookBtn">${lastCook&&lastCook.key===cookKey(r0)&&lastCook.i>0?`▶ Resume cooking · step ${lastCook.i}`:'▶ Cooking mode'}</button>${freezeChip(r.id,true)}</div>
-       <h3>Method</h3>
+       <div class="dtools"><button class="btn primary" type="button" id="cookBtn">${lastCook&&lastCook.key===cookKey(r0)&&lastCook.i>0?tr('▶ Resume cooking · step {n}',{n:lastCook.i}):tr('▶ Cooking mode')}</button>${freezeChip(r.id,true)}</div>
+       <h3>${tr('Method')}</h3>
        <ol class="steps">${steps(r).map(s=>`<li><span>${esc(spoon(s))}</span></li>`).join('')}</ol>
-       ${state.lean&&!r.leanSame&&r.kind==='froyo'?`<div class="tip"><b>Lean swaps.</b> All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes allulose, sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.</div>`:''}${state.lean&&!r.leanSame&&r.kind!=='froyo'?`<div class="tip"><b>Lean swaps.</b> Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.</div>`:''}
-       ${r.tip?`<div class="tip"><b>Tip.</b> ${esc(spoon(r.tip))}</div>`:''}
-       ${haveLine(r)}<div class="dactions"><button class="btn${shop[r.id]?' primary':''}" type="button" data-shopadd="${r.id}" aria-pressed="${!!shop[r.id]}">${shop[r.id]?'✓ In shopping list':'+ Shopping list'}</button><button class="btn" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}">${favs.has(r.id)?'Saved':'Save recipe'}</button>
-       <button class="btn" type="button" id="copyBtn">Copy recipe</button></div>
-       <div class="log"><button class="btn" type="button" id="madeBtn">${(log[r.id]&&log[r.id].n)?`Made it ×${log[r.id].n} · add one`:'I made this'}</button>
-       <label for="note-${r.id}" hidden>My notes</label><textarea id="note-${r.id}" data-note="${r.id}" placeholder="My notes: re-spins needed, sweetness, what to change next time">${esc((log[r.id]&&log[r.id].note)||'')}</textarea></div>
+       ${state.lean&&!r.leanSame&&r.kind==='froyo'?`<div class="tip"><b>${tr('Lean swaps.')}</b> ${esc(txt(tr('All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes allulose, sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.')))}</div>`:''}${state.lean&&!r.leanSame&&r.kind!=='froyo'?`<div class="tip"><b>${tr('Lean swaps.')}</b> ${tr('Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.')}</div>`:''}
+       ${r.tip?`<div class="tip"><b>${tr('Tip.')}</b> ${esc(spoon(r.tip))}</div>`:''}
+       ${haveLine(r)}<div class="dactions"><button class="btn${shop[r.id]?' primary':''}" type="button" data-shopadd="${r.id}" aria-pressed="${!!shop[r.id]}">${tr(shop[r.id]?'✓ In shopping list':'+ Shopping list')}</button><button class="btn" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}">${tr(favs.has(r.id)?'Saved':'Save recipe')}</button>
+       <button class="btn" type="button" id="copyBtn">${tr('Copy recipe')}</button></div>
+       <div class="log"><button class="btn" type="button" id="madeBtn">${(log[r.id]&&log[r.id].n)?tr('Made it ×{n} · add one',{n:log[r.id].n}):tr('I made this')}</button>
+       <label for="note-${r.id}" hidden>My notes</label><textarea id="note-${r.id}" data-note="${r.id}" placeholder="${esc(tr('My notes: re-spins needed, sweetness, what to change next time'))}">${esc((log[r.id]&&log[r.id].note)||'')}</textarea></div>
      </div>
    </div>`;
   if(!dlg.open) dlg.showModal(); else if(keep){ const k=dlg.querySelector(keep); if(k) k.focus({preventScroll:true}); }
@@ -1822,7 +1949,7 @@ function openRecipe(r0){
 function recipeText(r0){
   const r=view(r0), m=F();
   const L=x=>{const l=line(x,m);return `- ${l.q} ${l.name}${l.note?' ('+l.note+')':''}`;};
-  return `${r.name}${state.lean&&!r.leanSame?' (lean)':''} (inspired by ${r.brand} ${r.flavor})\n${STYLE[r.style]} · ${r.program} · ${state.ml} ml tub\n\nBase\n${r.base.map(L).join('\n')}${r.mix.length?'\n\nMix-ins\n'+r.mix.map(L).join('\n'):''}\n\nMethod\n${steps(r).map((s,i)=>`${i+1}. ${spoon(s)}`).join('\n')}${r.tip?'\n\nTip: '+spoon(r.tip):''}`;
+  return `${r.name}${state.lean&&!r.leanSame?' (lean)':''} (${tr('Inspired by {b} {f}',{b:r.brand,f:r.flavor})})\n${tr(STYLE[r.style])} · ${r.program} · ${tubLabel()}\n\n${tr('Base')}\n${r.base.map(L).join('\n')}${r.mix.length?'\n\n'+tr('Mix-ins')+'\n'+r.mix.map(L).join('\n'):''}\n\n${tr('Method')}\n${steps(r).map((s,i)=>`${i+1}. ${s}`).join('\n')}${r.tip?'\n\n'+tr('Tip.')+' '+spoon(r.tip):''}`;
 }
 function setLean(v){ state.lean=v; $('#leanBtn').setAttribute('aria-pressed',v); store('pintlab-lean',v?'1':'0'); render(); if(dlg.open&&cur) openRecipe(cur); }
 dlg.addEventListener('click',e=>{
@@ -1834,11 +1961,11 @@ dlg.addEventListener('click',e=>{
   const f=e.target.closest('[data-fav]'); if(f){ toggleFav(f.dataset.fav); return; }
   if(e.target.closest('#copyBtn')){
     const b=e.target.closest('#copyBtn'), txt=recipeText(cur);
-    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy recipe',1600);};
+    const done=()=>{b.textContent=tr('Copied');setTimeout(()=>b.textContent=tr('Copy recipe'),1600);};
     try{ navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,b)); }catch(err){ fallbackCopy(txt,b); }
   }
 });
-function fallbackCopy(txt,b){ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; (b.closest('dialog')||document.body).appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); b.textContent=ok?'Copied':'Copy not allowed here'; setTimeout(()=>b.textContent='Copy recipe',1800); }
+function fallbackCopy(txt,b){ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; (b.closest('dialog')||document.body).appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); const lab=b.textContent; b.textContent=tr(ok?'Copied':'Copy not allowed here'); setTimeout(()=>b.textContent=lab,1800); }
 function closeDlg(){ if(dlg.open) dlg.close(); }
 dlg.addEventListener('input',e=>{ const t=e.target.closest('[data-note]'); if(!t) return; const L=log[t.dataset.note]=log[t.dataset.note]||{n:0,note:''}; L.note=t.value; saveLog(); });
 dlg.addEventListener('close',()=>{ if(location.hash.startsWith('#r-')) history.replaceState(null,'',location.pathname+location.search); cur=null; });
@@ -1860,7 +1987,7 @@ const sheet=$('#setup');
 function setupSummary(){
   const n=(state.style!=='all')+(state.sort!=='brand')+(state.noCC?1:0)+state.quick.size;
   const bd=$('#setupBadge'); bd.hidden=!n; bd.textContent=n;
-  $('#setupSummary').textContent=`${state.ml} ml tub · ${state.sweet==='stevia'?'stevia':'allulose'} · ${state.yog==='greek'?'Greek yogurt':'skyr'}${state.noCC?' · no cream cheese':''} · change`;
+  $('#setupSummary').textContent=tr('{ml} tub · {sw} · {yg}{cc} · change',{ml:tubLabel(),sw:tr(state.sweet==='stevia'?'stevia':'allulose'),yg:tr(state.yog==='greek'?'Greek yogurt':'skyr'),cc:state.noCC?tr(' · no cream cheese'):''});
 }
 $('#setupBtn').addEventListener('click',()=>sheet.showModal());
 $('#setupSummary').addEventListener('click',()=>sheet.showModal());
@@ -1874,9 +2001,9 @@ const DAY=864e5;
 function freezeChip(id,big){
   const t=freezer[id]; if(!t) return '';
   const left=t+DAY-Date.now();
-  if(left<=0) return `<span class="chip ready">Ready to spin</span>`;
+  if(left<=0) return `<span class="chip ready">${tr('Ready to spin')}</span>`;
   const h=Math.floor(left/36e5), m=Math.floor((left%36e5)/6e4);
-  return `<span class="chip freeze">In freezer · ${h?h+'h ':''}${m}m left</span>`;
+  return `<span class="chip freeze">${tr('In freezer · {t} left',{t:(h?h+'h ':'')+m+'m'})}</span>`;
 }
 setInterval(()=>{ if(!Object.keys(freezer).length) return; if(document.querySelector('dialog[open]')||$('#grid').contains(document.activeElement)) renderShelf(); else render(); },60000);
 
@@ -1911,7 +2038,7 @@ function tick(){
   const sec=Math.max(0,Math.round((tmr.end-Date.now())/1000));
   if(el) el.textContent=fmt(sec);
   const chip=document.getElementById('ckChip'); if(chip) chip.textContent='⏱ '+fmt(sec);
-  if(sec<=0){ clearInterval(tmr.id); const box=document.getElementById('ckTimerBox'); if(box){ box.classList.add('done'); } if(el) el.textContent='Done'; if(chip) chip.textContent='⏱ Done'; beep(); tmr.done=true; }
+  if(sec<=0){ clearInterval(tmr.id); const box=document.getElementById('ckTimerBox'); if(box){ box.classList.add('done'); } if(el) el.textContent=tr('Done'); if(chip) chip.textContent='⏱ '+tr('Done'); beep(); tmr.done=true; }
 }
 function renderCook(focusSel){
   const _ob=cookDlg.querySelector('.ck-body'), _st=_ob?_ob.scrollTop:0;
@@ -1920,32 +2047,32 @@ function renderCook(focusSel){
   let body='';
   if(pg.type==='ing'){
     const item=(x,k)=>{ const l=line(x,m), on=ck.checked.has(k); return `<li><button type="button" role="checkbox" aria-checked="${on}" data-ck="${k}"><span class="box">${on?'✓':''}</span><span class="q">${esc(l.q)}</span><span class="nm">${esc(l.name)}${l.note?` <small>· ${esc(l.note)}</small>`:''}</span></button></li>`; };
-    body=`<div class="ck-label">Get everything ready</div>
-      <p class="ck-step" style="font-size:clamp(20px,4.6vw,26px)">Tick off each ingredient as you measure it.</p>
-      <div class="ck-sub">Base</div><ul class="ck-list">${r.base.map((x,j)=>item(x,'b'+j)).join('')}</ul>
-      ${r.mix.length?`<div class="ck-sub">${r.program==='Milk Shake'?'Add when spinning':r.kind==='drink'?'Toppings':'Mix-ins'}</div><ul class="ck-list">${r.mix.map((x,j)=>item(x,'m'+j)).join('')}</ul>`:''}`;
+    body=`<div class="ck-label">${tr('Get everything ready')}</div>
+      <p class="ck-step" style="font-size:clamp(20px,4.6vw,26px)">${tr('Tick off each ingredient as you measure it.')}</p>
+      <div class="ck-sub">${tr('Base')}</div><ul class="ck-list">${r.base.map((x,j)=>item(x,'b'+j)).join('')}</ul>
+      ${r.mix.length?`<div class="ck-sub">${tr(r.program==='Milk Shake'?'Add when spinning':r.kind==='drink'?'Toppings':'Mix-ins')}</div><ul class="ck-list">${r.mix.map((x,j)=>item(x,'m'+j)).join('')}</ul>`:''}`;
   } else {
-    const t=pg.t, mm=t.match(/(\d+) minutes?/), frz=/24 hours/.test(t);
+    const t=pg.t, mm=t.match(/(\d+) (?:minutes?|λεπτά)/), frz=/24 (?:hours|ολόκληρες ώρες)/.test(t);
     let extra='';
     if(frz){
-      extra=`<div class="ck-actions"><button class="btn primary" type="button" data-freeze>${freezer[r.id]?'Restart the 24 h count':'It\'s in the freezer'}</button>${freezer[r.id]?`<button class="btn" type="button" data-unfreeze>Clear</button>`:''}</div>
-        <p class="note" style="font-size:14px">${freezer[r.id]?`Ready to spin from ${new Date(freezer[r.id]+DAY).toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'})}. The card shows a countdown.`:'Tap it when the tub goes in. The recipe card will count down the 24 hours.'}</p>`;
+      extra=`<div class="ck-actions"><button class="btn primary" type="button" data-freeze>${tr(freezer[r.id]?'Restart the 24 h count':'It\'s in the freezer')}</button>${freezer[r.id]?`<button class="btn" type="button" data-unfreeze>${tr('Clear')}</button>`:''}</div>
+        <p class="note" style="font-size:14px">${freezer[r.id]?tr('Ready to spin from {d}. The card shows a countdown.',{d:new Date(freezer[r.id]+DAY).toLocaleString(state.lang==='el'?'el-GR':[], {weekday:'short',hour:'2-digit',minute:'2-digit'})}):tr('Tap it when the tub goes in. The recipe card will count down the 24 hours.')}</p>`;
     } else if(mm){
       const min=+mm[1], running=tmr&&tmr.min===min;
       extra=`<div class="ck-timer${running&&tmr.done?' done':''}" id="ckTimerBox"><b id="ckTime">${running?'':fmt(min*60)}</b>
-        <div class="ck-actions">${running?`<button class="btn" type="button" data-stop>Stop</button>`:`<button class="btn primary" type="button" data-timer="${min}">Start ${min}-min timer</button>`}</div></div>`;
+        <div class="ck-actions">${running?`<button class="btn" type="button" data-stop>${tr('Stop')}</button>`:`<button class="btn primary" type="button" data-timer="${min}">${tr('Start {n}-min timer',{n:min})}</button>`}</div></div>`;
     }
-    const tip = (i===total-1&&r.tip)?`<div class="tip"><b>Tip.</b> ${esc(spoon(r.tip))}</div>`:'';
-    body=`<div class="ck-label">Step ${i} of ${total-1}</div><p class="ck-step">${esc(spoon(t))}</p>${extra}${tip}`;
+    const tip = (i===total-1&&r.tip)?`<div class="tip"><b>${tr('Tip.')}</b> ${esc(spoon(r.tip))}</div>`:'';
+    body=`<div class="ck-label">${tr('Step {i} of {t}',{i,t:total-1})}</div><p class="ck-step">${esc(spoon(t))}</p>${extra}${tip}`;
   }
   cookDlg.innerHTML=`
-    <div class="ck-head"><div class="t"><h2>${esc(r.name)}</h2><div class="sub">${r.lean&&!r.leanSame?'Lean · ':''}${state.ml} ml tub · ${r.program}</div></div>
+    <div class="ck-head"><div class="t"><h2>${esc(r.name)}</h2><div class="sub">${r.lean&&!r.leanSame?tr('Lean · '):''}${tr('{ml} tub · {p}',{ml:tubLabel(),p:r.program})}</div></div>
       ${tmr?`<button class="ck-chip" type="button" id="ckChip" data-jump-timer>⏱</button>`:''}
-      <button class="close" type="button" aria-label="Close cooking mode" data-ckclose>×</button></div>
+      <button class="close" type="button" aria-label="${tr('Close cooking mode')}" data-ckclose>×</button></div>
     <div class="ck-prog"><i style="width:${Math.round((i+1)/total*100)}%"></i></div>
     <div class="ck-body"><div class="ck-inner" aria-live="polite">${body}</div></div>
-    <div class="ck-foot"><button class="btn" type="button" data-prev ${i===0?'disabled':''}>← Back</button>
-      <button class="btn primary" type="button" data-next>${i===total-1?'Finish':i===0?'Start →':'Next →'}</button></div>`;
+    <div class="ck-foot"><button class="btn" type="button" data-prev ${i===0?'disabled':''}>${tr('← Back')}</button>
+      <button class="btn primary" type="button" data-next>${tr(i===total-1?'Finish':i===0?'Start →':'Next →')}</button></div>`;
   if(tmr) tick();
   const fe=cookDlg.querySelector(focusSel||'[data-next]'); if(fe&&cookDlg.open) fe.focus({preventScroll:true});
   const bd=cookDlg.querySelector('.ck-body'); if(bd) bd.scrollTop=(!focusSel||/next|prev/.test(focusSel))?0:_st;
@@ -1959,7 +2086,7 @@ cookDlg.addEventListener('click',e=>{
   const c=t.closest('[data-ck]'); if(c){ const k=c.dataset.ck; const on=!ck.checked.has(k); on?ck.checked.add(k):ck.checked.delete(k); c.setAttribute('aria-checked',on); c.querySelector('.box').textContent=on?'✓':''; return; }
   const tm=t.closest('[data-timer]'); if(tm){ startTimer(+tm.dataset.timer); renderCook('[data-stop]'); return; }
   if(t.closest('[data-stop]')){ stopTimer(); renderCook('[data-timer]'); return; }
-  if(t.closest('[data-jump-timer]')){ const j=ck.pages.findIndex(p=>p.type==='step'&&tmr&&new RegExp('\\b'+tmr.min+' minutes?').test(p.t)); if(j>=0){ ck.i=j; renderCook(); } return; }
+  if(t.closest('[data-jump-timer]')){ const j=ck.pages.findIndex(p=>p.type==='step'&&tmr&&new RegExp(tmr.min+' (?:minutes?|λεπτά)').test(p.t)); if(j>=0){ ck.i=j; renderCook(); } return; }
   if(t.closest('[data-freeze]')){ freezer[ck.r.id]=Date.now(); saveFreezer(); if(ready[ck.r.id]){ ready[ck.r.id]--; if(ready[ck.r.id]<=0) delete ready[ck.r.id]; saveReady(); } render(); renderCook('[data-freeze]'); return; }
   if(t.closest('[data-unfreeze]')){ delete freezer[ck.r.id]; saveFreezer(); render(); renderCook(); return; }
 });
@@ -1969,7 +2096,7 @@ cookDlg.addEventListener('keydown',e=>{ if(!ck) return; if(e.key==='ArrowRight')
 /* ---------- quick macro filters ---------- */
 const QUICK={k400:['Under 400 kcal',n=>n.k<=400],p40:['40 g+ protein',n=>n.p>=40],f10:['Under 10 g fat',n=>n.f<=10],s25:['Under 25 g sugar',n=>n.s<=25]};
 function quickOK(r){ if(!state.quick.size) return true; const v=view(r), f=F(), n={k:v.nut.k*f,p:v.nut.p*f,f:v.nut.f*f,s:v.nut.s*f}; for(const k of state.quick) if(!QUICK[k][1](n)) return false; return true; }
-function renderQuick(){ $('#quick').innerHTML=Object.entries(QUICK).map(([k,[l]])=>`<button type="button" data-quick="${k}" aria-pressed="${state.quick.has(k)}">${l}</button>`).join(''); }
+function renderQuick(){ $('#quick').innerHTML=Object.entries(QUICK).map(([k,[l]])=>`<button type="button" data-quick="${k}" aria-pressed="${state.quick.has(k)}">${tr(l)}</button>`).join(''); }
 $('#quick').addEventListener('click',e=>{ const b=e.target.closest('[data-quick]'); if(!b) return; const k=b.dataset.quick; state.quick.has(k)?state.quick.delete(k):state.quick.add(k); renderQuick(); render(); });
 /* ---------- made-it log ---------- */
 let log={}; try{ log=JSON.parse(localStorage.getItem('pintlab-log')||'{}'); }catch(e){}
@@ -1978,20 +2105,20 @@ const saveLog=()=>store('pintlab-log',JSON.stringify(log));
 function renderShelf(){
   const ids=Object.keys(freezer).filter(id=>R.some(r=>r.id===id)).sort((a,b)=>freezer[a]-freezer[b]);
   const el=$('#shelf'); el.hidden=!ids.length; if(!ids.length) return;
-  el.innerHTML='<h2>In your freezer</h2><div class="shelf-row">'+ids.map(id=>{ const r=R.find(x=>x.id===id), left=freezer[id]+DAY-Date.now(), ready=left<=0;
+  el.innerHTML='<h2>'+tr('In your freezer')+'</h2><div class="shelf-row">'+ids.map(id=>{ const r=R.find(x=>x.id===id), left=freezer[id]+DAY-Date.now(), ready=left<=0;
     const h=Math.floor(left/36e5), m=Math.floor((left%36e5)/6e4);
-    return `<div class="tubcard${ready?' ready':''}"><button class="open" type="button" data-open="${id}">${pintSVG(r,40)}<span><b>${esc(r.name)}</b><small>${ready?'Ready to spin':`${h?h+'h ':''}${m}m left`}</small></span></button><button class="x" type="button" data-thaw="${id}" aria-label="Remove ${esc(r.name)} from freezer">×</button></div>`; }).join('')+'</div>';
+    return `<div class="tubcard${ready?' ready':''}"><button class="open" type="button" data-open="${id}">${pintSVG(r,40)}<span><b>${esc(r.name)}</b><small>${ready?tr('Ready to spin'):tr('{t} left',{t:(h?h+'h ':'')+m+'m'})}</small></span></button><button class="x" type="button" data-thaw="${id}" aria-label="${esc(tr('Remove {n} from freezer',{n:r.name}))}">×</button></div>`; }).join('')+'</div>';
 }
 $('#shelf').addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ location.hash='r-'+o.dataset.open; return; } const x=e.target.closest('[data-thaw]'); if(x){ delete freezer[x.dataset.thaw]; saveFreezer(); render(); } });
 function renderActive(){
   const a=[];
   if(state.q) a.push(['q',`“${state.q}”`]);
   if(state.brand!=='all') a.push(['brand',state.brand]);
-  if(state.style!=='all') a.push(['style',STYLE[state.style]]);
-  for(const k of state.quick) a.push(['quick:'+k,QUICK[k][0]]);
-  if(state.noCC) a.push(['cc','No cream cheese']);
-  if(state.favOnly) a.push(['fav','Saved only']);
-  const el=$('#active'); el.hidden=!a.length; el.innerHTML=a.map(([k,l])=>`<button type="button" data-clear="${esc(k)}" aria-label="Remove filter ${esc(l)}">${esc(l)}</button>`).join('');
+  if(state.style!=='all') a.push(['style',tr(STYLE[state.style])]);
+  for(const k of state.quick) a.push(['quick:'+k,tr(QUICK[k][0])]);
+  if(state.noCC) a.push(['cc',tr('No cream cheese')]);
+  if(state.favOnly) a.push(['fav',tr('Saved only')]);
+  const el=$('#active'); el.hidden=!a.length; el.innerHTML=a.map(([k,l])=>`<button type="button" data-clear="${esc(k)}" aria-label="${esc(tr('Remove filter {l}',{l}))}">${esc(l)}</button>`).join('');
 }
 $('#active').addEventListener('click',e=>{ const b=e.target.closest('[data-clear]'); if(!b) return; const k=b.dataset.clear;
   if(k==='q'){ state.q=''; $('#q').value=''; } else if(k==='brand'){ state.brand='all'; renderBrands(); } else if(k==='style'){ state.style='all'; renderStyles(); }
@@ -2014,7 +2141,7 @@ function shopBadge(){ const n=Object.keys(shop).filter(id=>R.some(r=>r.id===id))
 const SKIPKEYS=new Set(['water']);
 function recipeKeys(v){ return [...new Set([...v.base,...v.mix].map(x=>x[0]).filter(k=>!SKIPKEYS.has(k)))]; }
 function haveLine(r){ if(!have.size) return ''; const ks=recipeKeys(r), got=ks.filter(k=>have.has(k)).length;
-  return `<p class="have-line">${got===ks.length?'<b>You have everything for this one.</b>':`You have <b>${got} of ${ks.length}</b> ingredients. Missing: ${esc(ks.filter(k=>!have.has(k)).map(k=>{const n=I[k][0];return (Array.isArray(n)?n[1]:n).split(/[,(]/)[0].trim();}).join(', '))}.`}</p>`; }
+  return `<p class="have-line">${got===ks.length?tr('<b>You have everything for this one.</b>'):tr('You have <b>{g} of {t}</b> ingredients. Missing: {m}.',{g:got,t:ks.length,m:esc(ks.filter(k=>!have.has(k)).map(k=>ingName(k,true).split(/[,(]/)[0].trim()).join(', '))})}</p>`; }
 function shopItems(){
   const tot=new Map(), m=F();
   for(const [id,t] of Object.entries(shop)){ const r0=R.find(x=>x.id===id); if(!r0) continue; const v=view(r0);
@@ -2024,24 +2151,24 @@ function shopItems(){
 function renderShop(){
   const ids=Object.keys(shop).filter(id=>R.some(r=>r.id===id));
   if(!ids.length){
-    shopDlg.innerHTML=`<div class="sheet-head"><h2 id="shopTitle">Shopping list</h2><button class="close" type="button" data-shopclose aria-label="Close">×</button></div>
-     <div class="sheet-body"><div class="sh-empty">Your list is empty. Open any recipe and tap <b>+ Shopping list</b>. Ingredients from every recipe you add are combined here, scaled to your ${state.ml} ml tub. When you've shopped, tap <b>Done shopping</b> and the recipes move to <b>Ready to make</b> on the home screen.</div></div>`;
+    shopDlg.innerHTML=`<div class="sheet-head"><h2 id="shopTitle">${tr('Shopping list')}</h2><button class="close" type="button" data-shopclose aria-label="Close">×</button></div>
+     <div class="sheet-body"><div class="sh-empty">${tr('Your list is empty. Open any recipe and tap <b>+ Shopping list</b>. Ingredients from every recipe you add are combined here, scaled to your {ml} tub. When you\'ve shopped, tap <b>Done shopping</b> and the recipes move to <b>Ready to make</b> on the home screen.',{ml:tubLabel()})}</div></div>`;
     return;
   }
   const items=shopItems(), need=items.filter(x=>!have.has(x.k)), got=items.filter(x=>have.has(x.k));
   const li=x=>`<li><button type="button" role="checkbox" aria-checked="${have.has(x.k)}" data-have="${x.k}"><span class="box">${have.has(x.k)?'✓':''}</span><span class="q">${esc(x.l.q)}</span><span class="nm">${esc(x.l.name)}</span></button></li>`;
   const recs=ids.map(id=>{ const r0=R.find(x=>x.id===id), v=view(r0), ks=recipeKeys(v), miss=ks.filter(k=>!have.has(k)).length;
-    return `<div class="sh-rec">${pintSVG(r0,36)}<div class="t"><b>${esc(r0.name)}</b><small class="${miss?'':'ok'}">${miss?`${miss} of ${ks.length} ingredients missing`:'Ready to make'}${state.lean&&!v.leanSame?' · lean':''}</small></div>
-      <div class="stepper" role="group" aria-label="Tubs of ${esc(r0.name)}"><button type="button" data-tubs="${id}" data-d="-1" aria-label="One tub fewer">−</button><span>${shop[id]} tub${shop[id]>1?'s':''}</span><button type="button" data-tubs="${id}" data-d="1" aria-label="One tub more">+</button></div>
-      <button class="sh-x" type="button" data-shoprm="${id}" aria-label="Remove ${esc(r0.name)} from list">×</button></div>`; }).join('');
-  shopDlg.innerHTML=`<div class="sheet-head"><h2 id="shopTitle">Shopping list</h2><button class="close" type="button" data-shopclose aria-label="Close">×</button></div>
+    return `<div class="sh-rec">${pintSVG(r0,36)}<div class="t"><b>${esc(r0.name)}</b><small class="${miss?'':'ok'}">${miss?tr('{m} of {t} ingredients missing',{m:miss,t:ks.length}):tr('Ready to make ')}${state.lean&&!v.leanSame?' · lean':''}</small></div>
+      <div class="stepper" role="group" aria-label="${esc(tr('Tubs of {n}',{n:r0.name}))}"><button type="button" data-tubs="${id}" data-d="-1" aria-label="${tr('One tub fewer')}">−</button><span>${shop[id]>1?tr('{n} tubs',{n:shop[id]}):tr('1 tub')}</span><button type="button" data-tubs="${id}" data-d="1" aria-label="${tr('One tub more')}">+</button></div>
+      <button class="sh-x" type="button" data-shoprm="${id}" aria-label="${esc(tr('Remove {n} from list',{n:r0.name}))}">×</button></div>`; }).join('');
+  shopDlg.innerHTML=`<div class="sheet-head"><h2 id="shopTitle">${tr('Shopping list')}</h2><button class="close" type="button" data-shopclose aria-label="Close">×</button></div>
    <div class="sheet-body">
-    <section><div class="sh-head"><h3>Recipes</h3><button class="linkbtn" type="button" data-shopclear>Clear list</button></div><div class="sh-recipes">${recs}</div></section>
-    <section><div class="sh-head"><h3>To buy · ${need.length}</h3></div>${need.length?`<ul class="sh-list">${need.map(li).join('')}</ul>`:'<div class="sh-empty">You have everything. Time to freeze some tubs.</div>'}</section>
-    ${got.length?`<section><div class="sh-head"><h3>Already have · ${got.length}</h3><button class="linkbtn" type="button" data-haveclear>Untick all</button></div><ul class="sh-list">${got.map(li).join('')}</ul></section>`:''}
-    <p class="note">Tap an ingredient when you have it; it moves to “Already have” and stays ticked for future lists. <b>Done shopping</b> empties the list and moves these recipes to <b>Ready to make</b>. Amounts are for your ${state.ml} ml tub${state.lean?', lean versions':''}.</p>
+    <section><div class="sh-head"><h3>${tr('Recipes')}</h3><button class="linkbtn" type="button" data-shopclear>${tr('Clear list')}</button></div><div class="sh-recipes">${recs}</div></section>
+    <section><div class="sh-head"><h3>${tr('To buy · {n}',{n:need.length})}</h3></div>${need.length?`<ul class="sh-list">${need.map(li).join('')}</ul>`:`<div class="sh-empty">${tr('You have everything. Time to freeze some tubs.')}</div>`}</section>
+    ${got.length?`<section><div class="sh-head"><h3>${tr('Already have · {n}',{n:got.length})}</h3><button class="linkbtn" type="button" data-haveclear>${tr('Untick all')}</button></div><ul class="sh-list">${got.map(li).join('')}</ul></section>`:''}
+    <p class="note">${tr('Tap an ingredient when you have it; it moves to “Already have” and stays ticked for future lists. <b>Done shopping</b> empties the list and moves these recipes to <b>Ready to make</b>.')}${tr(' Amounts are for your {ml} tub{l}.',{ml:tubLabel(),l:state.lean?tr(', lean versions'):''})}</p>
    </div>
-   <div class="sheet-foot"><button class="btn" type="button" id="shopCopy">Copy list</button><button class="btn primary" type="button" id="shopDone">Done shopping</button></div>`;
+   <div class="sheet-foot"><button class="btn" type="button" id="shopCopy">${tr('Copy list')}</button><button class="btn primary" type="button" id="shopDone">${tr('Done shopping')}</button></div>`;
 }
 function openShop(){ renderShop(); if(!shopDlg.open) shopDlg.showModal(); }
 $('#shopBtn').addEventListener('click',openShop);
@@ -2056,8 +2183,8 @@ shopDlg.addEventListener('click',e=>{
   if(t.closest('[data-shopclear]')){ shop={}; saveShop(); shopBadge(); renderShop(); return; }
   if(t.closest('[data-haveclear]')){ have.clear(); saveHave(); renderShop(); keep(); return; }
   if(t.closest('#shopCopy')){ const b=t.closest('#shopCopy'); const items=shopItems().filter(x=>!have.has(x.k));
-    const txt='Pint Lab shopping list\n'+items.map(x=>`☐ ${x.l.q} ${x.l.name}`).join('\n');
-    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy list',1600);};
+    const txt=tr('Shopping list')+' · Pint Lab\n'+items.map(x=>`☐ ${x.l.q} ${x.l.name}`).join('\n');
+    const done=()=>{b.textContent=tr('Copied');setTimeout(()=>b.textContent=tr('Copy list'),1600);};
     try{ navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,b)); }catch(err){ fallbackCopy(txt,b); } }
 });
 shopDlg.addEventListener('close',()=>{ if(dlg.open&&cur) openRecipe(cur); });
@@ -2070,8 +2197,8 @@ function renderReady(){
   const el=$('#ready'); if(!el) return;
   const ids=Object.keys(ready).filter(id=>R.some(r=>r.id===id));
   el.hidden=!ids.length; if(!ids.length){ el.innerHTML=''; return; }
-  el.innerHTML='<h2>Ready to make</h2><div class="shelf-row">'+ids.map(id=>{ const r=R.find(x=>x.id===id), n=ready[id];
-    return `<div class="tubcard"><button class="open" type="button" data-open="${id}">${pintSVG(r,40)}<span><b>${esc(r.name)}</b><small class="cnt">${n>1?n+' tubs':'1 tub'}</small></span></button><button class="go" type="button" data-cook="${id}">▶ Start</button><button class="x" type="button" data-unready="${id}" aria-label="Remove ${esc(r.name)} from Ready to make">×</button></div>`; }).join('')+'</div>';
+  el.innerHTML='<h2>'+tr('Ready to make')+'</h2><div class="shelf-row">'+ids.map(id=>{ const r=R.find(x=>x.id===id), n=ready[id];
+    return `<div class="tubcard"><button class="open" type="button" data-open="${id}">${pintSVG(r,40)}<span><b>${esc(r.name)}</b><small class="cnt">${n>1?tr('{n} tubs',{n}):tr('1 tub')}</small></span></button><button class="go" type="button" data-cook="${id}">${tr('▶ Start')}</button><button class="x" type="button" data-unready="${id}" aria-label="${esc(tr('Remove {n} from Ready to make',{n:r.name}))}">×</button></div>`; }).join('')+'</div>';
 }
 $('#ready').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]'); if(o){ location.hash='r-'+o.dataset.open; return; }
@@ -2085,9 +2212,46 @@ shopDlg.addEventListener('click',e=>{
   const el=$('#ready'); if(el&&!el.hidden){ el.scrollIntoView({behavior:'smooth',block:'center'}); const b=el.querySelector('[data-cook]'); if(b) b.focus({preventScroll:true}); }
 });
 
-document.documentElement.lang='en';
+
+/* ---------- Static text, settings ---------- */
+const SCI_EN=$('#science').innerHTML, FOOT_EN=$('#foot').innerHTML;
+function applyStatic(){
+  document.documentElement.lang=state.lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ if(el.dataset.en===undefined) el.dataset.en=el.textContent; el.textContent=tr(el.dataset.en); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ if(el.dataset.enph===undefined) el.dataset.enph=el.placeholder; el.placeholder=tr(el.dataset.enph); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ if(el.dataset.enaria===undefined) el.dataset.enaria=el.getAttribute('aria-label'); el.setAttribute('aria-label',tr(el.dataset.enaria)); });
+  $('#lede').innerHTML=(state.lang==='el'?LEDE.el:LEDE.en).replace('{n}',R.length);
+  $('#science').innerHTML=state.lang==='el'?LEVERS_EL:SCI_EN;
+  $('#foot').innerHTML=state.lang==='el'?FOOT_EL:FOOT_EN;
+}
+const setDlg=$('#settings');
+function renderSettings(){
+  setDlg.innerHTML=`<div class="sheet-head"><h2 id="settingsTitle">${tr('Settings')}</h2><button class="close" type="button" data-setclose aria-label="${tr('Close cooking mode')==='Κλείσιμο'?'Κλείσιμο':'Close'}">×</button></div>
+   <div class="sheet-body">
+    <section><h3>${tr('Language')}</h3><div class="set-seg" role="group" aria-label="${tr('Language')}"><button type="button" data-lang="en" aria-pressed="${state.lang==='en'}">English</button><button type="button" data-lang="el" aria-pressed="${state.lang==='el'}">Ελληνικά</button></div>
+      <p class="note" style="margin-top:8px">${tr('Recipe names and brand names stay as they are. Some recipe-specific tips are only in English.')}</p></section>
+    <section><h3>${tr('Measurements')}</h3><div class="set-seg" role="group" aria-label="${tr('Measurements')}"><button type="button" data-units="metric" aria-pressed="${state.units==='metric'}">${tr('Metric (g, ml, °C)')}</button><button type="button" data-units="us" aria-pressed="${state.units==='us'}">${tr('US (cups, oz, °F)')}</button></div>
+      <p class="note" style="margin-top:8px">${tr('Nutrition is always shown in grams.')}</p></section>
+   </div>
+   <div class="sheet-foot"><button class="btn primary" type="button" data-setclose>${tr('Done')}</button></div>`;
+}
+function rerenderAll(){
+  applyStatic(); renderKinds(); renderStyles(); renderBrands(); renderQuick(); render();
+  if(dlg.open&&cur) openRecipe(cur);
+  if(cookDlg.open&&ck) renderCook('[data-next]');
+  if(shopDlg.open) renderShop();
+  if(setDlg.open) renderSettings();
+}
+$('#settingsBtn').addEventListener('click',()=>{ renderSettings(); setDlg.showModal(); });
+setDlg.addEventListener('click',e=>{
+  const t=e.target;
+  if(t===setDlg||t.closest('[data-setclose]')){ setDlg.close(); return; }
+  const l=t.closest('[data-lang]'); if(l){ state.lang=l.dataset.lang; store('pintlab-lang',state.lang); rerenderAll(); const f=setDlg.querySelector(`[data-lang="${state.lang}"]`); if(f) f.focus(); return; }
+  const u=t.closest('[data-units]'); if(u){ state.units=u.dataset.units; store('pintlab-units',state.units); rerenderAll(); const f=setDlg.querySelector(`[data-units="${state.units}"]`); if(f) f.focus(); return; }
+});
+
 $('#total').textContent=R.length;
-renderKinds(); renderStyles(); renderBrands(); render(); setupSummary(); shopBadge(); route();
+applyStatic(); renderKinds(); renderStyles(); renderBrands(); renderQuick(); render(); setupSummary(); shopBadge(); route();
 </script>
 
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
