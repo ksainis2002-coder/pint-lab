@@ -1436,6 +1436,25 @@ R.push(
 );
 { const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
 
+/* ---------- Algida: ΕΒΓΑ family tubs, Scandal, more Magic ---------- */
+R.push(
+ AL('evga-peanut-banana','Peanut & Banana','ΕΒΓΑ Peanut & Banana','#E6CC8E',[['banana',1,'very ripe'],['milk',200],['cream',120],['pb',2],['sugar',40],['salt',1]],[['peanut',20,'chopped'],['pb',1,'swirl']]),
+ AL('evga-brownie','ΕΒΓΑ Brownie','ΕΒΓΑ Brownie','#6A4331',CHOC(2.5),[['brownie',50],['fudge',1.5,'swirl']]),
+ AL('evga-stracciatella','ΕΒΓΑ Stracciatella','ΕΒΓΑ Stracciatella','#F7F1E4',[['milk',240],['cream',150],['sugar',70],['vanilla',1],['salt',1]],[['dark',40,'melted'],['cocooil',1,'melted with the chocolate']],{tip:'Drizzle the warm chocolate into the well and run MIX-IN once: it shatters into stracciatella flecks.'}),
+ AL('evga-hazelnut-cocoa-biscuit','Hazelnut, Cocoa & Biscuit','ΕΒΓΑ φουντούκι-κακάο-μπισκότο','#B88D66',[['milk',250],['cream',120],['hazelnut',30,'toasted, blended very fine'],['cocoa',1],['sugar',65],['salt',1]],[['petitbeurre',3,'broken'],['fudge',1.5,'cocoa ripple, swirl']]),
+ AL('evga-neapolitan','Cocoa, Vanilla & Strawberry','ΕΒΓΑ κακάο-βανίλια-φράουλα','#EAC9C4',VB(60),[['jam',2,'strawberry, swirl'],['fudge',2,'cocoa ripple, swirl']],{tip:'For three separate stripes, spin a vanilla, a chocolate and a strawberry tub and pack a third of each side by side.'}),
+ AL('evga-banana-cocoa-caramel','Banana, Cocoa & Caramel','ΕΒΓΑ μπανάνα-κακάο-καραμέλα','#E2C68E',BAN(),[['caramel',2,'swirl'],['fudge',1.5,'cocoa ripple, swirl']]),
+ AL('scandal-choco-orgy','Choco Orgy','Scandal Choco Orgy','#4F2E21',CHOC(3),[['brownie',30],['dark',20,'chunks'],['fudge',2,'swirl'],...SHELL('dark',25)],{tip:SHELLTIP}),
+ AL('scandal-caramel-secrets','Caramel Secrets','Scandal Caramel Secrets','#DDB98A',[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',2]],[['caramel',2.5,'salted, swirl'],['toffee',15],...SHELL('milkchoc',30)],{tip:SHELLTIP}),
+ AL('scandal-parfait-vanilla','Parfait Vanilla','Scandal Parfait Vanilla','#F5ECD6',[['milk',190],['cream',200],['sugar',70],['vanilla',2.5,'or seeds of 1 vanilla bean'],['salt',1]],SHELL('milkchoc',40),{tip:'Parfait-style means extra cream for a dense, silky vanilla. '+SHELLTIP}),
+ AL('scandal-cookies-arrested','Cookies Arrested','Scandal Cookies Arrested','#ECE6DC',SW(60),[['oreo',4,'crushed'],['cookie',1,'broken'],...SHELL('dark',30)],{tip:SHELLTIP}),
+ AL('magic-billionaire','Billionaire Caramel Shortbread','Magic Double Gold Caramel Billionaire','#E8C895',VB(55),[['caramel',2.5,'swirl'],['shortbread',3,'broken'],...SHELL('milkchoc',35)],{tip:'Billionaire means caramel and shortbread together, like millionaire shortbread with extra gold. '+SHELLTIP}),
+ AL('magic-double-caramel','Double Caramel Shell','Magic Double Caramel','#DDB685',[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',1]],[['caramel',2.5,'swirl'],...SHELL('milkchoc',35)],{tip:SHELLTIP}),
+ AL('magic-white-cookies','White Choc & Cookies','Magic White Chocolate & Cookies','#F3EEE4',VB(60),[['oreo',3,'crushed'],...SHELL('white',40)],{tip:SHELLTIP}),
+ AL('magic-double-coconut','Double Coconut Shell','Magic Double Coconut','#F6F1E6',[['milk',180],['cocomilk',140],['cream',60],['sugar',65],['salt',1]],[['coconut',15,'toasted'],['caramel',1,'coconut caramel, swirl'],...SHELL('milkchoc',35)],{tip:SHELLTIP}),
+);
+{ const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
+
 /* sugar per 100 g (includes natural milk and fruit sugars; allulose and stevia count as 0) */
 const SUGAR={milk:4.8,milk15:4.8,ufmilk:2.5,cream:2.8,greek:3.6,greek5:4,greek2:4,skyr:4,cc:3,lcc:4,ccg:3,lccg:4,wheyV:4,wheyC:4,sugar:100,brown:97,honey:82,allulose:0,stevia:0,cocoa:1.8,vanilla:13,salt:0,espresso:0,mint:0,malt:50,pb:6,pb2:10,biscoff:38,nutella:57,dulce:50,caramel:60,sfcaramel:0,sfchoc:0,fudge:50,fluff:58,jam:55,banana:12,straw:4.9,rasp:4.4,blue:10,cherry:13,mango:14,pine:10,lemon:2.5,lime:1.7,water:0,cocomilk:2,lcoco:1,oat:3.3,almondm:0,lavender:0,spinach:0.4,cereal:9,butter:0,oats:1,oreo:38,chips:55,minichips:55,dark:24,white:59,dough:40,brownie:40,graham:25,pretzel:3,toffee:60,almond:4,pecan:4,walnut:2.6,pistachio:7.7,lotus:38,pbcup:47,bueno:41,candy:65,sprinkles:75,cake:35,cone:25,beans:45,crunchbar:48,hazelnut:4.3,wafer:45,vyssino:65,peach:8.4,mastic:0,cinnamon:0,instcoffee:0,cocooil:0,phyllo:2,condensed:54,chocmilk:10,oj:8.4,lemonml:2.5,zest:0,passion:11,mascarpone:3.5,savoiardi:40,espressoml:0,cola:10.6,orangesoda:9.8,lemonlime:9,icetea:4.6,watermelon:6.2,pinej:10,cococream:3.3,loukoumas:8,tahini:0.5,halva:48,kataifi:3,tsoureki:18,melomakarono:30,kourabies:30,mahlab:0,rosewater:0,clove:0,orangezest:0,vanilia:97,rice:0,sesame:0.3,pasteli:40,figs:48,petitbeurre:22,revani:35,karidopita:35,sponge:35,choux:5,coconut:7,blondie:38,peanut:4,figjam:55,wildcherry:65,ruby:52,pistcream:40,pomj:12.5,macadamia:4.6,cashew:6,raisin:59,popcorn:53,maple:60,apple:10,plum:10,ginger:0,ricotta:0.3,sweetpotato:4.2,gingersnap:28,marzipan:45,kiwi:9,blackb:4.9,shortbread:20,crisps:0.5,pumpkin:3.3,oatcookie:30,cookie:35,milkchoc:51,caprice:40,diples:25,sokolatopita:40,petimezi:70,loukoumi:70,lemonade:10,kumquat:9.4,mountaintea:0};
 /* ---------- Helpers ---------- */
@@ -1807,7 +1826,7 @@ const F = () => state.ml/BASE_ML;
    Only if nothing matches that way do we fall back to "every word appears somewhere". */
 /* normalise: lower case, accents off, "&" -> "and", apostrophes and punctuation dropped */
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/['’‘`]/g,'').replace(/[^a-z0-9Ͱ-Ͽ]+/g,' ').replace(/\s+/g,' ').trim();
-const BRAND_ALIAS={'Kri Kri':'κρι κρι κρικρι','Nirvana':'νιρβανα','Delta':'δελτα cold sin','Algida':'αλγκιντα magic magnum','Lacta':'λακτα','Papadopoulou':'παπαδοπουλου','Greek classics':'ελληνικα greek','Loux':'λουξ','Epsa':'εψα','Nuii':'νουι',"Ben & Jerry's":'ben jerry'};
+const BRAND_ALIAS={'Kri Kri':'κρι κρι κρικρι','Nirvana':'νιρβανα','Delta':'δελτα cold sin','Algida':'αλγκιντα magic magnum εβγα evga scandal','Lacta':'λακτα','Papadopoulou':'παπαδοπουλου','Greek classics':'ελληνικα greek','Loux':'λουξ','Epsa':'εψα','Nuii':'νουι',"Ben & Jerry's":'ben jerry'};
 function fieldsOf(v){ if(v._f) return v._f; const nm=x=>{const n=I[x[0]][0];return norm(Array.isArray(n)?n.join(' '):n);};
   return v._f=[v.name,v.brand,BRAND_ALIAS[v.brand]||'',v.flavor,STYLE[v.style],KIND[v.kind]||'',v.program].map(norm).concat([...v.base,...v.mix].map(nm)).concat([...v.base,...v.mix].map(x=>{const n=ING_EL[x[0]];return n?norm(Array.isArray(n)?n.join(' '):n):'';})); }
 /* one typo allowed for words of 5+ letters (chilled ~ chilld) */
