@@ -290,6 +290,10 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
 .sh-head .linkbtn{padding:0}
 .have-line{font-size:13.5px;margin:0 0 10px;color:var(--muted)}
 .have-line b{color:var(--ink)}
+
+.shelf.ready{background:color-mix(in srgb,var(--protein) 10%,var(--surface-2))}
+.tubcard .go{height:36px;padding:0 12px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.tubcard small.cnt{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -351,6 +355,7 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
 <main class="wrap">
   <div class="countrow"><p class="count" id="count" aria-live="polite"></p><button class="linkbtn" type="button" id="setupSummary"></button></div>
   <div class="active" id="active" hidden></div>
+  <section class="shelf ready" id="ready" hidden aria-label="Ready to make"></section>
   <section class="shelf" id="shelf" hidden aria-label="In your freezer"></section>
   <div class="grid" id="grid"></div>
   <button class="totop" id="totop" type="button" aria-label="Back to top" hidden>↑</button>
@@ -1482,6 +1487,7 @@ function leanFroyo(r){
   return out;
 }
 function leanOf(r){
+  if(r.twin) return {...r,lean:true,leanSame:true};
   if(r.kind==='froyo') return leanFroyo(r);
   if(r.style==='protein'||r.style==='sorbet') return {...r,lean:true,leanSame:true};
   const has=k=>r.base.some(x=>x[0]===k), choc=has('cocoa');
@@ -1543,6 +1549,35 @@ function leanOf(r){
   out.nut=nutrition(out); out.n=ingCount(out);
   return out;
 }
+
+/* ---------- Nirvana protein twins and Nirvana-style originals ---------- */
+{
+  const twins=R.filter(r=>r.brand==='Nirvana').map(r=>{
+    const L=leanOf(r);
+    const fy=r.kind==='froyo';
+    const base=fy?L.base.slice():L.base.map(([k,q,n])=>k==='ufmilk'?[k,Math.max(150,q-80),n]:k==='skyr'?[k,q+80,n]:[k,q,n]);
+    if(!fy&&!base.some(x=>x[0]==='skyr')) base.splice(1,0,['skyr',100]);
+    if(fy&&!base.some(x=>x[0]==='wheyV')) base.push(['wheyV',1]);
+    return {...r,id:r.id+'-protein',name:r.name+' Protein',flavor:r.flavor+' (protein version)',style:'protein',program:fy?'Frozen Yogurt':'Light Ice Cream',twin:true,kind:fy?'froyo':undefined,nut:undefined,n:undefined,cc:undefined,search:undefined,_f:undefined,L:undefined,
+      base,mix:L.mix,swirl:r.swirl,prep:r.prep,
+      tip:'Protein twin: skyr, ultra-filtered milk and whey instead of cream and sugar, with the same mix-ins in smaller amounts. Let it sit 10 minutes and expect one or two re-spins.'};
+  });
+  R.push(...twins);
+}
+const NS=(id,name,flavor,color,base,mix,o={})=>T(id,name,'Pint Lab originals','Nirvana-style '+flavor,color,base,mix,o);
+R.push(
+ NS('nvs-tiramisu-cocoa','Tiramisù & Cocoa','Tiramisù & Cocoa','#E6D5BB',[['milk',240],['mascarpone',90],['cream',40],['sugar',65],['espresso',1.5],['salt',1]],[['savoiardi',3,'dipped in espresso, broken'],['espressoml',20,'for dipping'],['fudge',1.5,'cocoa ripple, swirl']]),
+ NS('nvs-strawberry-cheesecake','Strawberry Cheesecake Ripple','Strawberry Cheesecake','#F5E4E3',[['ccg',90],['milk',230],['cream',70],['sugar',70],['lemon',0.5],['vanilla',1],['salt',1]],[['jam',2.5,'strawberry, swirl'],['graham',2,'buttery, broken']]),
+ NS('nvs-salted-caramel-pretzel','Salted Caramel Pretzel','Salted Caramel & Choco Pretzels','#E0C08E',[['milk',230],['cream',160],['dulce',3],['brown',30],['salt',2]],[['pretzel',20,'coated in the melted chocolate'],['milkchoc',20,'melted'],['caramel',2,'salted, swirl']]),
+ NS('nvs-mango-passion','Mango & Passion Cream','Mango & Passion Fruit','#F7CF7A',[['mango',150,'blended'],['milk',130],['cream',130],['sugar',60],['lime',0.5],['salt',1]],[['passion',40,'pulp, swirl'],['white',20,'chunks']]),
+ NS('nvs-lemon-meringue','Lemon Meringue','Lemon Meringue Pie','#F6EFC4',[['milk',220],['cream',160],['sugar',70],['zest',1.5],['lemonml',25],['salt',1]],[['fluff',2.5,'toasted, swirl'],['shortbread',3,'broken']],{tip:'Add the lemon juice to the cold base last and blend briefly so the cream doesn\'t thicken.'}),
+ NS('nvs-hazelnut-brownie','Hazelnut Praline Brownie','Hazelnut Praline & Brownies','#B88D66',[['milk',250],['cream',120],['hazelnut',35,'toasted, blended very fine'],['sugar',65],['salt',1]],[['brownie',40],['hazelnut',15,'caramelised'],['nutella',1.5,'swirl']]),
+ NS('nvs-dark-orange','Dark Chocolate Orange','Dark Chocolate & Orange','#4F2E21',[['milk',250],['cream',140],['sugar',75],['cocoa',2.5],['orangezest',2],['salt',1]],[['dark',30,'chunks'],['jam',1.5,'orange marmalade, swirl']]),
+ NS('nvs-coffee-toffee','Coffee Toffee & Dark Chocolate','Coffee Toffee & Dark Chocolate','#B08665',[['milk',220],['cream',170],['sugar',65],['espresso',2],['salt',1]],[['toffee',25],['dark',25,'chunks'],['caramel',1.5,'swirl']]),
+);
+{ const bo=[...new Set(R.map(r=>r.brand))]; R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
+
+R.forEach(r=>{ if(r.nut) return; r.kind=r.kind||(r.program==='Gelato'?'gelato':r.program==='Milk Shake'?'milkshake':'icecream'); r.cc=r.base.some(x=>['cc','lcc','ccg'].includes(x[0])); r.nut=nutrition(r); r.n=ingCount(r); r.search=(r.name+' '+r.brand+' '+r.flavor+' '+STYLE[r.style]+' '+KIND[r.kind]+' '+r.program+' '+[...r.base,...r.mix].map(x=>{const n=I[x[0]][0];return Array.isArray(n)?n[1]:n}).join(' ')).toLowerCase(); });
 R.forEach(r=>{ r.L=leanOf(r); });
 
 /* seeded random */
@@ -1683,7 +1718,7 @@ function render(){
   if(typeof shopBadge==='function') shopBadge();
   const sn=document.getElementById('showN'); if(sn) sn.textContent=list.length?`Show ${list.length} recipes`:'No matches';
   $('#count').textContent=`${state.kind==='all'?'':KIND[state.kind]+' · '}${list.length} of ${R.length} recipes${state.lean?' · lean':''}`;
-  renderShelf(); renderActive();
+  renderReady(); renderShelf(); renderActive();
   const grouped=state.sort==='brand'&&state.brand==='all'&&!state.q&&list.length>8;
   let html='',last=null; if(grouped){ for(const r of list){ if(r.brand!==last){ last=r.brand; html+=`<div class="ghead"><h2>${esc(r.brand)}</h2><span>${list.filter(x=>x.brand===r.brand).length}</span></div>`; } html+=card(r); } }
   $('#grid').innerHTML=list.length?(grouped?html:list.map(card).join('')):
@@ -1918,7 +1953,7 @@ cookDlg.addEventListener('click',e=>{
   const tm=t.closest('[data-timer]'); if(tm){ startTimer(+tm.dataset.timer); renderCook('[data-stop]'); return; }
   if(t.closest('[data-stop]')){ stopTimer(); renderCook('[data-timer]'); return; }
   if(t.closest('[data-jump-timer]')){ const j=ck.pages.findIndex(p=>p.type==='step'&&tmr&&new RegExp('\\b'+tmr.min+' minutes?').test(p.t)); if(j>=0){ ck.i=j; renderCook(); } return; }
-  if(t.closest('[data-freeze]')){ freezer[ck.r.id]=Date.now(); saveFreezer(); render(); renderCook('[data-freeze]'); return; }
+  if(t.closest('[data-freeze]')){ freezer[ck.r.id]=Date.now(); saveFreezer(); if(ready[ck.r.id]){ ready[ck.r.id]--; if(ready[ck.r.id]<=0) delete ready[ck.r.id]; saveReady(); } render(); renderCook('[data-freeze]'); return; }
   if(t.closest('[data-unfreeze]')){ delete freezer[ck.r.id]; saveFreezer(); render(); renderCook(); return; }
 });
 cookDlg.addEventListener('keydown',e=>{ if(!ck) return; if(e.key==='ArrowRight'){ if(ck.i<ck.pages.length-1){ck.i++;renderCook();} } if(e.key==='ArrowLeft'){ if(ck.i>0){ck.i--;renderCook();} } });
@@ -1983,7 +2018,7 @@ function renderShop(){
   const ids=Object.keys(shop).filter(id=>R.some(r=>r.id===id));
   if(!ids.length){
     shopDlg.innerHTML=`<div class="sheet-head"><h2 id="shopTitle">Shopping list</h2><button class="close" type="button" data-shopclose aria-label="Close">×</button></div>
-     <div class="sheet-body"><div class="sh-empty">Your list is empty. Open any recipe and tap <b>+ Shopping list</b>. Ingredients from every recipe you add are combined here, scaled to your ${state.ml} ml tub.</div></div>`;
+     <div class="sheet-body"><div class="sh-empty">Your list is empty. Open any recipe and tap <b>+ Shopping list</b>. Ingredients from every recipe you add are combined here, scaled to your ${state.ml} ml tub. When you've shopped, tap <b>Done shopping</b> and the recipes move to <b>Ready to make</b> on the home screen.</div></div>`;
     return;
   }
   const items=shopItems(), need=items.filter(x=>!have.has(x.k)), got=items.filter(x=>have.has(x.k));
@@ -1997,9 +2032,9 @@ function renderShop(){
     <section><div class="sh-head"><h3>Recipes</h3><button class="linkbtn" type="button" data-shopclear>Clear list</button></div><div class="sh-recipes">${recs}</div></section>
     <section><div class="sh-head"><h3>To buy · ${need.length}</h3></div>${need.length?`<ul class="sh-list">${need.map(li).join('')}</ul>`:'<div class="sh-empty">You have everything. Time to freeze some tubs.</div>'}</section>
     ${got.length?`<section><div class="sh-head"><h3>Already have · ${got.length}</h3><button class="linkbtn" type="button" data-haveclear>Untick all</button></div><ul class="sh-list">${got.map(li).join('')}</ul></section>`:''}
-    <p class="note">Tap an ingredient when you have it; it moves to “Already have” and stays ticked for future lists. Amounts are for your ${state.ml} ml tub${state.lean?', lean versions':''}.</p>
+    <p class="note">Tap an ingredient when you have it; it moves to “Already have” and stays ticked for future lists. <b>Done shopping</b> empties the list and moves these recipes to <b>Ready to make</b>. Amounts are for your ${state.ml} ml tub${state.lean?', lean versions':''}.</p>
    </div>
-   <div class="sheet-foot"><button class="btn" type="button" id="shopCopy">Copy list</button><button class="btn primary" type="button" data-shopclose>Done</button></div>`;
+   <div class="sheet-foot"><button class="btn" type="button" id="shopCopy">Copy list</button><button class="btn primary" type="button" id="shopDone">Done shopping</button></div>`;
 }
 function openShop(){ renderShop(); if(!shopDlg.open) shopDlg.showModal(); }
 $('#shopBtn').addEventListener('click',openShop);
@@ -2019,6 +2054,29 @@ shopDlg.addEventListener('click',e=>{
     try{ navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,b)); }catch(err){ fallbackCopy(txt,b); } }
 });
 shopDlg.addEventListener('close',()=>{ if(dlg.open&&cur) openRecipe(cur); });
+
+
+/* ---------- Ready to make (after shopping) ---------- */
+let ready={}; try{ ready=JSON.parse(localStorage.getItem('pintlab-ready')||'{}'); }catch(e){}
+const saveReady=()=>store('pintlab-ready',JSON.stringify(ready));
+function renderReady(){
+  const el=$('#ready'); if(!el) return;
+  const ids=Object.keys(ready).filter(id=>R.some(r=>r.id===id));
+  el.hidden=!ids.length; if(!ids.length){ el.innerHTML=''; return; }
+  el.innerHTML='<h2>Ready to make</h2><div class="shelf-row">'+ids.map(id=>{ const r=R.find(x=>x.id===id), n=ready[id];
+    return `<div class="tubcard"><button class="open" type="button" data-open="${id}">${pintSVG(r,40)}<span><b>${esc(r.name)}</b><small class="cnt">${n>1?n+' tubs':'1 tub'}</small></span></button><button class="go" type="button" data-cook="${id}">▶ Start</button><button class="x" type="button" data-unready="${id}" aria-label="Remove ${esc(r.name)} from Ready to make">×</button></div>`; }).join('')+'</div>';
+}
+$('#ready').addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'); if(o){ location.hash='r-'+o.dataset.open; return; }
+  const c=e.target.closest('[data-cook]'); if(c){ const r=R.find(x=>x.id===c.dataset.cook); if(r){ cur=r; openCook(r); } return; }
+  const x=e.target.closest('[data-unready]'); if(x){ delete ready[x.dataset.unready]; saveReady(); render(); }
+});
+shopDlg.addEventListener('click',e=>{
+  if(!e.target.closest('#shopDone')) return;
+  for(const [id,t] of Object.entries(shop)) if(R.some(r=>r.id===id)) ready[id]=(ready[id]||0)+t;
+  shop={}; saveShop(); saveReady(); shopBadge(); shopDlg.close(); render();
+  const el=$('#ready'); if(el&&!el.hidden){ el.scrollIntoView({behavior:'smooth',block:'center'}); const b=el.querySelector('[data-cook]'); if(b) b.focus({preventScroll:true}); }
+});
 
 document.documentElement.lang='en';
 $('#total').textContent=R.length;
