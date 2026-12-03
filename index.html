@@ -349,7 +349,7 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
         <button type="button" data-ml="450">450 Johnson</button><button type="button" data-ml="473">473 Creami</button><button type="button" data-ml="709">709 Deluxe</button></div></section>
     <section><h3 data-i18n>Macros per tub</h3><div class="qchips" id="quick" role="group" aria-label="Macro filters"></div></section>
     <section><h3 data-i18n>Pantry</h3>
-      <div class="field"><label for="sweet" data-i18n>Sweetener</label><select id="sweet"><option value="allulose" data-i18n>Allulose</option><option value="stevia" data-i18n>Stevia drops</option></select></div>
+      <div class="field"><label for="sweet" data-i18n>Sweetener</label><select id="sweet"><option value="stevia" data-i18n>Stevia drops</option><option value="allulose" data-i18n>Allulose</option></select></div>
       <div class="field"><label for="yog" data-i18n>Thick yogurt</label><select id="yog"><option value="skyr" data-i18n>Skyr / quark</option><option value="greek" data-i18n>Strained Greek yogurt</option></select></div>
       <div class="field"><span data-i18n>Hide recipes with cream cheese</span><button class="switch" id="ccBtn" type="button" role="switch" aria-checked="false" aria-label="Hide recipes with cream cheese"><i></i></button></div>
     </section>
@@ -1488,8 +1488,8 @@ const EL={
 'Protein {n}%':'Πρωτεΐνη {n}%','Fat {n}%':'Λιπαρά {n}%','Carbs {n}%':'Υδατάνθρακες {n}%',
 'This lean version saves':'Αυτή η lean εκδοχή γλιτώνει','The lean version would save':'Η lean εκδοχή θα γλίτωνε','{k} kcal':'{k} kcal','{f} g fat':'{f} γρ. λιπαρά','{s} g sugar':'{s} γρ. ζάχαρη','and':'και','per tub.':'ανά δοχείο.',
 '▶ Cooking mode':'▶ Λειτουργία μαγειρέματος','▶ Resume cooking · step {n}':'▶ Συνέχεια · βήμα {n}','Method':'Εκτέλεση','Tip.':'Συμβουλή.','Lean swaps.':'Αλλαγές lean.',
-'All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes allulose, sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.':'Όλο το γάλα και το γιαούρτι γίνονται στραγγιστό γιαούρτι 0%, με 60 ml γάλα για να χτυπηθεί και 1 κ.σ. τυρί κρέμα light για να βγει λείο αντί για παγωμένο. Η ζάχαρη γίνεται αλλουλόζη, οι σάλτσες χωρίς ζάχαρη. Αφήστε το 10 λεπτά πριν το spin· υπολογίστε ένα re-spin.',
-'Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.':'Η κρέμα γίνεται υπερφιλτραρισμένο γάλα και skyr, η ζάχαρη αλλουλόζη (ή στέβια), οι σάλτσες χωρίς ζάχαρη και τα πιο πλούσια mix-ins μειώνονται στο μισό. Περιμένετε πιο ελαφριά, μαλακότερη υφή από την αρχική.',
+'All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes your sweetener (stevia drops or allulose), sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.':'Όλο το γάλα και το γιαούρτι γίνονται στραγγιστό γιαούρτι 0%, με 60 ml γάλα για να χτυπηθεί και 1 κ.σ. τυρί κρέμα light για να βγει λείο αντί για παγωμένο. Η ζάχαρη γίνεται το γλυκαντικό σας (στέβια ή αλλουλόζη), οι σάλτσες χωρίς ζάχαρη. Αφήστε το 10 λεπτά πριν το spin· υπολογίστε ένα re-spin.',
+'Cream becomes ultra-filtered milk and skyr, sugar becomes your sweetener (stevia drops or allulose, set in Setup), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter texture than the original.':'Η κρέμα γίνεται υπερφιλτραρισμένο γάλα και skyr, η ζάχαρη το γλυκαντικό σας (σταγόνες στέβιας ή αλλουλόζη, από τα Φίλτρα), οι σάλτσες χωρίς ζάχαρη και τα πιο πλούσια mix-ins μειώνονται στο μισό. Περιμένετε πιο ελαφριά υφή από την αρχική.',
 '✓ In shopping list':'✓ Στη λίστα αγορών','+ Shopping list':'+ Λίστα αγορών','Saved':'Αποθηκευμένο','Save recipe':'Αποθήκευση','Copy recipe':'Αντιγραφή','Copied':'Αντιγράφηκε','Copy not allowed here':'Η αντιγραφή δεν επιτρέπεται εδώ','Copy list':'Αντιγραφή λίστας',
 'I made this':'Το έφτιαξα','Made it ×{n} · add one':'Το έφτιαξα ×{n} · άλλη μία','My notes: re-spins needed, sweetness, what to change next time':'Οι σημειώσεις μου: πόσα re-spin, γλύκα, τι να αλλάξω την επόμενη φορά','{n} ingredients':'{n} υλικά',
 '<b>You have everything for this one.</b>':'<b>Έχετε όλα τα υλικά γι\' αυτήν.</b>','You have <b>{g} of {t}</b> ingredients. Missing: {m}.':'Έχετε <b>{g} από {t}</b> υλικά. Λείπουν: {m}.',
@@ -1784,7 +1784,7 @@ try{ favs=new Set(JSON.parse(localStorage.getItem('pintlab-favs')||'[]')); }catc
 const saveFavs=()=>{ try{ localStorage.setItem('pintlab-favs',JSON.stringify([...favs])); }catch(e){} };
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}};
 const store=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
-const state={lang:load('pintlab-lang','en')==='el'?'el':'en',units:load('pintlab-units','metric')==='us'?'us':'metric',quick:new Set(),kind:'all',sweet:load('pintlab-sweet','allulose'),yog:load('pintlab-yog','skyr'),q:'',style:'all',brand:'all',sort:'brand',favOnly:false,noCC:false,lean:load('pintlab-lean','0')==='1',ml:+load('pintlab-ml2','450')||450};
+const state={lang:load('pintlab-lang','en')==='el'?'el':'en',units:load('pintlab-units','metric')==='us'?'us':'metric',quick:new Set(),kind:'all',sweet:load('pintlab-sweet2','stevia'),yog:load('pintlab-yog','skyr'),q:'',style:'all',brand:'all',sort:'brand',favOnly:false,noCC:false,lean:load('pintlab-lean','0')==='1',ml:+load('pintlab-ml2','450')||450};
 const BRANDS=[...new Set(R.map(r=>r.brand))];
 
 /* ---------- Filters UI ---------- */
@@ -1963,7 +1963,7 @@ function openRecipe(r0){
        <div class="dtools"><button class="btn primary" type="button" id="cookBtn">${lastCook&&lastCook.key===cookKey(r0)&&lastCook.i>0?tr('▶ Resume cooking · step {n}',{n:lastCook.i}):tr('▶ Cooking mode')}</button>${freezeChip(r.id,true)}</div>
        <h3>${tr('Method')}</h3>
        <ol class="steps">${steps(r).map(s=>`<li><span>${esc(spoon(s))}</span></li>`).join('')}</ol>
-       ${state.lean&&!r.leanSame&&r.kind==='froyo'?`<div class="tip"><b>${tr('Lean swaps.')}</b> ${esc(txt(tr('All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes allulose, sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.')))}</div>`:''}${state.lean&&!r.leanSame&&r.kind!=='froyo'?`<div class="tip"><b>${tr('Lean swaps.')}</b> ${tr('Cream becomes ultra-filtered milk and skyr, sugar becomes allulose (or stevia), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter, softer texture than the original.')}</div>`:''}
+       ${state.lean&&!r.leanSame&&r.kind==='froyo'?`<div class="tip"><b>${tr('Lean swaps.')}</b> ${esc(txt(tr('All the milk and yogurt becomes 0% strained Greek yogurt, with 60 ml milk so it blends and 1 tbsp light cream cheese so it spins smooth instead of icy. Sugar becomes your sweetener (stevia drops or allulose), sauces go sugar-free. Let it sit 10 minutes before spinning; expect one re-spin.')))}</div>`:''}${state.lean&&!r.leanSame&&r.kind!=='froyo'?`<div class="tip"><b>${tr('Lean swaps.')}</b> ${tr('Cream becomes ultra-filtered milk and skyr, sugar becomes your sweetener (stevia drops or allulose, set in Setup), sauces go sugar-free, and the richest mix-ins are halved. Expect a lighter texture than the original.')}</div>`:''}
        ${r.tip?`<div class="tip"><b>${tr('Tip.')}</b> ${esc(spoon(r.tip))}</div>`:''}
        ${haveLine(r)}<div class="dactions"><button class="btn${shop[r.id]?' primary':''}" type="button" data-shopadd="${r.id}" aria-pressed="${!!shop[r.id]}">${tr(shop[r.id]?'✓ In shopping list':'+ Shopping list')}</button><button class="btn" type="button" data-fav="${r.id}" aria-pressed="${favs.has(r.id)}">${tr(favs.has(r.id)?'Saved':'Save recipe')}</button>
        <button class="btn" type="button" id="copyBtn">${tr('Copy recipe')}</button></div>
@@ -2004,7 +2004,7 @@ const mlIn=$('#ml');
 function setMl(v,fromInput){ v=Math.round(+v); if(!(v>=150&&v<=2000)) return; state.ml=v; store('pintlab-ml2',String(v)); if(!fromInput) mlIn.value=v; document.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ml===v)); render(); if(dlg.open&&cur) openRecipe(cur); }
 mlIn.addEventListener('input',()=>setMl(mlIn.value,true));
 document.querySelectorAll('[data-ml]').forEach(b=>b.addEventListener('click',()=>setMl(b.dataset.ml)));
-['sweet','yog'].forEach(k=>{ const el=$('#'+k); el.value=state[k]; el.addEventListener('change',()=>{ state[k]=el.value; store('pintlab-'+k,el.value); render(); if(dlg.open&&cur) openRecipe(cur); }); });
+['sweet','yog'].forEach(k=>{ const el=$('#'+k); el.value=state[k]; el.addEventListener('change',()=>{ state[k]=el.value; store(k==='sweet'?'pintlab-sweet2':'pintlab-'+k,el.value); render(); if(dlg.open&&cur) openRecipe(cur); }); });
 mlIn.value=state.ml; $('#leanBtn').setAttribute('aria-pressed',state.lean);
 document.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ml===state.ml));
 
