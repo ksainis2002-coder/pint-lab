@@ -1793,7 +1793,9 @@ function renderKinds(){
   const opts=[['all','Everything',R.length],...Object.entries(KIND).map(([k,l])=>[k,l,R.filter(r=>r.kind===k).length])];
   $('#kinds').innerHTML=opts.map(([k,l,n])=>`<button type="button" data-kind="${k}" aria-pressed="${state.kind===k}">${tr(l)}<small>${n}</small></button>`).join('');
 }
-$('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.kind=b.dataset.kind;renderKinds();render();});
+/* tapping the selected tab or chip again goes back to All */
+function refocus(sel,v){ const f=document.querySelector(`${sel}[data-${v[0]}="${CSS.escape(v[1])}"]`); if(f) f.focus({preventScroll:true}); }
+$('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.kind;state.kind=(state.kind===k&&k!=='all')?'all':k;renderKinds();render();refocus('#kinds button',['kind',state.kind]);});
 function renderStyles(){
   const opts=[['all','All'],...Object.entries(STYLE)];
   $('#styles').innerHTML=opts.map(([k,l])=>`<button type="button" data-style="${k}" aria-pressed="${state.style===k}">${tr(l)}</button>`).join('');
@@ -1802,8 +1804,8 @@ function renderBrands(){
   const opts=[['all',tr('All brands'),R.length],...BRANDS.map(b=>[b,b,R.filter(r=>r.brand===b).length])];
   $('#brands').innerHTML=opts.map(([k,l,n])=>`<button type="button" data-brand="${esc(k)}" aria-pressed="${state.brand===k}">${esc(l)}<small>${n}</small></button>`).join('');
 }
-$('#styles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.style=b.dataset.style;renderStyles();render();});
-$('#brands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.brand=b.dataset.brand;renderBrands();render();});
+$('#styles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.style;state.style=(state.style===k&&k!=='all')?'all':k;renderStyles();render();refocus('#styles button',['style',state.style]);});
+$('#brands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.brand;const back=state.brand===k&&k!=='all';state.brand=back?'all':k;renderBrands();render();refocus('#brands button',['brand',state.brand]);if(back){const a=$('#brands');if(a) a.scrollTo({left:0,behavior:'smooth'});}});
 $('#q').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();render();});
 $('#sort').addEventListener('change',e=>{state.sort=e.target.value;render();});
 $('#ccBtn').addEventListener('click',()=>{state.noCC=!state.noCC;$('#ccBtn').setAttribute('aria-checked',state.noCC);render();});
