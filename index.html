@@ -1515,7 +1515,7 @@ const EL={
 'Blend the base until completely smooth and the sweetener has dissolved, 30 to 60 seconds. An immersion blender in a jug works well.':'Χτυπήστε τη βάση μέχρι να γίνει εντελώς λεία και να λιώσει το γλυκαντικό, 30 με 60 δευτερόλεπτα. Ένα ραβδομπλέντερ σε κανάτα κάνει τέλεια δουλειά.',
 'Pour into your tub up to the MAX FILL line. Lid on, and freeze on a level shelf for a full 24 hours.':'Αδειάστε στο δοχείο μέχρι τη γραμμή MAX FILL. Κλείστε με το καπάκι και καταψύξτε σε ίσιο ράφι για 24 ολόκληρες ώρες.',
 '15 minutes':'15 λεπτά','10 minutes':'10 λεπτά','5 minutes':'5 λεπτά',
-'Stevia sweetens but, unlike sugar or allulose, it doesn\'t keep the tub soft, so it will freeze firmer. Plan on two re-spins. Optional: blend in 1 tbsp honey, which softens it noticeably for about 60 kcal and no fat.':'Η στέβια γλυκαίνει αλλά, σε αντίθεση με τη ζάχαρη ή την αλλουλόζη, δεν κρατά το παγωτό μαλακό, οπότε θα παγώσει πιο σκληρό. Υπολογίστε δύο re-spin. Προαιρετικά: προσθέστε 1 κ.σ. μέλι, που το μαλακώνει αισθητά για περίπου 60 kcal και καθόλου λιπαρά.',
+'Stevia sweetens but, unlike sugar or allulose, it doesn\'t keep the tub soft, so it will freeze firmer. Optional: blend in 1 tbsp honey now, before freezing; it softens the tub noticeably for about 60 kcal and no fat. Either way, plan on two re-spins.':'Η στέβια γλυκαίνει αλλά, σε αντίθεση με τη ζάχαρη ή την αλλουλόζη, δεν κρατά το παγωτό μαλακό, οπότε θα παγώσει πιο σκληρό. Προαιρετικά: χτυπήστε μέσα 1 κ.σ. μέλι τώρα, πριν την κατάψυξη· το μαλακώνει αισθητά για περίπου 60 kcal και καθόλου λιπαρά. Σε κάθε περίπτωση, υπολογίστε δύο re-spin.',
 '1 tbsp water or juice':'1 κ.σ. νερό ή χυμό','1 tbsp plant milk':'1 κ.σ. φυτικό ρόφημα','1 tbsp milk':'1 κ.σ. γάλα',
 'Let the tub sit for {r}. Make a 4 cm well down the centre to the bottom, pour in the milk{m}, and run MILK SHAKE.':'Αφήστε το δοχείο {r}. Ανοίξτε μια γούβα 4 εκ. στο κέντρο μέχρι κάτω, ρίξτε το γάλα{m} και πατήστε MILK SHAKE.',' and the mix-ins':' και τα mix-ins',
 'Let the tub sit for 5 minutes, then run SLUSHIE.':'Αφήστε το δοχείο 5 λεπτά και πατήστε SLUSHIE.',
@@ -1900,14 +1900,14 @@ const dlg=$('#dlg'); let cur=null;
 function steps(r){
   const s=(r.prep||[]).map(x=>txt(x));
   if(r.cc) s.unshift(tr('Soften the cream cheese (10 seconds in the microwave) and blend it with the sugar or sweetener first, then add the liquids. This stops white flecks in the tub.'));
-  if(r.lean&&!r.leanSame&&r.base.some(x=>x[0]==='wheyV'||x[0]==='wheyC')) s.push(tr('Blend the protein powder in last, on low, so the base doesn\'t foam up past the max fill line.'));
   if(r.fizzy) s.push(tr('Pour the drink slowly and let the bubbles settle for 10 minutes. Stir the other ingredients in gently; don\'t blend a fizzy drink or it will foam over.'));
   else s.push(r.style==='sorbet'?tr('Blend the base until completely smooth, 30 to 60 seconds. It should taste a little too sweet at room temperature; cold dulls sweetness.')
     :tr('Blend the base until completely smooth and the sweetener has dissolved, 30 to 60 seconds. An immersion blender in a jug works well.'));
+  if(r.base.some(x=>x[0]==='wheyV'||x[0]==='wheyC')) s.push(tr('Blend the protein powder in last, on low, so the base doesn\'t foam up past the max fill line.'));
+  if(r.stevia) s.push(tr('Stevia sweetens but, unlike sugar or allulose, it doesn\'t keep the tub soft, so it will freeze firmer. Optional: blend in 1 tbsp honey now, before freezing; it softens the tub noticeably for about 60 kcal and no fat. Either way, plan on two re-spins.'));
   s.push(tr('Pour into your tub up to the MAX FILL line. Lid on, and freeze on a level shelf for a full 24 hours.'));
   const lean = r.style==='protein'||(r.lean&&!r.leanSame);
   const rest=tr(r.stevia?'15 minutes':lean?'10 minutes':'5 minutes');
-  if(r.stevia) s.push(tr('Stevia sweetens but, unlike sugar or allulose, it doesn\'t keep the tub soft, so it will freeze firmer. Plan on two re-spins. Optional: blend in 1 tbsp honey, which softens it noticeably for about 60 kcal and no fat.'));
   const splash=tr(r.style==='sorbet'?'1 tbsp water or juice':r.style==='dairyfree'?'1 tbsp plant milk':'1 tbsp milk');
   if(r.program==='Milk Shake'){
     s.push(tr('Let the tub sit for {r}. Make a 4 cm well down the centre to the bottom, pour in the milk{m}, and run MILK SHAKE.',{r:rest,m:r.mix.length>1?tr(' and the mix-ins'):''}));
