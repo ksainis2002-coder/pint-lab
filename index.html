@@ -263,6 +263,7 @@ dialog.cook[open]{display:flex;flex-direction:column}
 .card .open::after{content:"";position:absolute;inset:0;border-radius:16px}
 .card .open:focus-visible::after{outline:2px solid var(--accent);outline-offset:2px}
 .card .fav{z-index:1}
+.spinbtn{cursor:pointer;background:color-mix(in srgb,var(--protein) 14%,transparent);font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;position:relative;z-index:1}
 .card .cartbtn{top:50px}
 .card .cartbtn[aria-pressed="true"]{color:var(--accent)}
 .dbody h3,.sheet-body h3{font-family:var(--f-body)}
@@ -1892,6 +1893,7 @@ $('#grid').addEventListener('click',e=>{
   if(e.target.closest('#reset')){Object.assign(state,{q:'',style:'all',brand:'all',kind:'all',favOnly:false,noCC:false});state.quick.clear();renderQuick();renderKinds();$('#ccBtn').setAttribute('aria-checked','false');$('#q').value='';$('#favBtn').setAttribute('aria-pressed','false');renderStyles();renderBrands();render();return;}
   const f=e.target.closest('[data-fav]'); if(f){ toggleFav(f.dataset.fav); return; }
   const sc=e.target.closest('[data-shopcard]'); if(sc){ const id=sc.dataset.shopcard; toggleShop(id); render(); const b=document.querySelector(`[data-shopcard="${id}"]`); if(b) b.focus({preventScroll:true}); return; }
+  const sp=e.target.closest('[data-spin]'); if(sp){ const r=R.find(x=>x.id===sp.dataset.spin); if(r){ cur=r; openCook(r,true); } return; }
   const c=e.target.closest('.card'); if(c) location.hash='r-'+c.dataset.id;
 });
 
@@ -1985,6 +1987,7 @@ function setLean(v){ state.lean=v; $('#leanBtn').setAttribute('aria-pressed',v);
 dlg.addEventListener('click',e=>{
   if(e.target===dlg||e.target.closest('[data-close]')){ closeDlg(); return; }
   if(e.target.closest('#cookBtn')){ openCook(cur); return; }
+  if(e.target.closest('[data-spin]')){ openCook(cur,true); return; }
   const sa=e.target.closest('[data-shopadd]'); if(sa){ toggleShop(sa.dataset.shopadd); openRecipe(cur); return; }
   if(e.target.closest('#madeBtn')){ markMade(cur.id); openRecipe(cur); return; }
   const ln=e.target.closest('[data-lean]'); if(ln){ setLean(ln.dataset.lean==='1'); return; }
@@ -2031,7 +2034,7 @@ const DAY=864e5;
 function freezeChip(id,big){
   const t=freezer[id]; if(!t) return '';
   const left=t+DAY-Date.now();
-  if(left<=0) return `<span class="chip ready">${tr('Ready to spin')}</span>`;
+  if(left<=0) return `<button type="button" class="chip ready spinbtn" data-spin="${id}">${tr('Ready to spin')} ▶</button>`;
   const h=Math.floor(left/36e5), m=Math.floor((left%36e5)/6e4);
   return `<span class="chip freeze">${tr('In freezer · {t} left',{t:(h?h+'h ':'')+m+'m'})}</span>`;
 }
@@ -2045,10 +2048,11 @@ function cookPages(r){
   return [{type:'ing'},...st.map(t=>({type:'step',t}))];
 }
 const cookKey=r0=>r0.id+'|'+(state.lean?'L':'O')+'|'+state.sweet+'|'+state.yog;
-function openCook(r0){
+function openCook(r0,atSpin){
   const r=view(r0);
   const key=cookKey(r0), pages=cookPages(r), res=lastCook&&lastCook.key===key&&lastCook.i<pages.length;
   ck={key,r0,r,pages,i:res?lastCook.i:0,checked:res?lastCook.checked:new Set(),used:res?!!lastCook.used:false};
+  if(atSpin){ const fz=pages.findIndex(pg=>pg.type==='step'&&/MAX FILL/.test(pg.t)); if(fz>=0&&fz+1<pages.length) ck.i=fz+1; ck.used=true; }
   renderCook(); if(!cookDlg.open) cookDlg.showModal();
   try{ navigator.wakeLock && navigator.wakeLock.request('screen').then(w=>{wake=w;},()=>{}); }catch(e){}
 }
@@ -2139,7 +2143,7 @@ function renderShelf(){
     const h=Math.floor(left/36e5), m=Math.floor((left%36e5)/6e4);
     return `<div class="tubcard${ready?' ready':''}"><button class="open" type="button" data-open="${id}">${pintSVG(r,40)}<span><b>${esc(r.name)}</b><small>${ready?tr('Ready to spin'):tr('{t} left',{t:(h?h+'h ':'')+m+'m'})}</small></span></button><button class="go" type="button" data-made="${id}">${tr('✓ Made it')}</button><button class="x" type="button" data-thaw="${id}" aria-label="${esc(tr('Remove {n} from freezer',{n:r.name}))}">×</button></div>`; }).join('')+'</div>';
 }
-$('#shelf').addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ location.hash='r-'+o.dataset.open; return; } const mk=e.target.closest('[data-made]'); if(mk){ markMade(mk.dataset.made); return; } const x=e.target.closest('[data-thaw]'); if(x){ delete freezer[x.dataset.thaw]; saveFreezer(); render(); } });
+$('#shelf').addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ const id=o.dataset.open; if(freezer[id]&&freezer[id]+DAY<=Date.now()){ const r=R.find(x=>x.id===id); if(r){ cur=r; openCook(r,true); } } else location.hash='r-'+id; return; } const mk=e.target.closest('[data-made]'); if(mk){ markMade(mk.dataset.made); return; } const x=e.target.closest('[data-thaw]'); if(x){ delete freezer[x.dataset.thaw]; saveFreezer(); render(); } });
 function renderActive(){
   const a=[];
   if(state.q) a.push(['q',`“${state.q}”`]);
