@@ -2117,6 +2117,8 @@ const saveFavs=()=>{ try{ localStorage.setItem('pintlab-favs',JSON.stringify([..
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}};
 const store=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const state={lang:load('pintlab-lang','en')==='el'?'el':'en',units:load('pintlab-units','metric')==='us'?'us':'metric',quick:new Set(),kind:'all',sweet:load('pintlab-sweet2','stevia'),yog:load('pintlab-yog','skyr'),q:'',style:'all',brand:'all',sort:'brand',favOnly:false,noCC:false,lean:load('pintlab-lean','0')==='1',ml:+load('pintlab-ml2','450')||450};
+/* brand order: the machine's own recipe book sits right after Nirvana */
+{ const bo=[...new Set(R.map(r=>r.brand))].filter(b=>b!=='Johnson recipe book'); bo.splice(bo.indexOf('Nirvana')+1,0,'Johnson recipe book'); R.sort((a,b)=>bo.indexOf(a.brand)-bo.indexOf(b.brand)); }
 const BRANDS=[...new Set(R.map(r=>r.brand))];
 
 /* ---------- Filters UI ---------- */
