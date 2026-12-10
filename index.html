@@ -271,6 +271,21 @@ dialog.cook[open]{display:flex;flex-direction:column}
 .dbody h3,.sheet-body h3{font-family:var(--f-body)}
 table.nut td:first-child{border-bottom:1px solid var(--line)}
 
+
+/* ---- what can I make (cupboard) ---- */
+.cup-pills{display:flex;flex-wrap:wrap;gap:8px}
+.cup-pills button{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px;text-align:left;transition-property:background-color,color,border-color;transition-duration:150ms}
+.cup-pills button[aria-pressed="true"]{background:var(--protein);border-color:var(--protein);color:var(--accent-ink)}
+.cup-pills button[aria-pressed="true"]::before{content:"✓ "}
+.cup-tools{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.cup-tools input{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--ink);font-size:15px}
+.cup-tools select{width:auto;height:40px}
+.cup-res{display:flex;flex-direction:column;gap:8px}
+.cup-res .sh-rec{align-items:flex-start}
+.cup-res .sh-rec>button.t{border:0;background:transparent;color:inherit;text-align:left;padding:0;cursor:pointer;font:inherit}
+.cup-pct{font:600 12px var(--f-mono);color:var(--protein)}
+.cup-miss{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.cup-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 /* ---- shopping list ---- */
 .sh-recipes{display:flex;flex-direction:column;gap:8px}
 .sh-rec{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -301,7 +316,7 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
 .tubcard small.cnt{color:var(--muted)}
 
 .hdr-actions{display:flex;gap:8px;align-items:center}
-@media (max-width:640px){.brandrow{flex-wrap:nowrap}#surprise span{display:none}#surprise{padding:0 11px}}
+@media (max-width:640px){.brandrow{flex-wrap:nowrap}#surprise span,#cupBtn span{display:none}#surprise,#cupBtn{padding:0 11px}}
 .set-seg{display:flex;gap:4px;padding:3px;background:var(--surface-2);border-radius:11px}
 .set-seg button{flex:1;border:0;background:transparent;height:40px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--muted)}
 .set-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
@@ -313,7 +328,7 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
 <header class="top"><div class="wrap">
   <div class="brandrow">
     <h1>Pint<span>Lab</span></h1>
-    <div class="hdr-actions"><button class="btn ghost" id="surprise" type="button" data-i18n-aria aria-label="Surprise me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg> <span data-i18n>Surprise me</span></button><button class="btn iconbtn" id="settingsBtn" type="button" aria-haspopup="dialog" data-i18n-aria aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <div class="hdr-actions"><button class="btn ghost" id="surprise" type="button" data-i18n-aria aria-label="Surprise me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg> <span data-i18n>Surprise me</span></button><button class="btn ghost" id="cupBtn" type="button" aria-haspopup="dialog" data-i18n-aria aria-label="What can I make?"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M9.5 14.5l1.8 1.8 3.4-3.6"/></svg> <span data-i18n>What can I make?</span></button><button class="btn iconbtn" id="settingsBtn" type="button" aria-haspopup="dialog" data-i18n-aria aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   </div>
   <p class="lede" id="lede"><b id="total">160</b> gum-free recipes for your Johnson Velvet Creme, copied from the brands you buy. Every one has a lean version and full macros.</p>
 </div></header>
@@ -363,6 +378,7 @@ table.nut td:first-child{border-bottom:1px solid var(--line)}
 <dialog id="cook" class="cook" aria-label="Cooking mode"></dialog>
 <dialog id="shop" class="sheet" aria-labelledby="shopTitle"></dialog>
 <dialog id="settings" class="sheet" aria-labelledby="settingsTitle"></dialog>
+<dialog id="cup" class="sheet" aria-labelledby="cupTitle"></dialog>
 
 <main class="wrap">
   <div class="countrow"><p class="count" id="count" aria-live="polite"></p><button class="linkbtn" type="button" id="setupSummary"></button></div>
@@ -1790,6 +1806,7 @@ const LEVERS_EL=`<h2 id="sci">Πώς μένει κρεμώδες χωρίς στ
 const FOOT_EL='Σπιτικές συνταγές εμπνευσμένες από γεύσεις του εμπορίου. Το Pint Lab δεν συνδέεται ούτε υποστηρίζεται από καμία μάρκα που αναφέρεται· τα ονόματα μαρκών και γεύσεων ανήκουν στους κατόχους τους. Τα διατροφικά στοιχεία είναι εκτίμηση από τυπικές τιμές υλικών και διαφέρουν ανάλογα με τα προϊόντα.';
 const LEDE={en:'<b id="total">{n}</b> gum-free recipes for your Johnson Velvet Creme, copied from the brands you buy. Every one has a lean version and full macros.',el:'<b id="total">{n}</b> συνταγές χωρίς σταθεροποιητές για το Johnson Velvet Creme σας, εμπνευσμένες από τις μάρκες που αγοράζετε. Όλες έχουν lean εκδοχή και πλήρη μακροθρεπτικά.'};
 Object.assign(EL,{
+"What can I make?":"Τι μπορώ να φτιάξω;","In your cupboard":"Στο ντουλάπι σας","Your cupboard":"Το ντουλάπι σας","Find an ingredient":"Βρείτε υλικό","Clear all":"Καθαρισμός όλων","No ingredient matches that search.":"Κανένα υλικό δεν ταιριάζει με την αναζήτηση.","Show all {n} ingredients":"Εμφάνιση και των {n} υλικών","Tick what you have and matching recipes appear here.":"Τσεκάρετε ό,τι έχετε και εδώ θα εμφανιστούν οι συνταγές που ταιριάζουν.","Nothing reaches 60% yet. Tick a few more basics, like milk, cream, sugar or your sweetener.":"Καμία συνταγή δεν φτάνει ακόμα το 60%. Τσεκάρετε μερικά βασικά ακόμα, όπως γάλα, κρέμα γάλακτος, ζάχαρη ή το γλυκαντικό σας.","{n} recipes, best matches first. Showing the {v} version.":"{n} συνταγές, πρώτα οι καλύτερες. Δείχνει την {v} εκδοχή.","lean":"lean","original":"αρχική","{g} of {t} ingredients":"{g} από {t} υλικά","Missing: {m}":"Λείπουν: {m}","You have everything.":"Τα έχετε όλα.","Show all {n} matches":"Εμφάνιση και των {n} συνταγών","Recipes you can make":"Συνταγές που μπορείτε να φτιάξετε","All sections":"Όλες οι κατηγορίες","Section":"Κατηγορία","Pick one for me":"Διάλεξε μία για μένα","Opening one that is missing ingredients adds it to your shopping list, with everything you have already ticked.":"Αν ανοίξετε μια συνταγή που της λείπουν υλικά, μπαίνει στη λίστα αγορών σας, με ό,τι ήδη έχετε τσεκαρισμένο.","Close":"Κλείσιμο","Remove from shopping list":"Αφαίρεση από τη λίστα αγορών","Add to shopping list":"Προσθήκη στη λίστα αγορών",
 "Let the tub sit for 10 minutes, then press FULL and run ITALIAN ICE.":"Αφήστε το δοχείο 10 λεπτά, πατήστε FULL και μετά ITALIAN ICE.","Take the tub out, remove the lid and let it sit for 10 minutes. Lock it in, press FULL, then select {p}.":"Βγάλτε το δοχείο, αφαιρέστε το καπάκι και αφήστε το 10 λεπτά. Κουμπώστε το στη μηχανή, πατήστε FULL και μετά επιλέξτε {p}.",
 "Sugar and syrups become your sweetener or sugar-free versions, half of any sweet juice becomes water, and flavoured yogurt becomes 0% strained yogurt. The fruit stays the same. With stevia, expect a firmer tub and an extra re-spin.":"Η ζάχαρη και τα σιρόπια γίνονται το γλυκαντικό σας ή εκδοχές χωρίς ζάχαρη, ο μισός γλυκός χυμός γίνεται νερό και το γιαούρτι με γεύση γίνεται στραγγιστό 0%. Τα φρούτα μένουν ίδια. Με στέβια το δοχείο θα είναι πιο σφιχτό και θα θέλει ένα RE-SPIN παραπάνω.","Whisk the agave nectar, apple juice, water, sweetener and cinnamon, pour it over the berries, lid on and freeze for 16–24 hours.":"Ανακατέψτε την αγαύη, τον χυμό μήλου, το νερό, το γλυκαντικό και την κανέλα, ρίξτε τα πάνω στα φρούτα, κλείστε το καπάκι και καταψύξτε για 16–24 ώρες.","Put the melon, then the pineapple, into the tub. Whisk the yogurt, milk and sweetener and pour it over the fruit.":"Βάλτε στο δοχείο πρώτα το πεπόνι και μετά τον ανανά. Ανακατέψτε το γιαούρτι, το γάλα και το γλυκαντικό και ρίξτε τα πάνω στα φρούτα.",
 "Caramelise the almonds: melt the 20 g sugar in a pan until amber, stir in the almonds, tip onto baking paper, cool and chop.":"Καραμελώστε τα αμύγδαλα: λιώστε τα 20 γρ. ζάχαρη σε τηγάνι μέχρι να πάρει χρώμα κεχριμπαριού, ανακατέψτε μέσα τα αμύγδαλα, αδειάστε τα σε λαδόκολλα, κρυώστε και ψιλοκόψτε.","Caramelise the pecans: melt the 20 g sugar in a pan until amber, stir in the toasted pecans, tip onto baking paper, cool and chop.":"Καραμελώστε τα πεκάν: λιώστε τα 20 γρ. ζάχαρη σε τηγάνι μέχρι να πάρει χρώμα κεχριμπαριού, ανακατέψτε μέσα τα καβουρδισμένα πεκάν, αδειάστε τα σε λαδόκολλα, κρυώστε και ψιλοκόψτε.","Caramelise the almonds: melt the 15 g sugar in a pan until amber, stir in the almonds, tip onto baking paper, cool and chop.":"Καραμελώστε τα αμύγδαλα: λιώστε τα 15 γρ. ζάχαρη σε τηγάνι μέχρι να πάρει χρώμα κεχριμπαριού, ανακατέψτε μέσα τα αμύγδαλα, αδειάστε τα σε λαδόκολλα, κρυώστε και ψιλοκόψτε.","Warm half the milk until steaming and stir in the white chocolate until melted, then blend with the rest of the base and cool.":"Ζεστάνετε το μισό γάλα μέχρι να αχνίσει και λιώστε μέσα τη λευκή σοκολάτα, μετά μπλεντάρετε με την υπόλοιπη βάση και κρυώστε.","Shake the instant coffee with 2 tbsp of the sugar and 3 tbsp cold water until thick foam, like a frappé, then blend into the rest of the base.":"Χτυπήστε τον στιγμιαίο καφέ με 2 κ.σ. από τη ζάχαρη και 3 κ.σ. κρύο νερό μέχρι να αφρίσει σαν φραπέ και μετά ανακατέψτε τον με την υπόλοιπη βάση.","Brew 2 heaped tsp of Greek coffee in 70 ml water in a μπρίκι, let the grounds settle, then pour off the coffee and cool it.":"Βράστε 2 γεμάτα κ.γ. ελληνικό καφέ με 70 ml νερό στο μπρίκι, αφήστε το κατακάθι να κάτσει, σουρώστε τον καφέ και κρυώστε τον.","Warm the milk with a strip of lemon peel until steaming, steep 15 minutes, remove the peel and cool before blending.":"Ζεστάνετε το γάλα με μια φλούδα λεμονιού μέχρι να αχνίσει, αφήστε 15 λεπτά, βγάλτε τη φλούδα και κρυώστε πριν το μπλεντάρισμα.","Warm half the milk until steaming and stir in the chopped chocolate until melted, then blend with the rest of the base and cool.":"Ζεστάνετε το μισό γάλα μέχρι να αχνίσει και λιώστε μέσα την ψιλοκομμένη σοκολάτα, μετά μπλεντάρετε με την υπόλοιπη βάση και κρυώστε.","Warm half the milk until steaming, whisk in the cocoa and chopped chocolate until melted, then blend with the rest of the base. Cool before freezing.":"Ζεστάνετε το μισό γάλα μέχρι να αχνίσει, χτυπήστε μέσα το κακάο και την ψιλοκομμένη σοκολάτα μέχρι να λιώσει, μετά μπλεντάρετε με την υπόλοιπη βάση. Κρυώστε πριν την κατάψυξη.","Candy the pecans: toss with 1 tbsp brown sugar and 1 tsp water, bake at 180 °C for 8 minutes, cool completely.":"Ζαχαρώστε τα πεκάν: ανακατέψτε τα με 1 κ.σ. καστανή ζάχαρη και 1 κ.γ. νερό, ψήστε στους 180 °C για 8 λεπτά και κρυώστε εντελώς.","Add a few drops of red food colouring or 1 tbsp beet juice to the base if you want the red colour.":"Προσθέστε λίγες σταγόνες κόκκινο χρώμα ζαχαροπλαστικής ή 1 κ.σ. χυμό παντζαριού στη βάση αν θέλετε το κόκκινο χρώμα.","Make the crisp: rub the oats, brown sugar and butter together, bake at 180 °C for 10 minutes until golden, cool and crumble.":"Για το crumble: τρίψτε μαζί τη βρώμη, την καστανή ζάχαρη και το βούτυρο, ψήστε στους 180 °C για 10 λεπτά μέχρι να ροδίσει, κρυώστε και θρυμματίστε.","Warm the milk with the lavender until steaming, steep 15 minutes, strain, then blend with the rest of the base and chill.":"Ζεστάνετε το γάλα με τη λεβάντα μέχρι να αχνίσει, αφήστε 15 λεπτά, σουρώστε, μπλεντάρετε με την υπόλοιπη βάση και βάλτε στο ψυγείο.","Toast the cornflakes at 150 °C for 10 minutes. Soak 40 g in the cold milk for 20 minutes, then strain, pressing gently. Blend the milk with the rest of the base.":"Καβουρδίστε τα κορν φλέικς στους 150 °C για 10 λεπτά. Μουλιάστε 40 γρ. στο κρύο γάλα για 20 λεπτά, σουρώστε πιέζοντας απαλά και μπλεντάρετε το γάλα με την υπόλοιπη βάση.","Warm 60 ml of the oat milk until steaming and whisk the cocoa into it to a smooth paste, so it dissolves without lumps. Then add the rest of the base.":"Ζεστάνετε 60 ml από το ρόφημα βρώμης μέχρι να αχνίσει και χτυπήστε μέσα το κακάο σε λεία πάστα, ώστε να διαλυθεί χωρίς σβόλους. Μετά προσθέστε την υπόλοιπη βάση.",
@@ -2670,6 +2687,80 @@ function applyStatic(){
   $('#science').innerHTML=state.lang==='el'?LEVERS_EL:SCI_EN;
   $('#foot').innerHTML=state.lang==='el'?FOOT_EL:FOOT_EN;
 }
+
+/* ---------- What can I make? Tick what's in your cupboard, get recipes you have at least 60% of ---------- */
+const cupDlg=$('#cup');
+let cup=new Set(); try{ cup=new Set(JSON.parse(localStorage.getItem('pintlab-cupboard')||'[]')); }catch(e){}
+const saveCup=()=>store('pintlab-cupboard',JSON.stringify([...cup]));
+const CUP_SKIP=new Set(['salt','water','hotwater']);
+/* ingredients with the same name (e.g. cream cheese by the tbsp or by the gram) count as one */
+const CUPKEY={}; { const seen={}; for(const k in I){ const n=String(Array.isArray(I[k][0])?I[k][0][1]:I[k][0]).toLowerCase(); seen[n]=seen[n]||k; CUPKEY[k]=seen[n]; } CUPKEY.lemonml='lemon'; }
+const cupKeysOf=v=>[...new Set([...v.base,...v.mix].map(x=>CUPKEY[x[0]]||x[0]).filter(k=>!CUP_SKIP.has(k)))];
+let cupUse=null;
+function cupUsage(){ if(cupUse) return cupUse; const m=new Map(); for(const r of R) for(const v of [r,r.L]) for(const k of cupKeysOf(pantry(v))) m.set(k,(m.get(k)||0)+1); cupUse=[...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]); return cupUse; }
+const cupUI={q:'',all:false,kind:'all',more:false};
+function cupMatches(){
+  const out=[];
+  for(const r0 of R){ if(cupUI.kind!=='all'&&r0.kind!==cupUI.kind) continue; const v=view(r0), ks=cupKeysOf(v); if(!ks.length) continue;
+    const got=ks.filter(k=>cup.has(k)).length, pct=got/ks.length; if(pct>=0.6) out.push({r:r0,got,t:ks.length,pct,miss:ks.filter(k=>!cup.has(k))}); }
+  return out.sort((a,b)=>b.pct-a.pct||a.miss.length-b.miss.length||b.t-a.t||a.r.name.localeCompare(b.r.name));
+}
+const shortName=k=>String(ingName(k,true)).split(/[,(]/)[0].trim();
+function cupPills(){
+  const q=cupUI.q.trim().toLowerCase(), list=cupUsage();
+  let ks=q?list.filter(k=>(I[k][0]+' '+ingName(k,true)).toLowerCase().includes(q)):cupUI.all?list:[...new Set([...list.filter(k=>cup.has(k)),...list.slice(0,36)])];
+  const more=!q&&!cupUI.all&&list.length>ks.length;
+  return `<div class="cup-pills" role="group" aria-label="${tr('Your cupboard')}">${ks.map(k=>`<button type="button" data-cup="${k}" aria-pressed="${cup.has(k)}">${esc(shortName(k))}</button>`).join('')||`<p class="note">${tr('No ingredient matches that search.')}</p>`}</div>
+   ${more?`<button class="linkbtn" type="button" data-cupall>${tr('Show all {n} ingredients',{n:list.length})}</button>`:''}`;
+}
+function cupResults(){
+  if(!cup.size) return `<p class="note">${tr('Tick what you have and matching recipes appear here.')}</p>`;
+  const m=cupMatches(); if(!m.length) return `<p class="note">${tr('Nothing reaches 60% yet. Tick a few more basics, like milk, cream, sugar or your sweetener.')}</p>`;
+  const shown=cupUI.more?m:m.slice(0,25);
+  return `<p class="note" style="margin-bottom:8px">${tr('{n} recipes, best matches first. Showing the {v} version.',{n:m.length,v:tr(state.lean?'lean':'original')})} ${tr('Opening one that is missing ingredients adds it to your shopping list, with everything you have already ticked.')}</p>
+   <div class="cup-res">${shown.map(x=>{const r=view(x.r);return `<div class="sh-rec">${pintSVG(r,36)}<button type="button" class="t" data-cupopen="${x.r.id}"><b>${esc(x.r.name)}</b><small>${esc(x.r.brand)} · ${tr(KIND[x.r.kind])}</small> <span class="cup-pct">${tr('{g} of {t} ingredients',{g:x.got,t:x.t})} · ${Math.round(x.pct*100)}%</span>${x.miss.length?`<span class="cup-miss">${tr('Missing: {m}',{m:esc(x.miss.map(shortName).join(', '))})}</span>`:`<span class="cup-miss" style="color:var(--protein)">${tr('You have everything.')}</span>`}</button><button class="sh-x cartbtn" type="button" data-cupshop="${x.r.id}" aria-pressed="${!!shop[x.r.id]}" aria-label="${tr(shop[x.r.id]?'Remove from shopping list':'Add to shopping list')}">${shop[x.r.id]?cartOn:cartOff}</button></div>`;}).join('')}</div>
+   ${m.length>shown.length?`<button class="linkbtn" type="button" data-cupmore>${tr('Show all {n} matches',{n:m.length})}</button>`:''}`;
+}
+function renderCup(focusSel){
+  const kinds=[['all',tr('All sections')],...Object.entries(KIND).map(([k,l])=>[k,tr(l)])];
+  const n=cup.size, m=n?cupMatches().length:0;
+  cupDlg.innerHTML=`<div class="sheet-head"><h2 id="cupTitle">${tr('What can I make?')}</h2><button class="close" type="button" data-cupclose aria-label="${tr('Close')}">×</button></div>
+   <div class="sheet-body">
+    <section><div class="cup-head"><h3>${tr('In your cupboard')} · ${n}</h3>${n?`<button class="linkbtn" type="button" data-cupclear>${tr('Clear all')}</button>`:''}</div>
+      <div class="cup-tools"><input type="search" id="cupQ" placeholder="${tr('Find an ingredient')}" aria-label="${tr('Find an ingredient')}" value="${esc(cupUI.q)}"></div>
+      <div id="cupPills">${cupPills()}</div></section>
+    <section><div class="cup-head"><h3>${tr('Recipes you can make')}</h3></div>
+      <div class="cup-tools"><select id="cupKind" aria-label="${tr('Section')}">${kinds.map(([k,l])=>`<option value="${k}"${cupUI.kind===k?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
+      <div id="cupRes">${cupResults()}</div></section>
+   </div>
+   <div class="sheet-foot"><button class="btn primary" type="button" data-cuppick ${m?'':'disabled'}>${tr('Pick one for me')}</button></div>`;
+  if(focusSel){ const f=cupDlg.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
+}
+function cupRefresh(){ const p=$('#cupPills'), r=$('#cupRes'); if(p) p.innerHTML=cupPills(); if(r) r.innerHTML=cupResults();
+  const h=cupDlg.querySelector('.cup-head h3'); if(h) h.textContent=tr('In your cupboard')+' · '+cup.size;
+  const pk=cupDlg.querySelector('[data-cuppick]'); if(pk) pk.disabled=!(cup.size&&cupMatches().length); }
+/* a recipe with missing ingredients goes into the cart, with what's in the cupboard ticked as "already have" */
+function cupToCart(id){ const r0=R.find(x=>x.id===id); if(!r0) return 0; const v=view(r0);
+  const miss=cupKeysOf(v).filter(k=>!cup.has(k)); if(!miss.length) return 0;
+  if(!shop[id]){ shop[id]=1; saveShop(); shopBadge(); }
+  for(const k of recipeKeys(v)){ const c=CUPKEY[k]||k; if(CUP_SKIP.has(c)||cup.has(c)) have.add(k); else have.delete(k); }
+  saveHave(); return miss.length; }
+function openCupRecipe(id){ const n=cupToCart(id); cupDlg.close(); if(n) render(); location.hash='r-'+id; }
+$('#cupBtn').addEventListener('click',()=>{ cupUI.more=false; renderCup(); cupDlg.showModal(); });
+cupDlg.addEventListener('click',e=>{
+  const t=e.target;
+  if(t===cupDlg||t.closest('[data-cupclose]')){ cupDlg.close(); return; }
+  const c=t.closest('[data-cup]'); if(c){ const k=c.dataset.cup; cup.has(k)?cup.delete(k):cup.add(k); saveCup(); cupRefresh(); const f=cupDlg.querySelector(`[data-cup="${k}"]`); if(f) f.focus({preventScroll:true}); return; }
+  if(t.closest('[data-cupall]')){ cupUI.all=true; cupRefresh(); return; }
+  if(t.closest('[data-cupmore]')){ cupUI.more=true; cupRefresh(); return; }
+  if(t.closest('[data-cupclear]')){ cup.clear(); saveCup(); renderCup('#cupQ'); return; }
+  const o=t.closest('[data-cupopen]'); if(o){ openCupRecipe(o.dataset.cupopen); return; }
+  const sh=t.closest('[data-cupshop]'); if(sh){ const id=sh.dataset.cupshop; if(shop[id]) toggleShop(id); else if(!cupToCart(id)) toggleShop(id); render(); cupRefresh(); const f=cupDlg.querySelector(`[data-cupshop="${id}"]`); if(f) f.focus({preventScroll:true}); return; }
+  if(t.closest('[data-cuppick]')){ const m=cupMatches(); if(!m.length) return; const best=m.filter(x=>x.pct>=m[0].pct-0.15); openCupRecipe(best[Math.floor(Math.random()*best.length)].r.id); }
+});
+cupDlg.addEventListener('input',e=>{ if(e.target.id==='cupQ'){ cupUI.q=e.target.value; const p=$('#cupPills'); if(p) p.innerHTML=cupPills(); } });
+cupDlg.addEventListener('change',e=>{ if(e.target.id==='cupKind'){ cupUI.kind=e.target.value; cupUI.more=false; cupRefresh(); } });
+
 const setDlg=$('#settings');
 function renderSettings(){
   setDlg.innerHTML=`<div class="sheet-head"><h2 id="settingsTitle">${tr('Settings')}</h2><button class="close" type="button" data-setclose aria-label="${tr('Close cooking mode')==='Κλείσιμο'?'Κλείσιμο':'Close'}">×</button></div>
@@ -2687,6 +2778,7 @@ function rerenderAll(){
   if(cookDlg.open&&ck) renderCook('[data-next]');
   if(shopDlg.open) renderShop();
   if(setDlg.open) renderSettings();
+  if(cupDlg.open) renderCup();
 }
 $('#settingsBtn').addEventListener('click',()=>{ renderSettings(); setDlg.showModal(); });
 setDlg.addEventListener('click',e=>{
