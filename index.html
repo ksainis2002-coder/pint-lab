@@ -80,6 +80,8 @@ select,.btn{height:42px;border:1px solid var(--line);border-radius:10px;backgrou
 
 main{padding-block:20px 40px}
 .count{color:var(--muted);font-size:13px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.grid-more{grid-column:1/-1;height:1px;overflow-anchor:none}
+#grid~*{overflow-anchor:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition-property:transform,box-shadow,border-color;transition-duration:180ms;transition-timing-function:ease-out}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line),var(--ink) 15%)}
@@ -2259,10 +2261,28 @@ function render(){
   $('#count').textContent=`${state.kind==='all'?'':tr(KIND[state.kind])+' · '}${tr('{n} of {t} recipes',{n:list.length,t:R.length})}${state.lean?tr(' · lean'):''}`;
   renderReady(); renderShelf(); renderActive();
   const grouped=state.sort==='brand'&&state.brand==='all'&&!state.q&&list.length>8;
-  let html='',last=null; if(grouped){ for(const r of list){ if(r.brand!==last){ last=r.brand; html+=`<div class="ghead"><h2>${esc(r.brand)}</h2><span>${list.filter(x=>x.brand===r.brand).length}</span></div>`; } html+=card(r); } }
-  $('#grid').innerHTML=list.length?(grouped?html:list.map(card).join('')):
-    `<div class="empty" style="grid-column:1/-1">${tr(state.favOnly&&!favs.size?'No saved recipes yet. Tap the heart on any pint to keep it here.':'No recipes match these filters.')}<br><button class="btn" type="button" id="reset">${tr('Clear filters')}</button></div>`;
+  const g=$('#grid');
+  if(!list.length){ gridQ=[]; g.innerHTML=`<div class="empty" style="grid-column:1/-1">${tr(state.favOnly&&!favs.size?'No saved recipes yet. Tap the heart on any pint to keep it here.':'No recipes match these filters.')}<br><button class="btn" type="button" id="reset">${tr('Clear filters')}</button></div>`; return; }
+  /* cards are drawn a few screens at a time; a re-render with the same filters keeps everything already drawn, so the page doesn't jump */
+  const key=JSON.stringify([list.length,list[0].id,list[list.length-1].id,grouped,state.lang]);
+  const keep=key===gridKey?gridN:0; gridKey=key;
+  const counts={}; if(grouped) for(const r of list) counts[r.brand]=(counts[r.brand]||0)+1;
+  gridQ=[]; let last=null;
+  for(const r of list){ if(grouped&&r.brand!==last){ last=r.brand; gridQ.push(()=>`<div class="ghead"><h2>${esc(r.brand)}</h2><span>${counts[r.brand]}</span></div>`); } gridQ.push(()=>card(r)); }
+  gridN=Math.min(gridQ.length,Math.max(GRID_FIRST,keep));
+  g.innerHTML=gridQ.slice(0,gridN).map(f=>f()).join('')+(gridN<gridQ.length?'<div class="grid-more" aria-hidden="true"></div>':'');
+  gridWatch();
 }
+const GRID_FIRST=30, GRID_STEP=60;
+let gridQ=[], gridN=0, gridKey='';
+/* load more cards when the end of the list is within ~2 screens; checked on scroll (cheap, one rAF per frame) so even a fast fling can't skip past it */
+let gridRaf=0;
+function gridWatch(){ if(gridRaf) return; gridRaf=requestAnimationFrame(()=>{ gridRaf=0; const m=document.querySelector('#grid .grid-more'); if(m&&m.getBoundingClientRect().top<innerHeight*3) gridMore(); }); }
+addEventListener('scroll',gridWatch,{passive:true}); addEventListener('resize',gridWatch,{passive:true});
+function gridMore(all){ const g=$('#grid'), m=g.querySelector('.grid-more'); if(!m) return;
+  const to=all?gridQ.length:Math.min(gridQ.length,gridN+GRID_STEP);
+  m.insertAdjacentHTML('beforebegin',gridQ.slice(gridN,to).map(f=>f()).join('')); gridN=to;
+  if(gridN>=gridQ.length) m.remove(); else gridWatch(); }
 $('#grid').addEventListener('click',e=>{
   if(e.target.closest('#reset')){Object.assign(state,{q:'',style:'all',brand:'all',kind:'all',favOnly:false,noCC:false});state.quick.clear();renderQuick();renderKinds();$('#ccBtn').setAttribute('aria-checked','false');$('#q').value='';$('#favBtn').setAttribute('aria-pressed','false');renderStyles();renderBrands();render();return;}
   const f=e.target.closest('[data-fav]'); if(f){ toggleFav(f.dataset.fav); return; }
@@ -2825,9 +2845,11 @@ setDlg.addEventListener('click',e=>{
 
 $('#total').textContent=R.length;
 applyStatic(); renderKinds(); renderStyles(); renderBrands(); renderQuick(); render(); setupSummary(); shopBadge(); route();
+/* build the search index while the phone is idle, so the first search is as quick as the rest */
+(window.requestIdleCallback||(f=>setTimeout(f,800)))(()=>{ for(const r of R) fieldsOf(view(r)); });
 </script>
 
-<script>const PL_BUILD='326f5c9dd963';
+<script>const PL_BUILD='a2364b473bcb';
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 /* an installed app left in the background keeps the old page: when it comes back, check for a newer build */
 let plChk=0;
